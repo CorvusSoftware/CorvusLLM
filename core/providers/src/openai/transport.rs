@@ -1,0 +1,73 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+use std::io::BufReader;
+use std::time::{Duration, Instant};
+
+use corvus_chat::{ChatError, Generation, StreamEvent};
+use reqwest::blocking::Client;
+use reqwest::header::{ACCEPT, CONTENT_TYPE};
+use serde_json::json;
+
+use super::{protocol, PreparedRequest};
+use crate::{sse::check, ProviderError};
+
+const MAX_COMPLETION_TOKENS: u32 = 1024;
+const IO_TIMEOUT: Duration = Duration::from_secs(30);
+const STREAM_DEADLINE: Duration = Duration::from_secs(120);
+
+pub(super) fn send(
+    request: &PreparedRequest,
+    endpoint: &str,
+    https_only: bool,
+    api_key: &str,
+    emit: &mut impl FnMut(&Generation, StreamEvent<'_>) -> Result<(), ChatError>,
+) -> Result<(), ProviderError> {
+    if api_key.is_empty() || api_key.len() > 4096 || !api_key.bytes().all(|b| b.is_ascii_graphic())
+    {
+        return Err(ProviderError::InvalidCredential);
+    }
+    let deadline = Instant::now() + STREAM_DEADLINE;
+    let client = Client::builder()
+        .https_only(https_only)
+        .no_proxy()
+        .redirect(reqwest::redirect::Policy::none())
+        .retry(reqwest::retry::never())
+        .connect_timeout(Duration::from_secs(10))
+        .timeout(IO_TIMEOUT)
+        .build()
+        .map_err(|_| ProviderError::Transport)?;
+    check(&request.generation, deadline)?;
+    let response = client
+        .post(endpoint)
+        .bearer_auth(api_key)
+        .header(ACCEPT, "text/event-stream")
+        .json(&json!({
+            "model": request.model,
+            "messages": [{"role": "user", "content": request.user}],
+            "stream": true,
+            "store": false,
+            "n": 1,
+            "max_completion_tokens": MAX_COMPLETION_TOKENS
+        }))
+        .send()
+        .map_err(|_| ProviderError::Transport)?;
+    check(&request.generation, deadline)?;
+    if !response.status().is_success() {
+        return Err(ProviderError::Http(response.status().as_u16()));
+    }
+    let is_sse = response
+        .headers()
+        .get(CONTENT_TYPE)
+        .and_then(|value| value.to_str().ok())
+        .and_then(|value| value.split(';').next())
+        .is_some_and(|mime| mime.trim().eq_ignore_ascii_case("text/event-stream"));
+    if !is_sse {
+        return Err(ProviderError::InvalidResponse);
+    }
+    protocol::consume(
+        BufReader::new(response),
+        &request.generation,
+        deadline,
+        emit,
+    )
+}

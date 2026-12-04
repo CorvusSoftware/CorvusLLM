@@ -1,6 +1,6 @@
 # Documentation CorvusLLM
 
-État : fondation Rust et interface Flutter fusionnées ; moteur de conversation en revue, inférence non connectée. Ce répertoire est la source de vérité documentaire ; les manifests et le code restent les preuves de l'état réel.
+État : fondation Rust et interface Flutter fusionnées ; moteur de conversation fusionné ; premier adaptateur API en revue, UI non connectée. Ce répertoire est la source de vérité documentaire ; les manifests et le code restent les preuves de l'état réel.
 
 ## Index
 - [Vision et expérience utilisateur](product/VISION.md)
@@ -16,6 +16,7 @@
 - [Première tranche Rust](development/RUST_FOUNDATION.md)
 - [Première interface Flutter](development/FLUTTER_SHELL.md)
 - [Moteur de conversation Rust](development/CHAT_STREAM.md)
+- [Premier fournisseur API](development/API_PROVIDER.md)
 - [Qualité, refactorisation et tests](development/QUALITY.md)
 - [Déploiement et exploitation](operations/DEPLOYMENT.md)
 - [Licence et composants tiers](legal/LICENSING.md)

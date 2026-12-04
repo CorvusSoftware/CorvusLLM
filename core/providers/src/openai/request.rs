@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+use corvus_chat::{ChatError, Conversation, Generation, StreamEvent};
+use corvus_domain::model::{Capability, ExecutionLocation};
+use corvus_router::{ExecutionMode, RoutingRequest};
+
+use super::transport;
+use crate::ProviderError;
+
+const ENDPOINT: &str = "https://api.openai.com/v1/chat/completions";
+
+/// Holds the one explicitly authorized user message, not conversation history.
+/// No Debug implementation, credentials, or configurable destination.
+pub struct PreparedRequest {
+    pub(super) generation: Generation,
+    pub(super) model: String,
+    pub(super) user: String,
+}
+
+impl PreparedRequest {
+    pub fn new(
+        conversation: &Conversation,
+        generation: &Generation,
+        permission: &RoutingRequest<'_>,
+    ) -> Result<Self, ProviderError> {
+        let turn = conversation
+            .active_turn(generation)
+            .map_err(ProviderError::Inactive)?;
+        if permission.mode == ExecutionMode::Local
+            || turn.location() != ExecutionLocation::Remote
+            || !permission.allowed_remote_models.contains(&turn.model_id())
+        {
+            return Err(ProviderError::NotAuthorized);
+        }
+        if permission.required_capabilities != [Capability::Text] {
+            return Err(ProviderError::UnsupportedCapability);
+        }
+        let model = turn
+            .model_id()
+            .strip_prefix("openai:")
+            .filter(|id| valid_model_id(id))
+            .ok_or(ProviderError::UnsupportedModel)?;
+        Ok(Self {
+            generation: generation.clone(),
+            model: model.to_owned(),
+            user: turn.user().to_owned(),
+        })
+    }
+
+    /// Run on a worker thread. The sink must serialize events into the owning
+    /// conversation. Cancellation is cooperative between blocking operations.
+    pub fn execute(
+        self,
+        api_key: &str,
+        emit: impl FnMut(&Generation, StreamEvent<'_>) -> Result<(), ChatError>,
+    ) -> Result<(), ProviderError> {
+        self.execute_to(ENDPOINT, true, api_key, emit)
+    }
+
+    pub(super) fn execute_to(
+        self,
+        endpoint: &str,
+        https_only: bool,
+        api_key: &str,
+        mut emit: impl FnMut(&Generation, StreamEvent<'_>) -> Result<(), ChatError>,
+    ) -> Result<(), ProviderError> {
+        if !self.generation.try_claim_execution() {
+            return Err(if self.generation.is_stop_requested() {
+                ProviderError::Cancelled
+            } else {
+                ProviderError::AlreadyStarted
+            });
+        }
+        let result = transport::send(&self, endpoint, https_only, api_key, &mut emit);
+        if let Err(error) = result {
+            if let Some(failure) = error.failure() {
+                if !self.generation.is_stop_requested() {
+                    emit(&self.generation, StreamEvent::Failed(failure))
+                        .map_err(ProviderError::Sink)?;
+                }
+            }
+        }
+        result
+    }
+}
+
+fn valid_model_id(id: &str) -> bool {
+    !id.is_empty()
+        && id.len() <= 128
+        && id
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':'))
+}

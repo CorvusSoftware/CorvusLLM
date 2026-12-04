@@ -40,10 +40,8 @@ jobs:
         run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
       - name: Check source file sizes
         run: python3 tools/check_source_size.py
-      - name: Verify generated Cargo lockfile
-        run: |
-          cargo generate-lockfile
-          git diff --exit-code -- Cargo.lock
+      - name: Verify committed Cargo lockfile
+        run: cargo metadata --locked --format-version 1 > /dev/null
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Lint

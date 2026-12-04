@@ -13,12 +13,12 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 ## Phase 1 — MVP Chat
 - [ ] UI minimaliste Chat, menu latéral et état modèle (shell fusionné) ; sélecteur réel et historique SQLite restent à faire.
 - [ ] Anglais et français (catalogues et tests initiaux verts, PR #2 fusionnée ; accessibilité complète restante).
-- [ ] Contrat Rust streaming/annulation (machine d'état en revue) ; API compatible OpenAI via faux serveur et test autorisé restent à faire.
+- [ ] Contrat Rust streaming/annulation (machine d'état fusionnée et 12 tests verts en PR #3) ; premier adaptateur Chat Completions et tests loopback en revue ; test API externe autorisé restant.
 - [ ] Inférence GGUF locale via llama.cpp, import, limites mémoire, test hors ligne.
 - [ ] Build/test sur Android et iOS ; documenter matériel et modèles compatibles.
 
 ## Phase 2 — Fournisseurs et routeur
-- [ ] Adaptateurs fournisseurs et endpoints personnalisés selon tests.
+- [ ] Adaptateurs fournisseurs et endpoints personnalisés selon tests (premier adaptateur à destination fixe en revue).
 - [ ] Modes Local/Cloud/Auto, profils, budget, consentement et motif du routage (première politique pure Rust fusionnée ; intégration et budgets restants).
 - [ ] Gestion catalogue/download/checksum/licence, erreurs, benchmarks.
 - [ ] Projets, fichiers, export/suppression et réglages de confidentialité.
@@ -40,4 +40,4 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [ ] Releases versionnées, documentation utilisateur et procédures de mise à jour.
 
 ## Suivi
-État : première tranche Rust fusionnée ; voir [preuves et limites](../development/RUST_FOUNDATION.md). [Shell Flutter](../development/FLUTTER_SHELL.md) fusionné ; [contrat conversation Rust](../development/CHAT_STREAM.md) en revue ; aucune inférence ni intégration fournisseur. Les jalons applicatifs restent ouverts. Pour chaque changement, noter résultat vérifié, lien commit/PR si disponible, limites et prochain jalon ; pas de pourcentage fictif.
+État : première tranche Rust fusionnée ; voir [preuves et limites](../development/RUST_FOUNDATION.md). [Shell Flutter](../development/FLUTTER_SHELL.md) fusionné ; [contrat conversation Rust](../development/CHAT_STREAM.md) fusionné ; [premier fournisseur API](../development/API_PROVIDER.md) en revue, sans interface connectée ni GGUF. Les jalons applicatifs restent ouverts. Pour chaque changement, noter résultat vérifié, lien commit/PR si disponible, limites et prochain jalon ; pas de pourcentage fictif.
