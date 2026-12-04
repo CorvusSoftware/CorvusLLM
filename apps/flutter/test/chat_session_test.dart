@@ -14,7 +14,9 @@ class ControlledEngine implements LocalEngine {
   @override
   Stream<EngineEvent> generate(String prompt) {
     controller = StreamController<EngineEvent>(
-      onCancel: () { cancelled = true; },
+      onCancel: () {
+        cancelled = true;
+      },
     );
     return controller.stream;
   }
@@ -39,8 +41,12 @@ void main() {
     expect(engine.cancelled, isTrue);
     expect(find.text('Generation stopped'), findsOneWidget);
     expect(find.text('Salut'), findsOneWidget);
-    await engine.controller.close();
-  });
+    // Widget tests run in FakeAsync. Pump the close microtasks instead of
+    // awaiting the controller's done future while the fake clock is idle.
+    unawaited(engine.controller.close());
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  }, timeout: const Timeout(Duration(seconds: 30)));
 
   testWidgets('new chat clears history and cancels active generation',
       (tester) async {
@@ -56,6 +62,10 @@ void main() {
     expect(engine.cancelled, isTrue);
     expect(find.text('First'), findsNothing);
     expect(find.text('How can I help you?'), findsOneWidget);
-    await engine.controller.close();
-  });
+    // Widget tests run in FakeAsync. Pump the close microtasks instead of
+    // awaiting the controller's done future while the fake clock is idle.
+    unawaited(engine.controller.close());
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  }, timeout: const Timeout(Duration(seconds: 30)));
 }
