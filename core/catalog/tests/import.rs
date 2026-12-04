@@ -160,7 +160,10 @@ fn rejects_symlink_public_directory_and_missing_license() {
 #[test]
 fn imports_real_pinned_gguf_fixture() {
     let Some(path) = std::env::var_os("CORVUS_TEST_GGUF") else {
-        assert_ne!(std::env::var("CORVUS_REQUIRE_CATALOG_FIXTURE").as_deref(), Ok("1"));
+        assert_ne!(
+            std::env::var("CORVUS_REQUIRE_CATALOG_FIXTURE").as_deref(),
+            Ok("1")
+        );
         return;
     };
     let fixture = Fixture::new();

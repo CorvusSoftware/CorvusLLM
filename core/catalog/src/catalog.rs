@@ -117,7 +117,10 @@ impl Catalog {
     }
 
     pub fn routing_models(&self) -> Vec<Model> {
-        self.entries.iter().map(|entry| entry.model.clone()).collect()
+        self.entries
+            .iter()
+            .map(|entry| entry.model.clone())
+            .collect()
     }
 
     fn entry_mut(&mut self, id: &str) -> Result<&mut CatalogEntry, CatalogError> {

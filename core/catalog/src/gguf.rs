@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use crate::Sha256;
+
 #[cfg(unix)]
 use crate::CatalogError;
 

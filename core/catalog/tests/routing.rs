@@ -43,7 +43,10 @@ fn registered_remote_model_is_not_routable_until_verified() {
 fn catalog_rejects_bad_ids_duplicates_and_invalid_context() {
     let mut catalog = Catalog::default();
     for invalid in ["", "bad id", "https://example.invalid", "../escape"] {
-        assert_eq!(catalog.register_openai(invalid), Err(CatalogError::InvalidId));
+        assert_eq!(
+            catalog.register_openai(invalid),
+            Err(CatalogError::InvalidId)
+        );
     }
     let id = catalog.register_openai("fixture").unwrap();
     assert_eq!(
@@ -63,7 +66,10 @@ fn checksum_parser_is_strict_and_normalizes_case() {
     let text = "AB".repeat(32);
     let digest: Sha256 = text.parse().unwrap();
     assert_eq!(digest.to_string(), text.to_ascii_lowercase());
-    assert_eq!("x".repeat(64).parse::<Sha256>(), Err(CatalogError::InvalidChecksum));
+    assert_eq!(
+        "x".repeat(64).parse::<Sha256>(),
+        Err(CatalogError::InvalidChecksum)
+    );
     assert!("é".repeat(32).parse::<Sha256>().is_err());
     assert!("ab".parse::<Sha256>().is_err());
 }
@@ -72,7 +78,12 @@ fn checksum_parser_is_strict_and_normalizes_case() {
 fn catalog_has_a_fixed_capacity() {
     let mut catalog = Catalog::default();
     for index in 0..256 {
-        catalog.register_openai(&format!("fixture-{index}")).unwrap();
+        catalog
+            .register_openai(&format!("fixture-{index}"))
+            .unwrap();
     }
-    assert_eq!(catalog.register_openai("extra"), Err(CatalogError::Capacity));
+    assert_eq!(
+        catalog.register_openai("extra"),
+        Err(CatalogError::Capacity)
+    );
 }

@@ -9,6 +9,7 @@ use crate::CatalogError;
 pub struct Sha256([u8; 32]);
 
 impl Sha256 {
+    #[cfg(unix)]
     pub(crate) fn from_bytes(bytes: &[u8]) -> Self {
         let mut digest = [0; 32];
         digest.copy_from_slice(bytes);

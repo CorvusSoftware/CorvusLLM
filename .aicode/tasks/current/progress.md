@@ -1,3 +1,3 @@
-# État : IN_PROGRESS
+# État : READY_FOR_REVIEW
 
-Crate corvus-catalog et huit tests proposés, CI fixture réelle ajoutée, documentation actualisée. Générer Cargo.lock via CI, appliquer rustfmt, rétablir locked ; CI et revue indépendante nécessaires. Registre non persistant et non connecté à UI. README et LICENSE préservés.
+Catalogue et import local, huit tests et fixture réelle en CI. Cargo.lock produit par Cargo (run 47437102655), écarts rustfmt appliqués, vérifications locked restaurées. CI et revue indépendante à confirmer ; pas de registre persistant ni liaison UI. README et LICENSE préservés.
