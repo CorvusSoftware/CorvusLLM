@@ -25,3 +25,6 @@ Générer Android/iOS via Flutter SDK, verrouiller les dépendances résolues, d
 
 ## Diagnostic CI
 Les runs 47353589839 et 47353619461 confirment Rust locked, installation Flutter, résolution des dépendances, gen-l10n et analyse Dart sans erreur. Deux tests de widgets échouent : le finder par tooltip retourne un Tooltip et non un IconButton ; le test de langue renseigne localeTestValue au lieu de localesTestValue, liste utilisée par la résolution Flutter. Corrections ciblées des tests : prédicat typé pour vérifier onPressed, liste de locales simulée et restauration après test. Assertions conservées. Les runs [push 47354068144](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47354068144) et [PR 47354079409](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47354079409) sur 145d82e ont réussi : 11 tests Rust, 5 tests Flutter, analyse sans erreur, lockfile Cargo vérifié. La revue indépendante et le verrou Flutter restent non confirmés.
+
+## Évolution
+Le shell de la PR #2 était sans moteur. La [liaison Flutter locale](FLUTTER_LOCAL_CHAT.md) introduit un flux GGUF configuré explicitement, en revue. Le comportement sans configuration reste identique.

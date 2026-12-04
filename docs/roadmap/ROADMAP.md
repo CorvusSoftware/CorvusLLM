@@ -8,13 +8,13 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [x] Adopter la licence AGPL-3.0-only et établir un README racine durable.
 - [ ] Vérifier outils et versions compatibles sur plateformes cibles.
 - [ ] Initialiser Cargo workspace, CI Rust et premiers garde-fous de taille (PR #1 fusionnée, CI verte ; verrou Cargo vérifié en PR #2 ; revue indépendante non confirmée).
-- [ ] Initialiser Flutter (shell et 5 tests fusionnés), CMake natif fusionné, FFI Rust/C++ en revue et plateformes ; compléter les garde-fous de taille multi-langages.
+- [ ] Initialiser Flutter (shell et 5 tests fusionnés), CMake natif fusionné, FFI Rust/C++ fusionnée et plateformes ; compléter les garde-fous de taille multi-langages.
 
 ## Phase 1 — MVP Chat
-- [ ] UI minimaliste Chat, menu latéral et état modèle (shell fusionné) ; sélecteur réel et historique SQLite restent à faire.
+- [ ] UI minimaliste Chat, menu latéral et état modèle (shell fusionné) ; liaison Flutter locale et historique en mémoire en revue ; sélecteur réel et SQLite restent à faire.
 - [ ] Anglais et français (catalogues et tests initiaux verts, PR #2 fusionnée ; accessibilité complète restante).
 - [ ] Contrat Rust streaming/annulation (machine d'état fusionnée et 12 tests verts en PR #3) ; premier adaptateur Chat Completions et 10 tests loopback/contrat fusionnés en PR #4 ; test API externe autorisé restant.
-- [ ] Inférence GGUF locale via llama.cpp (bibliothèque CPU/ABI C et tests fusionnés en PR #5 ; pont Rust en revue), import, limites mémoire réelles et test hors ligne OS restant à faire.
+- [ ] Inférence GGUF locale via llama.cpp (bibliothèque CPU/ABI C et tests fusionnés en PR #5 ; pont Rust fusionné en PR #6), import, limites mémoire réelles et test hors ligne OS restant à faire.
 - [ ] Build/test sur Android et iOS ; documenter matériel et modèles compatibles.
 
 ## Phase 2 — Fournisseurs et routeur
@@ -40,4 +40,4 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [ ] Releases versionnées, documentation utilisateur et procédures de mise à jour.
 
 ## Suivi
-État : première tranche Rust fusionnée ; voir [preuves et limites](../development/RUST_FOUNDATION.md). [Shell Flutter](../development/FLUTTER_SHELL.md) fusionné ; [contrat conversation Rust](../development/CHAT_STREAM.md) fusionné ; [premier fournisseur API](../development/API_PROVIDER.md) fusionné ; [moteur natif GGUF](../development/GGUF_NATIVE.md) fusionné ; [pont Rust/C++](../development/GGUF_RUST_BRIDGE.md) en revue, sans interface connectée. Les jalons applicatifs restent ouverts. Pour chaque changement, noter résultat vérifié, lien commit/PR si disponible, limites et prochain jalon ; pas de pourcentage fictif.
+État : première tranche Rust fusionnée ; voir [preuves et limites](../development/RUST_FOUNDATION.md). [Shell Flutter](../development/FLUTTER_SHELL.md) fusionné ; [contrat conversation Rust](../development/CHAT_STREAM.md) fusionné ; [premier fournisseur API](../development/API_PROVIDER.md) fusionné ; [moteur natif GGUF](../development/GGUF_NATIVE.md) fusionné ; [pont Rust/C++](../development/GGUF_RUST_BRIDGE.md) fusionné ; [liaison Flutter locale](../development/FLUTTER_LOCAL_CHAT.md) en revue, sans packaging natif. Les jalons applicatifs restent ouverts. Pour chaque changement, noter résultat vérifié, lien commit/PR si disponible, limites et prochain jalon ; pas de pourcentage fictif.

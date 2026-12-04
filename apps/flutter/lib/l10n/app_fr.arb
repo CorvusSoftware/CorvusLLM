@@ -21,5 +21,12 @@
   "appearance": "Apparence",
   "light": "Clair",
   "dark": "Sombre",
-  "close": "Fermer"
+  "close": "Fermer",
+  "localConfigured": "GGUF local · configuré",
+  "localDetail": "Un modèle local de confiance est configuré. Chaque tour utilise un nouveau processus local ; les messages précédents ne sont pas transmis.",
+  "stop": "Arrêter la génération",
+  "generating": "Génération…",
+  "outputLimit": "Limite de sortie atteinte",
+  "generationError": "Échec de la génération locale",
+  "cancelled": "Génération arrêtée"
 }

@@ -76,6 +76,12 @@ jobs:
           export LD_LIBRARY_PATH="$CORVUS_LLAMA_LIB_DIR"
           cargo clippy --locked -p corvus-llama --features native --all-targets -- -D warnings -D clippy::too_many_lines
           cargo test --locked -p corvus-llama --features native -- --test-threads=1
+      - name: Build local process bridge
+        run: |
+          export CORVUS_LLAMA_LIB_DIR="$RUNNER_TEMP/corvus-native/build"
+          export LD_LIBRARY_PATH="$CORVUS_LLAMA_LIB_DIR"
+          cargo clippy --locked -p corvus-bridge --features native --all-targets -- -D warnings -D clippy::too_many_lines
+          cargo build --locked -p corvus-bridge --features native --bin corvus-local
       - name: Install pinned Flutter SDK
         env:
           FLUTTER_VERSION: '3.29.3'
@@ -121,4 +127,9 @@ jobs:
         run: flutter analyze --no-pub
       - name: Flutter widget tests
         working-directory: apps/flutter
-        run: flutter test --no-pub
+        run: |
+          export CORVUS_LOCAL_RUNNER="$GITHUB_WORKSPACE/target/debug/corvus-local"
+          export CORVUS_LOCAL_MODEL="$RUNNER_TEMP/corvus-native/stories260K.gguf"
+          export CORVUS_LLAMA_LIB_DIR="$RUNNER_TEMP/corvus-native/build"
+          export CORVUS_REQUIRE_LOCAL_TEST=1
+          flutter test --no-pub
