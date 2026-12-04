@@ -1,7 +1,7 @@
 # Développement
 
 ## État réel
-Le dépôt comprend maintenant un workspace Rust initial et des tests de routage. La CI est configurée ; les résultats doivent être confirmés. Flutter, CMake/FFI et l'application restent à initialiser. Voir [Première tranche Rust](RUST_FOUNDATION.md) pour les commandes, contrats et limites. Ne pas confondre architecture cible et code existant.
+Le dépôt comprend maintenant un workspace Rust initial et des tests de routage. La CI Rust a réussi sur le premier incrément ; voir les preuves dans le guide ci-dessous. Flutter, CMake/FFI et l'application restent à initialiser. Voir [Première tranche Rust](RUST_FOUNDATION.md) pour les commandes, contrats et limites. Ne pas confondre architecture cible et code existant.
 
 ## Workflow
 1. Confirmer dépôt, branche et état ; lire AGENTS et docs pertinentes.

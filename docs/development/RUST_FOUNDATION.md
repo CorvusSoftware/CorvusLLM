@@ -1,6 +1,6 @@
 # Première tranche Rust
 
-Statut : implémentation initiale sur la branche de développement, validation CI et revue à confirmer. Aucun runtime d'inférence, client HTTP, Flutter, FFI ou agent permanent n'est fourni par cette tranche.
+Statut : implémentation initiale sur la branche de développement, CI validée sur le commit ci-dessous, revue indépendante à effectuer. Aucun runtime d'inférence, client HTTP, Flutter, FFI ou agent permanent n'est fourni par cette tranche.
 
 ## Contrats réels
 - `core/domain/src/model.rs` : `Model`, `ExecutionLocation` (Device/Remote), `Capability` (Text/Vision/Tools).
@@ -27,14 +27,12 @@ Le contrôle physique des fichiers Rust versionnés sous core/ applique 500 lign
 ## Matrice de tests
 `core/router/tests/routing.rs` : 11 cas couvrant mode Local, Auto local prioritaire, consentement distant exact, sélection distante autorisée, Cloud, choix manuel, disponibilité, contexte/capacités, doublons et entrées invalides.
 
-Preuves requises : format, lint, tests et build Cargo ; contrôle de taille. Aucun de ces tests Rust n'a été exécuté dans la session de création : rustc, cargo et Flutter absents, réseau de clonage indisponible. Consulter les checks de la pull request pour les résultats distants. La revue indépendante reste requise. Les cases de roadmap ne doivent être validées qu'après preuve.
+Preuves requises : format, lint, tests et build Cargo ; contrôle de taille. Exécution locale indisponible (rustc, cargo et Flutter absents, réseau de clonage indisponible). Les résultats GitHub Actions sont détaillés ci-dessous. La revue indépendante reste requise. Les cases de roadmap ne doivent être validées qu'après preuve.
 
 ## Prochain incrément
 Après CI verte et revue : générer les manifests et plateformes Flutter via SDK, brancher l'interface au moteur Rust par un contrat testé, puis introduire le streaming et les adaptateurs réels. Ne pas simuler de réponse IA ni de support GGUF.
 
-### Diagnostic CI
-Les runs 47351400407 (deux tentatives) et 47351422055 ont échoué au checkout : Git ne trouve pas la référence SHA demandée (code 128), avant tout test Rust. Correction proposée : checkout explicite de la référence de l'événement et vérification stricte de HEAD contre github.sha ; en cas de référence déplacée, échec explicite plutôt que validation du mauvais code. Résultat du nouveau run à confirmer.
+### Diagnostic CI et preuves
+Les premiers runs ont échoué au checkout par SHA puis ont révélé un conflit SHA-1/SHA-256 (Git exit 128). Le checkout natif initialise le format Git selon l'identifiant attendu (40 ou 64 caractères), récupère la référence de l'événement et vérifie strictement HEAD. Reproduction locale réussie pour les deux formats sur dépôts temporaires. Une différence de rustfmt dans `core/router/src/selection.rs` a ensuite été corrigée sans changement logique.
 
-Les runs 47352143675 et 47352150761 ont isolé la cause : `fatal: mismatched algorithms: client sha1; server sha256`. L'initialisation explicite de Git sélectionne SHA-1 (40 caractères) ou SHA-256 (64 caractères) selon l'identifiant attendu, récupère la référence de l'événement et vérifie strictement HEAD. Le dépôt étant public, aucun jeton n'est nécessaire pour cette lecture. Le résultat CI reste à confirmer.
-
-Le run 47352351260 confirme checkout, toolchain et contrôle de taille réussis ; rustfmt signale une expression à répartir sur plusieurs lignes dans core/router/src/selection.rs. Correction conforme au diff rustfmt, sans changement logique. Test local du checkout sur dépôts temporaires SHA-1 et SHA-256 réussi pour les deux formats.
+Les runs [push 47352499110](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47352499110) et [PR 47352506042](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47352506042) sur `f9a4f08b01465e5395c9dfefb572533e9135de0191e60a6b55f90ecb2011c4f4` ont réussi : checkout exact, installation Rust 1.85.1, taille (6 sources), rustfmt, Clippy, 11 tests réussis / 0 échec, build Cargo. Le problème de CI est résolu sur ce commit. La revue indépendante, Cargo.lock généré et les validations Flutter/FFI restent à faire ; le jalon global ne doit pas être coché.

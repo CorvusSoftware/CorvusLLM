@@ -7,7 +7,7 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [x] Définir AGENTS.md et réserver les dossiers modulaires via marqueurs Git.
 - [x] Adopter la licence AGPL-3.0-only et établir un README racine durable.
 - [ ] Vérifier outils et versions compatibles sur plateformes cibles.
-- [ ] Initialiser Cargo workspace, CI Rust et premiers garde-fous de taille (implémentation initiale en revue ; preuves CI attendues).
+- [ ] Initialiser Cargo workspace, CI Rust et premiers garde-fous de taille (CI Rust verte, revue et lockfile restant à finaliser).
 - [ ] Initialiser Flutter et CMake/FFI ; compléter les garde-fous de taille multi-langages.
 
 ## Phase 1 — MVP Chat
