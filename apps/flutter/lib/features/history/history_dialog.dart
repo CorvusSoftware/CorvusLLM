@@ -31,6 +31,7 @@ class _HistoryDialog extends StatefulWidget {
 class _HistoryDialogState extends State<_HistoryDialog> {
   List<String> _ids = [];
   bool _busy = false;
+  bool _confirming = false;
   bool _failed = false;
   bool _saved = false;
 
@@ -62,20 +63,27 @@ class _HistoryDialogState extends State<_HistoryDialog> {
 
   Future<bool> _confirm(String title, String detail, String action) async {
     final strings = AppLocalizations.of(context)!;
-    return await showDialog<bool>(
-          context: context,
-          builder: (context) => AlertDialog(
-            title: Text(title),
-            content: Text(detail),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(context, false),
-                  child: Text(strings.close)),
-              FilledButton(onPressed: () => Navigator.pop(context, true),
-                  child: Text(action)),
-            ],
-          ),
-        ) ??
-        false;
+    // Keep the underlying actions locked, but do not animate an I/O
+    // progress indicator while waiting for the user's decision.
+    setState(() => _confirming = true);
+    try {
+      return await showDialog<bool>(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: Text(title),
+              content: Text(detail),
+              actions: [
+                TextButton(onPressed: () => Navigator.pop(context, false),
+                    child: Text(strings.close)),
+                FilledButton(onPressed: () => Navigator.pop(context, true),
+                    child: Text(action)),
+              ],
+            ),
+          ) ??
+          false;
+    } finally {
+      if (mounted) setState(() => _confirming = false);
+    }
   }
 
   Future<void> _save() => _operate(() async {
@@ -135,7 +143,7 @@ class _HistoryDialogState extends State<_HistoryDialog> {
                 child: Text(_saved ? strings.historySaved : strings.historySave),
               ),
               if (_failed) Text(strings.historyError),
-              if (_busy) const LinearProgressIndicator(),
+              if (_busy && !_confirming) const LinearProgressIndicator(),
               Expanded(
                 child: _ids.isEmpty && !_busy
                     ? Center(child: Text(strings.historyEmpty))

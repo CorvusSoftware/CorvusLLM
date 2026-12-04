@@ -95,6 +95,8 @@ void main() {
     await openHistory(tester);
     await tester.tap(find.byKey(ValueKey(repository.archives.keys.single)));
     await tester.pumpAndSettle();
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    expect(find.text('Open conversation'), findsWidgets);
     await tester.tap(find.widgetWithText(FilledButton, 'Open conversation'));
     await tester.pumpAndSettle();
     expect(find.text('Fixture question'), findsOneWidget);
@@ -110,11 +112,13 @@ void main() {
     await openHistory(tester);
     await tester.tap(find.byTooltip('Delete saved copy'));
     await tester.pumpAndSettle();
+    expect(find.byType(LinearProgressIndicator), findsNothing);
     await tester.tap(find.text('Close').last);
     await tester.pumpAndSettle();
     expect(repository.archives, contains('saved'));
     await tester.tap(find.byTooltip('Delete saved copy'));
     await tester.pumpAndSettle();
+    expect(find.byType(LinearProgressIndicator), findsNothing);
     await tester.tap(find.widgetWithText(FilledButton, 'Delete saved copy'));
     await tester.pumpAndSettle();
     expect(repository.archives, isEmpty);
