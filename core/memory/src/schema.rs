@@ -24,7 +24,8 @@ pub(crate) fn initialize(connection: &mut Connection) -> Result<(), StoreError> 
     match (application, version) {
         (0, 0) => {
             let objects: i64 =
-                transaction.query_row("SELECT COUNT(*) FROM sqlite_schema", [], |row| row.get(0))?;
+                transaction
+                    .query_row("SELECT COUNT(*) FROM sqlite_schema", [], |row| row.get(0))?;
             if objects != 0 {
                 return Err(StoreError::UnsupportedSchema);
             }

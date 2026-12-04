@@ -70,9 +70,8 @@ impl HistoryStore {
         match current {
             None => {
                 let count: i64 =
-                    transaction.query_row("SELECT COUNT(*) FROM conversations", [], |row| {
-                        row.get(0)
-                    })?;
+                    transaction
+                        .query_row("SELECT COUNT(*) FROM conversations", [], |row| row.get(0))?;
                 if count >= MAX_CONVERSATIONS {
                     return Err(StoreError::Capacity);
                 }

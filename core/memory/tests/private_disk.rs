@@ -73,7 +73,9 @@ fn rejects_future_schema_and_unrelated_database_without_migration() {
     drop(HistoryStore::open(&path).unwrap());
     {
         let connection = Connection::open(&path).unwrap();
-        connection.execute_batch("PRAGMA user_version = 99").unwrap();
+        connection
+            .execute_batch("PRAGMA user_version = 99")
+            .unwrap();
     }
     assert_eq!(
         HistoryStore::open(&path).err(),
@@ -82,7 +84,9 @@ fn rejects_future_schema_and_unrelated_database_without_migration() {
     let other = fixture.0.join("other.sqlite3");
     {
         let connection = Connection::open(&other).unwrap();
-        connection.execute_batch("CREATE TABLE unrelated (id INTEGER)").unwrap();
+        connection
+            .execute_batch("CREATE TABLE unrelated (id INTEGER)")
+            .unwrap();
     }
     fs::set_permissions(&other, fs::Permissions::from_mode(0o600)).unwrap();
     assert_eq!(
@@ -98,12 +102,21 @@ fn rejects_links_and_public_permissions() {
     drop(HistoryStore::open(&path).unwrap());
     let link = fixture.0.join("link.sqlite3");
     symlink(&path, &link).unwrap();
-    assert_eq!(HistoryStore::open(&link).err(), Some(StoreError::InvalidPath));
+    assert_eq!(
+        HistoryStore::open(&link).err(),
+        Some(StoreError::InvalidPath)
+    );
     fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).unwrap();
-    assert_eq!(HistoryStore::open(&path).err(), Some(StoreError::InvalidPath));
+    assert_eq!(
+        HistoryStore::open(&path).err(),
+        Some(StoreError::InvalidPath)
+    );
     fs::set_permissions(&path, fs::Permissions::from_mode(0o600)).unwrap();
     fs::set_permissions(&fixture.0, fs::Permissions::from_mode(0o755)).unwrap();
-    assert_eq!(HistoryStore::open(&path).err(), Some(StoreError::InvalidPath));
+    assert_eq!(
+        HistoryStore::open(&path).err(),
+        Some(StoreError::InvalidPath)
+    );
 }
 
 #[test]

@@ -1,3 +1,3 @@
-# État : IN_PROGRESS
+# État : READY_FOR_REVIEW
 
-Crate corvus-memory et migration v1, neuf tests écrits, docs et roadmap actualisées. Cargo.lock à générer via CI puis contrôle locked à restaurer ; revue indépendante et CI finale non confirmées. Pas de liaison Flutter, aucun stockage automatique. README et LICENSE préservés.
+Crate corvus-memory, migration v1 et neuf tests proposés. Cargo.lock produit par Cargo (run 47428856724), écarts rustfmt appliqués, CI locked restaurée. CI et revue indépendante à confirmer ; pas de liaison Flutter ni stockage automatique. README et LICENSE préservés.
