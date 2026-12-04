@@ -1,10 +1,10 @@
 # Stack polyglotte
 
-Choix de conception initiaux ; aucune version, dépendance ou toolchain n'est encore installée ou validée.
+Choix de conception ; Rust 1.85.1 validé en CI sur la première tranche. Flutter 3.29.3 proposé en CI pour le shell, validation à confirmer. Les autres toolchains restent à établir.
 
 | Langage | Responsabilité | Outils cibles |
 |---|---|---|
-| Dart | Présentation, navigation, état UI, localisation | Flutter, Riverpod, gen_l10n/ARB |
+| Dart | Présentation, navigation, état UI, localisation | Flutter, état local initial, gen_l10n/ARB ; Riverpod si complexité justifiée |
 | Rust | Domaine, streaming, routeur, providers, mémoire, permissions, orchestration, services | Cargo workspace, Tokio, Axum si HTTP serveur |
 | C/C++ | Inference GGUF et audio natif, ABI C stable | llama.cpp, CMake ; whisper.cpp facultatif |
 | SQL | Stockage et migrations | SQLite local ; PostgreSQL/pgvector serveur si justifié |
