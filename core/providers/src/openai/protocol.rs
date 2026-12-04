@@ -29,7 +29,8 @@ pub(super) fn consume(
         if stopped {
             return Err(ProviderError::InvalidResponse);
         }
-        let chunk: Value = serde_json::from_str(&data).map_err(|_| ProviderError::InvalidResponse)?;
+        let chunk: Value =
+            serde_json::from_str(&data).map_err(|_| ProviderError::InvalidResponse)?;
         stopped = apply_chunk(&chunk, generation, emit)?;
     }
 }

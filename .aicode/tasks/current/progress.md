@@ -1,3 +1,3 @@
-# État : IN_PROGRESS
+# État : READY_FOR_REVIEW
 
-Adaptateur API, tests et docs proposés. La première CI doit générer le lockfile exact via Cargo ; récupérer celui-ci depuis la preuve, appliquer rustfmt et rétablir les checks locked avant la PR. Aucun appel réseau réel de fournisseur. README et LICENSE préservés.
+Adaptateur API, 10 tests écrits et Cargo.lock généré en CI (run 47357616580), corrections rustfmt intégrées. Les vérifications locked sont restaurées ; revue et CI complète à confirmer. Prochain : consulter les logs, revoir la frontière de consentement et les licences, puis connexion Flutter/Rust et GGUF. Aucun appel de fournisseur réel. README et LICENSE préservés.

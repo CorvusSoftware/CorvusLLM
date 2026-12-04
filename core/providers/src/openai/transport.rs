@@ -22,7 +22,8 @@ pub(super) fn send(
     api_key: &str,
     emit: &mut impl FnMut(&Generation, StreamEvent<'_>) -> Result<(), ChatError>,
 ) -> Result<(), ProviderError> {
-    if api_key.is_empty() || api_key.len() > 4096 || !api_key.bytes().all(|b| b.is_ascii_graphic()) {
+    if api_key.is_empty() || api_key.len() > 4096 || !api_key.bytes().all(|b| b.is_ascii_graphic())
+    {
         return Err(ProviderError::InvalidCredential);
     }
     let deadline = Instant::now() + STREAM_DEADLINE;
@@ -63,5 +64,10 @@ pub(super) fn send(
     if !is_sse {
         return Err(ProviderError::InvalidResponse);
     }
-    protocol::consume(BufReader::new(response), &request.generation, deadline, emit)
+    protocol::consume(
+        BufReader::new(response),
+        &request.generation,
+        deadline,
+        emit,
+    )
 }

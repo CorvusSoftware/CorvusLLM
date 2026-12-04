@@ -67,7 +67,10 @@ impl<R: BufRead> SseReader<R> {
         let mut line = Vec::new();
         loop {
             check(generation, deadline)?;
-            let buffer = self.reader.fill_buf().map_err(|_| ProviderError::Transport)?;
+            let buffer = self
+                .reader
+                .fill_buf()
+                .map_err(|_| ProviderError::Transport)?;
             if buffer.is_empty() {
                 return Err(ProviderError::InvalidResponse);
             }

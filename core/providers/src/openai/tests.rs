@@ -44,15 +44,22 @@ fn active() -> (Conversation, Generation) {
 
 fn fixture(status: &str, body: &str) -> (String, JoinHandle<(String, Value)>) {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-    let endpoint = format!("http://{}/v1/chat/completions", listener.local_addr().unwrap());
+    let endpoint = format!(
+        "http://{}/v1/chat/completions",
+        listener.local_addr().unwrap()
+    );
     let response = format!(
         "HTTP/1.1 {status}\r\nContent-Type: text/event-stream\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
         body.len()
     );
     let thread = thread::spawn(move || {
         let (mut socket, _) = listener.accept().unwrap();
-        socket.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
-        socket.set_write_timeout(Some(Duration::from_secs(5))).unwrap();
+        socket
+            .set_read_timeout(Some(Duration::from_secs(5)))
+            .unwrap();
+        socket
+            .set_write_timeout(Some(Duration::from_secs(5)))
+            .unwrap();
         let mut reader = BufReader::new(&mut socket);
         let mut headers = String::new();
         loop {
@@ -132,7 +139,9 @@ fn streams_real_http_fixture_and_checks_request_body() {
 
     let (headers, body) = server.join().unwrap();
     assert!(headers.starts_with("POST /v1/chat/completions HTTP/"));
-    assert!(headers.to_ascii_lowercase().contains("authorization: bearer fixture-key"));
+    assert!(headers
+        .to_ascii_lowercase()
+        .contains("authorization: bearer fixture-key"));
     assert_eq!(body["model"], "fixture-model");
     assert_eq!(body["messages"][0]["content"], "fixture prompt");
     assert_eq!(body["messages"].as_array().unwrap().len(), 1);
@@ -201,18 +210,23 @@ fn cancellation_between_events_stops_the_stream() {
 fn duplicate_execution_claim_cannot_send_again() {
     let (mut conversation, generation) = active();
     let first = PreparedRequest::new(&conversation, &generation, &permission()).unwrap();
-    let second = PreparedRequest::new(&conversation, &generation, &permission()).unwrap();
-    let (endpoint, server) = fixture("200 OK", STOP);
+    let mut second =
+        Some(PreparedRequest::new(&conversation, &generation, &permission()).unwrap());
+    let (endpoint, server) = fixture("200 OK", &format!("{DELTA}{STOP}"));
     first
         .execute_to(&endpoint, false, "fixture-key", |id, event| {
+            if let Some(duplicate) = second.take() {
+                assert_eq!(
+                    duplicate.execute_to(&endpoint, false, "fixture-key", |_, _| {
+                        panic!("duplicate event")
+                    }),
+                    Err(ProviderError::AlreadyStarted)
+                );
+            }
             conversation.apply(id, event)
         })
         .unwrap();
     server.join().unwrap();
-    assert_eq!(
-        second.execute("fixture-key", |_, _| panic!("duplicate event")),
-        Err(ProviderError::AlreadyStarted)
-    );
 }
 
 #[test]
@@ -229,5 +243,34 @@ fn oversized_event_is_rejected_before_accumulation() {
     assert_eq!(
         conversation.turns()[0].status(),
         TurnStatus::Failed(Failure::OutputLimit)
+    );
+}
+
+#[test]
+fn prepared_request_cannot_execute_after_conversation_finishes() {
+    let (mut conversation, generation) = active();
+    let prepared = PreparedRequest::new(&conversation, &generation, &permission()).unwrap();
+    conversation.apply(&generation, StreamEvent::Finished).unwrap();
+    assert_eq!(
+        prepared.execute_to("http://127.0.0.1:0", false, "fixture-key", |_, _| {
+            panic!("terminal generation emitted an event")
+        }),
+        Err(ProviderError::Cancelled)
+    );
+}
+
+#[test]
+fn malformed_json_is_not_accepted_as_completion() {
+    let (mut conversation, generation) = active();
+    let prepared = PreparedRequest::new(&conversation, &generation, &permission()).unwrap();
+    let (endpoint, server) = fixture("200 OK", "data: {broken}\n\n");
+    let result = prepared.execute_to(&endpoint, false, "fixture-key", |id, event| {
+        conversation.apply(id, event)
+    });
+    server.join().unwrap();
+    assert_eq!(result, Err(ProviderError::InvalidResponse));
+    assert_eq!(
+        conversation.turns()[0].status(),
+        TurnStatus::Failed(Failure::InvalidResponse)
     );
 }

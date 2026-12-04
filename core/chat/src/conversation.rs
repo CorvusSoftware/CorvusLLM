@@ -102,7 +102,10 @@ impl Conversation {
                 }
                 turn.assistant.push_str(delta);
             }
-            StreamEvent::Finished => turn.status = TurnStatus::Completed,
+            StreamEvent::Finished => {
+                turn.generation.request_stop();
+                turn.status = TurnStatus::Completed;
+            }
             StreamEvent::Failed(failure) => {
                 turn.generation.request_stop();
                 turn.status = TurnStatus::Failed(failure);
