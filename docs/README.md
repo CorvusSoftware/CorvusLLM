@@ -1,6 +1,6 @@
 # Documentation CorvusLLM
 
-État : fondation Rust et interface Flutter fusionnées ; moteur de conversation fusionné ; premier adaptateur API fusionné ; moteur natif GGUF fusionné ; pont Rust/C++ fusionné ; liaison Flutter locale fusionnée ; liaison API Flutter fusionnée ; stockage SQLite fusionné ; historique Flutter en revue. Ce répertoire est la source de vérité documentaire ; les manifests et le code restent les preuves de l'état réel.
+État : fondation Rust et interface Flutter fusionnées ; moteur de conversation fusionné ; premier adaptateur API fusionné ; moteur natif GGUF fusionné ; pont Rust/C++ fusionné ; liaison Flutter locale fusionnée ; liaison API Flutter fusionnée ; stockage SQLite fusionné ; historique Flutter fusionné ; catalogue partagé et import GGUF en revue. Ce répertoire est la source de vérité documentaire ; les manifests et le code restent les preuves de l'état réel.
 
 ## Index
 - [Vision et expérience utilisateur](product/VISION.md)
@@ -23,6 +23,7 @@
 - [Liaison API Flutter](development/FLUTTER_API_CHAT.md)
 - [Persistance SQLite](development/SQLITE_HISTORY.md)
 - [Historique Flutter](development/FLUTTER_HISTORY.md)
+- [Catalogue et import GGUF](development/MODEL_CATALOG.md)
 - [Décision pont local](architecture/decisions/0002-local-process-bridge.md)
 - [Qualité, refactorisation et tests](development/QUALITY.md)
 - [Déploiement et exploitation](operations/DEPLOYMENT.md)

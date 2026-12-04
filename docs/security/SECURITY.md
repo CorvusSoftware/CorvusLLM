@@ -19,4 +19,7 @@ Voir [liaison API Flutter](../development/FLUTTER_API_CHAT.md) : consentement pa
 ## Historique local
 Le [stockage SQLite](../development/SQLITE_HISTORY.md) fusionné ne contient aucun champ de credential ; le texte peut contenir des secrets saisis. Base non chiffrée, permissions privées Unix, révisions atomiques et suppression logique. Effacement physique, sauvegardes, rétention, consentement de conservation et audit restent ouverts. Le répertoire doit être fiable.
 
-La [liaison historique Flutter](../development/FLUTTER_HISTORY.md) en revue enregistre seulement des copies explicites, avec avertissement de base non chiffrée. Aucun transfert des archives au fournisseur, aucune clé dans le protocole. Les messages peuvent contenir des secrets ; le processus et le répertoire doivent être fiables. Suppression logique confirmée par l'utilisateur, pas d'effacement physique garanti.
+La [liaison historique Flutter](../development/FLUTTER_HISTORY.md) fusionnée enregistre seulement des copies explicites, avec avertissement de base non chiffrée. Aucun transfert des archives au fournisseur, aucune clé dans le protocole. Les messages peuvent contenir des secrets ; le processus et le répertoire doivent être fiables. Suppression logique confirmée par l'utilisateur, pas d'effacement physique garanti.
+
+## Import GGUF
+Voir [catalogue et import](../development/MODEL_CATALOG.md) : copie bornée, checksum attendu de source fiable, destination privée, publication sans écrasement. Un checksum ne prouve ni provenance cryptographique signée ni sécurité du parseur. Le registre ne déclare pas les capacités par défaut. Isolation, validation complète GGUF, quotas et audit restent requis.

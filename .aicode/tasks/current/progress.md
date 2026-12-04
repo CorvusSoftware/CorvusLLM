@@ -1,5 +1,3 @@
-# État : READY_FOR_REVIEW
+# État : IN_PROGRESS
 
-Pont archive, menu, dialogue, restauration et sept tests proposés. Cargo.lock produit par Cargo (run 47434551707), vérifications locked restaurées ; CI et revue indépendante à confirmer. README et LICENSE préservés.
-
-CI 47434712695 et 47434741309 : Rust, natif, analyse Dart et 15/17 tests Flutter verts. Correction du dialogue et assertions d'absence d'animation pendant confirmation publiées ; nouvelle CI à vérifier.
+Crate corvus-catalog et huit tests proposés, CI fixture réelle ajoutée, documentation actualisée. Générer Cargo.lock via CI, appliquer rustfmt, rétablir locked ; CI et revue indépendante nécessaires. Registre non persistant et non connecté à UI. README et LICENSE préservés.
