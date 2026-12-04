@@ -26,9 +26,9 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [ ] MCP et permissions par outil, provenance, défense prompt injection.
 - [ ] Voix STT/TTS et images selon capacités, tests d'accessibilité.
 
-## Phase 4 — Work et Dot
+## Phase 4 — Work et Companion
 - [ ] Work : missions bornées, plan, sandbox, fichiers, rapport de preuves.
-- [ ] Dot : objectifs, mémoire, scheduler durable, reprise/idempotence, approbation, délégation et notifications.
+- [ ] Companion : objectifs, mémoire, scheduler durable, reprise/idempotence, approbation, délégation et notifications.
 - [ ] Runtime permanent auto-hébergeable et option cloud explicite ; tests de redémarrage, quotas et arrêt d'urgence.
 
 ## Phase 5 — Extension et distribution

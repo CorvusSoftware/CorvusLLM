@@ -16,7 +16,7 @@ Lignes physiques, blancs/commentaires inclus. Au-delà de la cible : revue et re
 | FFI/C++ | ownership, invalid input, libération, stress, sanitizers si possibles |
 | Providers | fixtures synthétiques, faux serveurs SSE, rate limit, timeout |
 | Persistance | migrations, sauvegarde/reprise, suppression, isolation |
-| Dot/Work | reprise, scheduler, idempotence, budgets, approbations, sandbox |
+| Companion/Work | reprise, scheduler, idempotence, budgets, approbations, sandbox |
 | Intégration | GGUF réel léger autorisé, API simulées, local sans réseau |
 | E2E | appareils/OS cibles, UI, performance et crash recovery |
 

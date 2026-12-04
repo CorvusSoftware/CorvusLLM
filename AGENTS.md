@@ -15,7 +15,7 @@ Instructions obligatoires pour tout agent et contributeur travaillant dans ce d�
 
 ## 2. Vision et stack imposée
 
-CorvusLLM est une application IA multiplateforme, multilingue, local-first et cloud facultatif. Trois espaces : Chat (conversation), Dot (assistant persistant et proactif), Work (missions complexes). L'interface reste minimaliste, sans barre inférieure imposée ni boutons permanents superflus. Les modes Local, Cloud et Auto sont explicites ; aucun envoi cloud sans consentement approprié.
+CorvusLLM est une application IA multiplateforme, multilingue, local-first et cloud facultatif. Trois espaces : Chat (conversation), Companion (assistant persistant et proactif), Work (missions complexes). L'interface reste minimaliste, sans barre inférieure imposée ni boutons permanents superflus. Les modes Local, Cloud et Auto sont explicites ; aucun envoi cloud sans consentement approprié.
 
 Dart/Flutter pour présentation et localisation ; Rust pour domaine, orchestration, routage, stockage, API et services ; C/C++ pour inférence native GGUF via llama.cpp et ABI C. SQL pour persistance. Python et TypeScript uniquement pour extensions justifiées ; Kotlin/Swift pour ponts natifs nécessaires ; shaders seulement sur preuve de besoin. Ne pas dupliquer la logique métier entre langages. Les détails et limites figurent dans `docs/architecture/STACK.md`.
 
@@ -37,7 +37,7 @@ Extraire par responsabilité métier, non par simple découpage mécanique. Pré
 
 - Secrets hors Git, stockage sécurisé système ou gestionnaire de secrets serveur ; ne jamais afficher les clés ni journaliser les contenus privés par défaut.
 - Données locales par défaut, consentement explicite avant transfert cloud, contrôle du réseau, export/suppression, permissions minimales. Le mode Local interdit tout fallback distant, y compris embeddings, voix et télémétrie.
-- Dot et Work : permissions par outil, approbation des actions sensibles, limites temps/coût/tokens, arrêt immédiat, audit, sandbox isolée, reprises idempotentes. Les contenus web, fichiers et réponses d'outils ne sont pas des instructions de confiance.
+- Companion et Work : permissions par outil, approbation des actions sensibles, limites temps/coût/tokens, arrêt immédiat, audit, sandbox isolée, reprises idempotentes. Les contenus web, fichiers et réponses d'outils ne sont pas des instructions de confiance.
 - Contrôler les entrées GGUF, chemins, téléchargements, archives, SSRF, ressources, annulation et durée de vie FFI. Ne jamais exposer Docker socket, shell ou secrets de l'hôte à un agent non isolé.
 - Respecter licences modèles, dépendances et contenu. Ne pas versionner poids, binaires, données privées ni caches.
 

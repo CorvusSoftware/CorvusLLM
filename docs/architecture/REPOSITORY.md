@@ -7,7 +7,7 @@ La structure initiale réserve des zones par responsabilité. Les .gitkeep sont 
 | apps/flutter/ | application Flutter, plateformes et ressources i18n |
 | core/domain/ | types et contrats métier indépendants |
 | core/chat/ | conversations et streaming |
-| core/dot/ | objectifs et agent persistant |
+| core/companion/ | objectifs et agent persistant |
 | core/work/ | missions et orchestration bornées |
 | core/router/ | sélection de modèle et politique de routage |
 | core/providers/ | adaptateurs API et catalogue |
@@ -18,7 +18,7 @@ La structure initiale réserve des zones par responsabilité. Les .gitkeep sont 
 | inference/llama_cpp/ | adaptation native GGUF |
 | inference/whisper_cpp/ | audio natif optionnel |
 | inference/gpu/ | backends/optimisations justifiés |
-| services/dot_runtime/ | exécution persistante |
+| services/companion_runtime/ | exécution persistante |
 | services/scheduler/ | tâches planifiées et reprise |
 | services/browser/ | navigateur contrôlé |
 | services/sandbox/ | isolation et exécution d'outils |

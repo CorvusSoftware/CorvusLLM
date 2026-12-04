@@ -9,7 +9,7 @@
 - [Langages et stack](architecture/STACK.md)
 - [Arborescence et frontières](architecture/REPOSITORY.md)
 - [Décision initiale](architecture/decisions/0001-local-first-polyglot.md)
-- [Chat, Dot et Work](features/EXPERIENCES.md)
+- [Chat, Companion et Work](features/EXPERIENCES.md)
 - [Modèles GGUF, API et routeur](features/MODELS.md)
 - [Sécurité et confidentialité](security/SECURITY.md)
 - [Guide de développement](development/DEVELOPMENT.md)

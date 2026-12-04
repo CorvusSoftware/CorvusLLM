@@ -1,6 +1,6 @@
 # CorvusLLM
 
-Local-first, cloud-optional, multilingual AI application for GGUF models and remote APIs, with Chat, Dot and Work.
+Local-first, cloud-optional, multilingual AI application for GGUF models and remote APIs, with Chat, Companion and Work.
 
 **Status:** project initialization; no executable application yet.
 
