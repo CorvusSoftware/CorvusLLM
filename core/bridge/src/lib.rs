@@ -9,6 +9,8 @@ use serde_json::json;
 
 pub mod cloud;
 pub mod history;
+#[cfg(feature = "native")]
+pub mod model_probe;
 
 pub const PROTOCOL_VERSION: u32 = 1;
 

@@ -16,6 +16,7 @@ corvus-domain = { path = "../domain" }
 corvus-router = { path = "../router" }
 corvus-providers = { path = "../providers" }
 corvus-memory = { path = "../memory" }
+corvus-catalog = { path = "../catalog" }
 corvus-llama = { path = "../../inference/llama_cpp/rust" }
 serde_json = "1.0"
 
@@ -31,6 +32,11 @@ path = "src/bin/cloud.rs"
 [[bin]]
 name = "corvus-history"
 path = "src/bin/history.rs"
+
+[[bin]]
+name = "corvus-probe"
+path = "src/bin/probe.rs"
+required-features = ["native"]
 
 [lints]
 workspace = true

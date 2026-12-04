@@ -102,7 +102,7 @@ int32_t decode_completion(llama_model *model, const DecodeRequest &request) {
     if (!context) {
         return CORVUS_LLAMA_LOAD_FAILED;
     }
-    if (tokens.size() + request.max_new_tokens > llama_n_ctx(context.get())) {
+    if (llama_n_ctx(context.get()) < request.context_tokens) {
         return CORVUS_LLAMA_CONTEXT_LIMIT;
     }
     return run_loop(context.get(), vocab, tokens, request);
