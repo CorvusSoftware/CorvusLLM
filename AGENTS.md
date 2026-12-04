@@ -1,4 +1,4 @@
-# AGENTS.md — CorvusLLM
+# AGENTS.md - CorvusLLM
 
 Instructions obligatoires pour tout agent et contributeur travaillant dans ce dépôt. Lire les instructions locales applicables avant de modifier un sous-arbre. Les politiques de sécurité et les demandes explicites du mainteneur priment ; signaler les conflits. Ne pas élargir le périmètre à un autre dépôt.
 
