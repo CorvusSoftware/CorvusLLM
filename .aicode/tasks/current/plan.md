@@ -1,3 +1,3 @@
-# Persistance SQLite
+# Historique Flutter
 
-DEEP : stockage privé, migrations, concurrence, révisions et suppression. Crate core/memory et SQL versionné, pas de clé ni activation UI. P0 réouverture disque, refus schéma/permissions, stale writes, cascade, Unicode/états. P1 CI Rust/native/Flutter. Générer verrou Cargo en CI, puis rétablir locked. Revue indépendante et chiffrement/quotas/liaison UI ouverts.
+DEEP : persistance privée et transport. Objectif : sauvegarde explicite sans overwrite, liste, restauration Local, suppression confirmée par révision, limites et erreurs. P0 tests contrat Rust, réel fichier via processus Dart, widgets et état ; P1 Rust/native/Flutter. Aucun stockage automatique, coffre, export, contexte multi-tour ou packaging. Générer verrou Cargo en CI et restaurer locked.
