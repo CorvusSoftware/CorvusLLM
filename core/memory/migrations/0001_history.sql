@@ -1,4 +1,11 @@
 -- SPDX-License-Identifier: AGPL-3.0-only
+CREATE TABLE history_metadata (
+    singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+    last_revision INTEGER NOT NULL CHECK (last_revision >= 0)
+) STRICT;
+
+INSERT INTO history_metadata VALUES (1, 0);
+
 CREATE TABLE conversations (
     id TEXT PRIMARY KEY NOT NULL
         CHECK (length(CAST(id AS BLOB)) BETWEEN 1 AND 128),

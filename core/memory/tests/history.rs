@@ -66,7 +66,8 @@ fn deletion_removes_turns_and_leaves_other_conversations() {
     store.delete("a", 1).unwrap();
     assert!(store.load("a").unwrap().is_none());
     assert_eq!(store.list_ids().unwrap(), ["b"]);
-    store.save("a", None, &[]).unwrap();
+    assert_eq!(store.save("a", None, &[]), Ok(3));
+    assert_eq!(store.delete("a", 1), Err(StoreError::Conflict));
     assert!(store.load("a").unwrap().unwrap().turns.is_empty());
 }
 

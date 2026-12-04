@@ -66,7 +66,8 @@ impl HistoryStore {
         if expected != current {
             return Err(StoreError::Conflict);
         }
-        let revision = match current {
+        let revision = next_revision(&transaction)?;
+        match current {
             None => {
                 let count: i64 =
                     transaction.query_row("SELECT COUNT(*) FROM conversations", [], |row| {
@@ -75,19 +76,19 @@ impl HistoryStore {
                 if count >= MAX_CONVERSATIONS {
                     return Err(StoreError::Capacity);
                 }
-                transaction.execute("INSERT INTO conversations VALUES (?1, 1)", [id])?;
-                1
+                transaction.execute(
+                    "INSERT INTO conversations VALUES (?1, ?2)",
+                    params![id, revision],
+                )?;
             }
-            Some(current) => {
-                let next = current.checked_add(1).ok_or(StoreError::Capacity)?;
+            Some(_) => {
                 transaction.execute(
                     "UPDATE conversations SET revision = ?2 WHERE id = ?1",
-                    params![id, next],
+                    params![id, revision],
                 )?;
                 transaction.execute("DELETE FROM turns WHERE conversation_id = ?1", [id])?;
-                next
             }
-        };
+        }
         {
             let mut statement =
                 transaction.prepare("INSERT INTO turns VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)")?;
@@ -178,4 +179,18 @@ impl HistoryStore {
         }
         Ok(())
     }
+}
+
+fn next_revision(transaction: &rusqlite::Transaction<'_>) -> Result<i64, StoreError> {
+    let current: i64 = transaction.query_row(
+        "SELECT last_revision FROM history_metadata WHERE singleton = 1",
+        [],
+        |row| row.get(0),
+    )?;
+    let revision = current.checked_add(1).ok_or(StoreError::Capacity)?;
+    transaction.execute(
+        "UPDATE history_metadata SET last_revision = ?1 WHERE singleton = 1",
+        [revision],
+    )?;
+    Ok(revision)
 }
