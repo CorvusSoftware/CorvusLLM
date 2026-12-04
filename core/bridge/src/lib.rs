@@ -22,7 +22,10 @@ pub fn read_prompt(input: impl Read) -> io::Result<String> {
         .take((MAX_INPUT_BYTES + 1) as u64)
         .read_to_string(&mut prompt)?;
     if prompt.len() > MAX_INPUT_BYTES || prompt.trim().is_empty() {
-        return Err(io::Error::new(io::ErrorKind::InvalidInput, "invalid prompt"));
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "invalid prompt",
+        ));
     }
     Ok(prompt)
 }

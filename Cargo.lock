@@ -72,6 +72,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "corvus-bridge"
+version = "0.1.0"
+dependencies = [
+ "corvus-chat",
+ "corvus-domain",
+ "corvus-llama",
+ "corvus-router",
+ "serde_json",
+]
+
+[[package]]
 name = "corvus-chat"
 version = "0.1.0"
 dependencies = [

@@ -79,7 +79,7 @@ class _LocalRun {
         environment: {'LD_LIBRARY_PATH': library},
       );
       _process = process;
-      stderr = process.stderr.drain<void>();
+      stderr = process.stderr.drain<void>().catchError((Object _) {});
       if (_cancelled) {
         process.kill(ProcessSignal.sigkill);
         // Drain both pipes even when cancellation won the launch race.
@@ -93,7 +93,9 @@ class _LocalRun {
       process.stdin.add(input);
       await process.stdin.close();
       final terminal = await _readOutput(process.stdout);
-      if (await process.exitCode != 0 || _timedOut || terminal == null) {
+      final exitCode = await process.exitCode;
+      _process = null;
+      if (exitCode != 0 || _timedOut || terminal == null) {
         throw const FormatException('Incomplete generation');
       }
       if (!_cancelled) _events.add(terminal);
@@ -101,13 +103,16 @@ class _LocalRun {
       if (!_cancelled) _events.add(const EngineEvent(EngineEventType.error));
     } finally {
       timer?.cancel();
-      final process = _process;
-      if (process != null) {
-        process.kill(ProcessSignal.sigkill);
-        await process.exitCode;
+      try {
+        final process = _process;
+        if (process != null) {
+          process.kill(ProcessSignal.sigkill);
+          await process.exitCode;
+        }
+        await stderr;
+      } finally {
+        unawaited(_events.close());
       }
-      await stderr;
-      unawaited(_events.close());
     }
   }
 

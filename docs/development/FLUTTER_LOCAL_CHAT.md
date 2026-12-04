@@ -29,4 +29,4 @@ Les chemins absolus ci-dessus sont des paramètres. Les plateformes Flutter nati
 
 ## Limites
 
-Choix transitoire de transport local : [ADR](../architecture/decisions/0002-local-process-bridge.md). Revue sécurité et CI à confirmer. Pas encore d'API reliée à l'interface, pas d'import de modèles, de SQLite, de clés sécurisées, de packaging Linux, de FFI mobile, de GPU, de contexte multi-tour ou d'isolation OS. Ne pas annoncer une application distribuable avant les preuves correspondantes.
+Choix transitoire de transport local : [ADR](../architecture/decisions/0002-local-process-bridge.md). Cargo.lock généré par Cargo dans le run 47368751431, récupéré à l'identique ; écart rustfmt corrigé, CI locked restaurée. Revue sécurité et CI finale à confirmer. Pas encore d'API reliée à l'interface, pas d'import de modèles, de SQLite, de clés sécurisées, de packaging Linux, de FFI mobile, de GPU, de contexte multi-tour ou d'isolation OS. Ne pas annoncer une application distribuable avant les preuves correspondantes.
