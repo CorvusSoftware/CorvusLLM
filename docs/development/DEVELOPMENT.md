@@ -14,3 +14,5 @@ Le dépôt comprend maintenant un workspace Rust initial et des tests de routage
 Rust/Cargo : toolchain initiale 1.85.1 épinglée. Flutter 3.29.3 est la version initiale proposée en CI. Restent compilateur C/C++/CMake, SDK Android, Xcode sur macOS ; Node seulement si module actif. Python 3 sert au contrôle de taille. Versions et installations à définir après vérification. Créer manifests et lockfiles via outils officiels, enregistrer les commandes réellement exécutées ici ou dans une sous-page indexée. Les commandes standards de l'écosystème ne sont pas des commandes validées du dépôt.
 
 Branches de travail après initialisation, commits atomiques en anglais, revue avant fusion. Pas de dépendance, publication ou modification d'environnement hors périmètre. Les éventuels fichiers de suivi agent ne dupliquent pas docs/.
+
+Le [stockage SQLite](SQLITE_HISTORY.md) introduit un crate Rust en revue ; ses tests s'exécutent avec le workspace Cargo, sans moteur GGUF ni UI.

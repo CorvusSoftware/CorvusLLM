@@ -17,6 +17,8 @@
 *.sqlite-shm
 *.sqlite3-wal
 *.sqlite3-shm
+*.sqlite-journal
+*.sqlite3-journal
 # Build and cache
 .dart_tool/
 .flutter-plugins-dependencies

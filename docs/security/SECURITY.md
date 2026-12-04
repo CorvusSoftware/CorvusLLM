@@ -15,3 +15,6 @@ Les journaux d'audit contiennent métadonnées nécessaires et redaction, pas le
 
 ## Prototype API Flutter
 Voir [liaison API Flutter](../development/FLUTTER_API_CHAT.md) : consentement par message, clé éphémère via stdin, destination fixe et pas de stockage. Le client et le processus doivent être fiables ; aucun coffre système, authentification IPC, isolation OS ni effacement garanti des secrets en mémoire. Revue indépendante requise avant distribution.
+
+## Historique local
+Le [stockage SQLite](../development/SQLITE_HISTORY.md) en revue ne contient aucun champ de credential ; le texte peut contenir des secrets saisis. Base non chiffrée, permissions privées Unix, révisions atomiques et suppression logique. Effacement physique, sauvegardes, rétention, consentement de conservation et audit restent ouverts. Le répertoire doit être fiable.
