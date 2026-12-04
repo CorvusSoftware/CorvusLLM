@@ -22,3 +22,6 @@ Le SDK n'est pas installé dans l'environnement local de création ; consulter l
 ## Suite
 
 Générer Android/iOS via Flutter SDK, verrouiller les dépendances résolues, définir le contrat de streaming Rust et l'intégration FFI. Ne pas dupliquer le routeur dans Dart. Le noyau Rust reste couvert par sa CI ; le lockfile initial est vérifié par régénération Cargo et commandes --locked.
+
+## Diagnostic CI
+Les runs 47353589839 et 47353619461 confirment Rust locked, installation Flutter, résolution des dépendances, gen-l10n et analyse Dart sans erreur. Deux tests de widgets échouent : le finder par tooltip retourne un Tooltip et non un IconButton ; le test de langue renseigne localeTestValue au lieu de localesTestValue, liste utilisée par la résolution Flutter. Corrections ciblées des tests : prédicat typé pour vérifier onPressed, liste de locales simulée et restauration après test. Assertions conservées. Résultats de la nouvelle CI à confirmer.

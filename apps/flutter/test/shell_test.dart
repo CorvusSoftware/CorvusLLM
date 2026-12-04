@@ -19,11 +19,16 @@ void main() {
     expect(find.text('How can I help you?'), findsOneWidget);
     expect(find.text('No model connected'), findsOneWidget);
     expect(find.byType(BottomNavigationBar), findsNothing);
-    final send = tester.widget<IconButton>(find.byTooltip('Send message'));
+    final sendFinder = find.byWidgetPredicate(
+      (widget) => widget is IconButton && widget.tooltip == 'Send message',
+    );
+    expect(sendFinder, findsOneWidget);
+    final send = tester.widget<IconButton>(sendFinder);
     expect(send.onPressed, isNull);
 
     await tester.enterText(find.byType(TextField), 'Draft');
     await tester.tap(find.byTooltip('New chat'));
+    await tester.pumpAndSettle();
     expect(tester.widget<TextField>(find.byType(TextField)).controller!.text,
         isEmpty);
   });
@@ -74,8 +79,8 @@ void main() {
   });
 
   testWidgets('French device locale loads French strings', (tester) async {
-    tester.binding.platformDispatcher.localeTestValue = const Locale('fr');
-    addTearDown(tester.binding.platformDispatcher.clearLocaleTestValue);
+    tester.binding.platformDispatcher.localesTestValue = const [Locale('fr')];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
     await tester.pumpWidget(const CorvusApp());
     await tester.pumpAndSettle();
     expect(find.text('Comment puis-je vous aider ?'), findsOneWidget);
