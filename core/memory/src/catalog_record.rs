@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-use corvus_catalog::{valid_openai_id, CatalogEntry, ModelSource, Sha256};
+use std::path::Path;
+
+use corvus_catalog::{valid_openai_id, Catalog, CatalogEntry, CatalogError, ModelSource, Sha256};
 
 use crate::StoreError;
 
@@ -37,6 +39,36 @@ impl StoredModel {
         match self {
             Self::Gguf { checksum, .. } => format!("gguf:{checksum}"),
             Self::OpenAi { model_id } => format!("openai:{model_id}"),
+        }
+    }
+
+    /// Rebuild one registration, never its earlier verification or consent.
+    /// Local weights are checked again before the catalog can reference them.
+    pub fn restore_into(
+        &self,
+        catalog: &mut Catalog,
+        directory: &Path,
+        cancelled: impl Fn() -> bool,
+    ) -> Result<String, CatalogError> {
+        if cancelled() {
+            return Err(CatalogError::Cancelled);
+        }
+        match self {
+            Self::OpenAi { model_id } => catalog.register_openai(model_id),
+            Self::Gguf { checksum, bytes, license } => {
+                #[cfg(unix)]
+                {
+                    let imported = corvus_catalog::verify_managed_gguf(
+                        directory, *checksum, *bytes, license, cancelled,
+                    )?;
+                    catalog.register_local(imported)
+                }
+                #[cfg(not(unix))]
+                {
+                    let _ = (directory, checksum, bytes, license);
+                    Err(CatalogError::InvalidPath)
+                }
+            }
         }
     }
 
