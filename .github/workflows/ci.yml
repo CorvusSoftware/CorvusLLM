@@ -64,9 +64,18 @@ jobs:
           cmake -S inference/llama_cpp -B "$native_dir/build" \
             -DCMAKE_BUILD_TYPE=Release \
             -DCORVUS_LLAMA_SOURCE_DIR="$native_dir/llama.cpp" \
+            -DCORVUS_BUILD_SHARED=ON \
             -DCORVUS_TEST_MODEL="$native_dir/stories260K.gguf"
           cmake --build "$native_dir/build" --parallel 2
           ctest --test-dir "$native_dir/build" --output-on-failure --timeout 120
+      - name: Validate Rust to native GGUF bridge
+        run: |
+          set -euo pipefail
+          export CORVUS_LLAMA_LIB_DIR="$RUNNER_TEMP/corvus-native/build"
+          export CORVUS_TEST_GGUF="$RUNNER_TEMP/corvus-native/stories260K.gguf"
+          export LD_LIBRARY_PATH="$CORVUS_LLAMA_LIB_DIR"
+          cargo clippy --locked -p corvus-llama --features native --all-targets -- -D warnings -D clippy::too_many_lines
+          cargo test --locked -p corvus-llama --features native -- --test-threads=1
       - name: Install pinned Flutter SDK
         env:
           FLUTTER_VERSION: '3.29.3'

@@ -1,0 +1,20 @@
+[package]
+name = "corvus-llama"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+native = []
+
+[dependencies]
+corvus-chat = { path = "../../../core/chat" }
+corvus-domain = { path = "../../../core/domain" }
+corvus-router = { path = "../../../core/router" }
+
+[lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
