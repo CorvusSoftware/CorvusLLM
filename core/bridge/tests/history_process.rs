@@ -20,10 +20,17 @@ fn archive_protocol_roundtrip_and_revision_checked_delete() {
     let loaded = dispatch(&mut store, &json!({"v":1,"op":"load","id":"chat-1"})).unwrap();
     assert_eq!(loaded["turns"], value["turns"]);
     assert_eq!(
-        dispatch(&mut store, &json!({"v":1,"op":"delete","id":"chat-1","revision":2})),
+        dispatch(
+            &mut store,
+            &json!({"v":1,"op":"delete","id":"chat-1","revision":2})
+        ),
         Err(StoreError::Conflict)
     );
-    dispatch(&mut store, &json!({"v":1,"op":"delete","id":"chat-1","revision":1})).unwrap();
+    dispatch(
+        &mut store,
+        &json!({"v":1,"op":"delete","id":"chat-1","revision":1}),
+    )
+    .unwrap();
     assert_eq!(
         dispatch(&mut store, &json!({"v":1,"op":"list"})).unwrap()["ids"],
         json!([])

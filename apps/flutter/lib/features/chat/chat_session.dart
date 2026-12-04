@@ -67,8 +67,9 @@ class ChatSession extends ChangeNotifier {
         utf8.encode(text).length > maxPromptBytes) {
       return false;
     }
-    final modelId = selectedEngine is IdentifiedEngine
-        ? selectedEngine.modelId
+    final Object? identity = selectedEngine;
+    final modelId = identity is IdentifiedEngine
+        ? identity.modelId
         : (_cloudSelected ? 'unknown:remote' : 'unknown:local');
     final turn = ChatTurn(text, modelId: modelId, remote: _cloudSelected);
     _turns.add(turn);

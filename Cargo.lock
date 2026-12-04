@@ -91,6 +91,7 @@ dependencies = [
  "corvus-chat",
  "corvus-domain",
  "corvus-llama",
+ "corvus-memory",
  "corvus-providers",
  "corvus-router",
  "serde_json",

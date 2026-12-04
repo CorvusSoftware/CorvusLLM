@@ -1,3 +1,3 @@
-# État : IN_PROGRESS
+# État : READY_FOR_REVIEW
 
-Pont archive, menu, dialogue, restauration et sept tests proposés. Générer Cargo.lock via CI, appliquer rustfmt, rétablir locked ; vérifier tests Rust/native/Flutter et revue indépendante. README et LICENSE préservés.
+Pont archive, menu, dialogue, restauration et sept tests proposés. Cargo.lock produit par Cargo (run 47434551707), vérifications locked restaurées ; CI et revue indépendante à confirmer. README et LICENSE préservés.
