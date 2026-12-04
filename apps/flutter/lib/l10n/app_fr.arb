@@ -36,5 +36,17 @@
   "cloudConsentDetail": "Seul le message ci-dessous sera envoyé à api.openai.com avec le modèle que vous indiquez. Des frais API peuvent s’appliquer. La clé sert uniquement à cette requête et n’est pas enregistrée. Les messages précédents ne sont pas transmis.",
   "cloudModelId": "Identifiant exact du modèle API",
   "cloudKey": "Clé API (non enregistrée)",
-  "cloudConfirm": "Autoriser et envoyer"
+  "cloudConfirm": "Autoriser et envoyer",
+  "historyTitle": "Historique des conversations",
+  "historyDetail": "Enregistrez explicitement une copie locale. Les archives ne sont pas chiffrées et ne sont jamais envoyées comme contexte au modèle.",
+  "historySave": "Enregistrer la conversation",
+  "historySaved": "Copie enregistrée",
+  "historyEmpty": "Aucune conversation enregistrée",
+  "historyError": "Échec de l’opération sur l’historique",
+  "historyOpen": "Ouvrir la conversation",
+  "historyOpenWarning": "Ouvrir cette copie remplace la conversation et le brouillon actuels. Les modifications non enregistrées seront perdues.",
+  "historyDelete": "Supprimer la copie",
+  "historyDeleteWarning": "Supprimer cette archive locale ? Une conversation ouverte reste en mémoire. L’effacement physique n’est pas garanti.",
+  "historyBusy": "Arrêtez la génération avant d’ouvrir l’historique.",
+  "historyInterrupted": "Génération interrompue"
 }

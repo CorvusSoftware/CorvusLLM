@@ -5,15 +5,29 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
+import '../history/history_repository.dart';
 import 'local_engine.dart';
 import 'local_protocol.dart';
 
-enum ChatStatus { streaming, done, limit, error, cancelled }
+enum ChatStatus { streaming, done, limit, error, cancelled, interrupted, invalid }
 
 class ChatTurn {
-  ChatTurn(this.user);
+  ChatTurn(this.user, {required this.modelId, required this.remote});
+
+  factory ChatTurn.fromArchive(HistoryTurn record) {
+    return ChatTurn(record.user, modelId: record.model, remote: record.remote)
+      .._assistant = record.assistant
+      .._status = ChatStatus.values.byName(record.status);
+  }
+
+  HistoryTurn toArchive() => HistoryTurn(
+    user: user, assistant: assistant, model: modelId, remote: remote,
+    status: status == ChatStatus.streaming ? 'interrupted' : status.name,
+  );
 
   final String user;
+  final String modelId;
+  final bool remote;
   String _assistant = '';
   ChatStatus _status = ChatStatus.streaming;
 
@@ -53,7 +67,10 @@ class ChatSession extends ChangeNotifier {
         utf8.encode(text).length > maxPromptBytes) {
       return false;
     }
-    final turn = ChatTurn(text);
+    final modelId = selectedEngine is IdentifiedEngine
+        ? (selectedEngine as IdentifiedEngine).modelId
+        : (_cloudSelected ? 'unknown:remote' : 'unknown:local');
+    final turn = ChatTurn(text, modelId: modelId, remote: _cloudSelected);
     _turns.add(turn);
     final revision = ++_revision;
     notifyListeners();
@@ -95,6 +112,22 @@ class ChatSession extends ChangeNotifier {
     _revision++;
     _turns.last._status = ChatStatus.cancelled;
     _detach();
+    notifyListeners();
+  }
+
+  void restore(HistoryArchive archive) {
+    if (busy) return;
+    validateHistoryTurns(archive.turns);
+    final restored = archive.turns.map(ChatTurn.fromArchive).toList();
+    if (restored.any((turn) => turn.status == ChatStatus.streaming)) {
+      throw const FormatException('Active archive turn');
+    }
+    _revision++;
+    _detach();
+    _turns
+      ..clear()
+      ..addAll(restored);
+    _cloudSelected = false;
     notifyListeners();
   }
 

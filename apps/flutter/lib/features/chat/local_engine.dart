@@ -17,3 +17,8 @@ abstract interface class ChatEngine {
 abstract interface class LocalEngine implements ChatEngine {}
 
 typedef CloudEngineFactory = ChatEngine Function(String model, String key);
+
+/// Optional model identity for archive provenance. No credentials.
+abstract interface class IdentifiedEngine {
+  String get modelId;
+}

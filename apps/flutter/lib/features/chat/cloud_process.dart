@@ -17,12 +17,15 @@ CloudEngineFactory? configuredCloudEngine() {
   return (model, key) => _CloudProcessEngine(runner, model, key);
 }
 
-class _CloudProcessEngine implements ChatEngine {
+class _CloudProcessEngine implements ChatEngine, IdentifiedEngine {
   _CloudProcessEngine(this._runner, this._model, this._key);
 
   final String _runner;
   final String _model;
   String? _key;
+
+  @override
+  String get modelId => 'openai:$_model';
 
   @override
   Stream<EngineEvent> generate(String prompt) {

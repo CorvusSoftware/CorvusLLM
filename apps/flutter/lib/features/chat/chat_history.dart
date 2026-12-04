@@ -34,7 +34,8 @@ class _TurnView extends StatelessWidget {
     final status = switch (turn.status) {
       ChatStatus.streaming => strings.generating,
       ChatStatus.limit => strings.outputLimit,
-      ChatStatus.error => strings.generationError,
+      ChatStatus.error || ChatStatus.invalid => strings.generationError,
+      ChatStatus.interrupted => strings.historyInterrupted,
       ChatStatus.cancelled => strings.cancelled,
       ChatStatus.done => null,
     };

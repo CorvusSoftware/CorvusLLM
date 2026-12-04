@@ -10,10 +10,12 @@ class CorvusNavigationDrawer extends StatelessWidget {
     super.key,
     required this.selected,
     required this.onSelected,
+    this.onHistory,
   });
 
   final Destination selected;
   final ValueChanged<Destination> onSelected;
+  final VoidCallback? onHistory;
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +41,12 @@ class CorvusNavigationDrawer extends StatelessWidget {
                   borderRadius: BorderRadius.circular(14),
                 ),
                 onTap: () => onSelected(destination),
+              ),
+            if (onHistory != null)
+              ListTile(
+                leading: const Icon(Icons.history),
+                title: Text(strings.historyTitle),
+                onTap: onHistory,
               ),
           ],
         ),
