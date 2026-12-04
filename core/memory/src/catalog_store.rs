@@ -44,11 +44,10 @@ impl CatalogStore {
         if exists {
             return Err(StoreError::Conflict);
         }
-        let count: i64 = transaction.query_row(
-            "SELECT COUNT(*) FROM model_registrations",
-            [],
-            |row| row.get(0),
-        )?;
+        let count: i64 =
+            transaction.query_row("SELECT COUNT(*) FROM model_registrations", [], |row| {
+                row.get(0)
+            })?;
         if count >= MAX_ENTRIES {
             return Err(StoreError::Capacity);
         }

@@ -1,3 +1,3 @@
-# État : IN_PROGRESS
+# État : READY_FOR_REVIEW
 
-Persistance des inscriptions, préférence, oubli, revalidation GGUF et huit nouveaux tests proposés. Lockfile Cargo à générer par CI, rustfmt puis vérifications locked à rétablir. Pas de liaison UI, de vérification de compatibilité native ni de clé stockée. README et LICENSE préservés.
+Persistance des inscriptions, préférence, oubli, revalidation GGUF et huit nouveaux tests proposés. Cargo.lock produit par Cargo (run 47443933406), écarts rustfmt appliqués, vérifications locked restaurées. CI et revue indépendante à confirmer ; pas de liaison UI ni validation de compatibilité native. README et LICENSE préservés.

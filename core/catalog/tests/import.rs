@@ -202,7 +202,8 @@ fn managed_recheck_refuses_tampering_links_and_cancellation() {
     let directory = fixture.empty_managed();
     let expected = checksum(&bytes);
     let imported = import_gguf(&source, &directory, expected, "fixture", || false).unwrap();
-    let recheck = || verify_managed_gguf(&directory, expected, imported.bytes(), "fixture", || false);
+    let recheck =
+        || verify_managed_gguf(&directory, expected, imported.bytes(), "fixture", || false);
     assert_eq!(recheck().unwrap().checksum(), expected);
     assert_eq!(
         verify_managed_gguf(&directory, expected, imported.bytes(), "fixture", || true).err(),

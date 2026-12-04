@@ -59,7 +59,9 @@ fn reopen_preserves_registration_and_preference_but_not_availability() {
     assert_eq!(store.preferred().unwrap(), Some(model.id()));
     assert_eq!(fs::metadata(&path).unwrap().permissions().mode() & 0o077, 0);
     let mut catalog = Catalog::default();
-    assert!(model.restore_into(&mut catalog, &fixture.0, || false).is_err());
+    assert!(model
+        .restore_into(&mut catalog, &fixture.0, || false)
+        .is_err());
     assert!(catalog.entries().is_empty());
     store.forget(&model.id()).unwrap();
     assert_eq!(store.preferred().unwrap(), None);
@@ -70,10 +72,16 @@ fn catalog_and_history_refuse_each_others_schema() {
     let fixture = Fixture::new();
     let path = fixture.db();
     drop(CatalogStore::open(&path).unwrap());
-    assert_eq!(HistoryStore::open(&path).err(), Some(StoreError::UnsupportedSchema));
+    assert_eq!(
+        HistoryStore::open(&path).err(),
+        Some(StoreError::UnsupportedSchema)
+    );
     let history = fixture.0.join("history.sqlite3");
     drop(HistoryStore::open(&history).unwrap());
-    assert_eq!(CatalogStore::open(&history).err(), Some(StoreError::UnsupportedSchema));
+    assert_eq!(
+        CatalogStore::open(&history).err(),
+        Some(StoreError::UnsupportedSchema)
+    );
 }
 
 #[test]
@@ -82,7 +90,9 @@ fn separate_connections_never_overwrite_an_existing_model() {
     let path = fixture.db();
     let mut first = CatalogStore::open(&path).unwrap();
     let mut second = CatalogStore::open(&path).unwrap();
-    let model = StoredModel::OpenAi { model_id: "fixture".into() };
+    let model = StoredModel::OpenAi {
+        model_id: "fixture".into(),
+    };
     first.register(&model).unwrap();
     assert_eq!(second.register(&model), Err(StoreError::Conflict));
     second.set_preferred(Some(&model.id())).unwrap();
@@ -120,14 +130,19 @@ fn actual_gguf_registration_survives_database_reopening() {
     let id = catalog.register_local(imported).unwrap();
     {
         let mut store = CatalogStore::open(&path).unwrap();
-        store.register(&StoredModel::from(&catalog.entries()[0])).unwrap();
+        store
+            .register(&StoredModel::from(&catalog.entries()[0]))
+            .unwrap();
         store.set_preferred(Some(&id)).unwrap();
     }
     let mut store = CatalogStore::open(&path).unwrap();
     let records = store.list().unwrap();
     assert_eq!(store.preferred().unwrap().as_deref(), Some(id.as_str()));
     let mut restored = Catalog::default();
-    assert_eq!(records[0].restore_into(&mut restored, &managed, || false), Ok(id.clone()));
+    assert_eq!(
+        records[0].restore_into(&mut restored, &managed, || false),
+        Ok(id.clone())
+    );
     assert!(!restored.entries()[0].model().available);
     store.forget(&id).unwrap();
     assert!(weights.is_file());

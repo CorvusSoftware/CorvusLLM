@@ -40,19 +40,10 @@ jobs:
         run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
       - name: Check source file sizes
         run: python3 tools/check_source_size.py
-      - name: Bootstrap catalog persistence lockfile (must be committed)
-        run: |
-          cargo metadata --format-version 1 > /dev/null
-          echo CORVUS_LOCK_START
-          cat Cargo.lock
-          echo CORVUS_LOCK_END
-          fmt_status=0
-          cargo fmt --all -- --check || fmt_status=$?
-          git diff --exit-code --quiet -- Cargo.lock || {
-            echo "::error::Commit the Cargo-resolved lockfile before validation"
-            exit 1
-          }
-          exit "$fmt_status"
+      - name: Verify committed Cargo lockfile
+        run: cargo metadata --locked --format-version 1 > /dev/null
+      - name: Check formatting
+        run: cargo fmt --all -- --check
       - name: Lint
         run: cargo clippy --locked --workspace --all-targets -- -D warnings -D clippy::too_many_lines
       - name: Test

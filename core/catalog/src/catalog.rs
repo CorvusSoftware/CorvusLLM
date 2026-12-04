@@ -129,7 +129,7 @@ impl Catalog {
 pub fn valid_openai_id(model_id: &str) -> bool {
     !model_id.is_empty()
         && model_id.len() <= 128
-        && model_id.bytes().all(|byte| {
-            byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':')
-        })
+        && model_id
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':'))
 }

@@ -55,7 +55,11 @@ impl StoredModel {
         }
         match self {
             Self::OpenAi { model_id } => catalog.register_openai(model_id),
-            Self::Gguf { checksum, bytes, license } => {
+            Self::Gguf {
+                checksum,
+                bytes,
+                license,
+            } => {
                 #[cfg(unix)]
                 {
                     let imported = corvus_catalog::verify_managed_gguf(
@@ -94,7 +98,12 @@ impl StoredModel {
                 checksum,
                 bytes,
                 license,
-            } => (0, checksum.to_string(), i64::try_from(*bytes).ok(), Some(license)),
+            } => (
+                0,
+                checksum.to_string(),
+                i64::try_from(*bytes).ok(),
+                Some(license),
+            ),
             Self::OpenAi { model_id } => (1, model_id.clone(), None, None),
         }
     }
