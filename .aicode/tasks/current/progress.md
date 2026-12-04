@@ -1,3 +1,3 @@
-# État : READY_FOR_REVIEW
+# État : IN_PROGRESS
 
-Persistance des inscriptions, préférence, oubli, revalidation GGUF et huit nouveaux tests proposés. Cargo.lock produit par Cargo (run 47443933406), écarts rustfmt appliqués, vérifications locked restaurées. CI et revue indépendante à confirmer ; pas de liaison UI ni validation de compatibilité native. README et LICENSE préservés.
+Service et processus de probe, contrôle du contexte réel, quatre tests natifs et documentation proposés. Générer Cargo.lock via CI, appliquer rustfmt et rétablir locked ; vérifier CI et revue indépendante. Sélecteur Flutter et utilisation du catalogue dans le chat restent à faire. README et LICENSE préservés.

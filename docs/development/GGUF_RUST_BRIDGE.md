@@ -28,3 +28,5 @@ Les chemins sont des paramètres, non des chemins prétendus existants. Trois te
 ## Reste ouvert
 
 Revue indépendante de la FFI, sanitizers/stress et isolation OS, import et provenance du modèle, contexte et mémoire réels, compatibilité Android/iOS, GPU, chat templates, intégration Flutter et gestion des clés. Aucun support mobile ni application utilisateur connectée n'est déclaré.
+
+Le [service de vérification native](GGUF_COMPATIBILITY.md) en revue réutilise PreparedLocal pour une complétion synthétique et exige que le contexte demandé soit effectivement alloué. Aucun nouveau code unsafe ni changement ABI.

@@ -1,3 +1,3 @@
 # Constats
 
-PR #11 fusionnée ; CI 47439249282/47439254939 vertes. Le catalogue en mémoire distingue inscription et vérification. La persistance doit préserver cette frontière : aucune disponibilité ni autorisation sauvegardée. Réutilisation des protections de core/memory, base séparée et modèle revalidé avant reconstruction ; pas de sandbox ni de signature. Les SDK locaux Rust/Flutter sont indisponibles.
+PR #12 fusionnée ; CI 47444109066 et 47444131767 vertes. Les inscriptions restaurées sont indisponibles jusqu'à vérification native. PreparedLocal fournit déjà un chemin d'inférence testé ; un catalogue provisoire ne doit jamais quitter le probe. Un résultat est éphémère et n'est pas une preuve de qualité, de contexte entraîné ni de sécurité du poids. Rust/Flutter absents localement. Pas d'arrêt global du chargement ou sandbox OS.
