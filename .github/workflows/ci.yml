@@ -40,10 +40,19 @@ jobs:
         run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
       - name: Check source file sizes
         run: python3 tools/check_source_size.py
-      - name: Verify committed Cargo lockfile
-        run: cargo metadata --locked --format-version 1 > /dev/null
-      - name: Check formatting
-        run: cargo fmt --all -- --check
+      - name: Bootstrap catalog lockfile (must be committed)
+        run: |
+          cargo metadata --format-version 1 > /dev/null
+          echo CORVUS_LOCK_START
+          cat Cargo.lock
+          echo CORVUS_LOCK_END
+          fmt_status=0
+          cargo fmt --all -- --check || fmt_status=$?
+          git diff --exit-code --quiet -- Cargo.lock || {
+            echo "::error::Commit the Cargo-resolved lockfile before validation"
+            exit 1
+          }
+          exit "$fmt_status"
       - name: Lint
         run: cargo clippy --locked --workspace --all-targets -- -D warnings -D clippy::too_many_lines
       - name: Test
@@ -68,6 +77,11 @@ jobs:
             -DCORVUS_TEST_MODEL="$native_dir/stories260K.gguf"
           cmake --build "$native_dir/build" --parallel 2
           ctest --test-dir "$native_dir/build" --output-on-failure --timeout 120
+      - name: Validate actual GGUF import
+        run: |
+          export CORVUS_TEST_GGUF="$RUNNER_TEMP/corvus-native/stories260K.gguf"
+          export CORVUS_REQUIRE_CATALOG_FIXTURE=1
+          cargo test --locked -p corvus-catalog --test import imports_real_pinned_gguf_fixture -- --exact
       - name: Validate Rust to native GGUF bridge
         run: |
           set -euo pipefail
