@@ -1,6 +1,6 @@
 [workspace]
-members = ["core/chat", "core/domain", "core/router"]
-resolver = "2"
+members = ["core/chat", "core/domain", "core/providers", "core/router"]
+resolver = "3"
 
 [workspace.package]
 version = "0.1.0"

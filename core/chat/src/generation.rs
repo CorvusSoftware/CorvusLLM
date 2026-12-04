@@ -3,19 +3,24 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
+#[derive(Default)]
+struct Control {
+    stop: AtomicBool,
+    claimed: AtomicBool,
+}
+
 /// Opaque, cloneable identity and cooperative stop signal for one generation.
-/// Never reuse a generation for a different request.
 #[derive(Clone)]
 pub struct Generation {
     id: u64,
-    stop: Arc<AtomicBool>,
+    control: Arc<Control>,
 }
 
 impl Generation {
     pub(crate) fn new(id: u64) -> Self {
         Self {
             id,
-            stop: Arc::new(AtomicBool::new(false)),
+            control: Arc::new(Control::default()),
         }
     }
 
@@ -25,14 +30,26 @@ impl Generation {
     }
 
     pub fn is_stop_requested(&self) -> bool {
-        self.stop.load(Ordering::Acquire)
+        self.control.stop.load(Ordering::Acquire)
+    }
+
+    /// Only one adapter may claim this generation, even across cloned handles.
+    /// This does not itself authorize any network operation.
+    pub fn try_claim_execution(&self) -> bool {
+        !self.is_stop_requested()
+            && self
+                .control
+                .claimed
+                .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
+                .is_ok()
+            && !self.is_stop_requested()
     }
 
     pub(crate) fn request_stop(&self) {
-        self.stop.store(true, Ordering::Release);
+        self.control.stop.store(true, Ordering::Release);
     }
 
     pub(crate) fn matches(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.stop, &other.stop)
+        Arc::ptr_eq(&self.control, &other.control)
     }
 }

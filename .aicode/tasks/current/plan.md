@@ -1,3 +1,3 @@
-# Moteur de conversation Rust
+# Premier adaptateur API
 
-Objectif : machine d'état avec routeur réel, messages partiels, annulation, erreurs, limite mémoire et rejet des événements périmés. Périmètre core/chat, workspace, lockfile, tests, docs. Aucun réseau ni pont natif. Critères : 12 tests ciblés, régression Rust/Flutter, lockfile, format/lint/build, revue. Risque : événements étrangers, arrêt coopératif et mémoire bornée.
+Objectif : appel HTTPS fixe, texte seul, consentement par tour, identité active, une exécution par génération, limites SSE, erreurs et arrêt coopératif. Tests P0 consentement, HTTP loopback, protocole malformé, annulation, double exécution, limites ; P1 régression Rust/Flutter et lockfile. Risque DEEP (réseau, secrets, coûts). Pas d'appel réel ni pont natif. Générer Cargo.lock via CI puis restaurer contrôle locked. Revue sécurité et licences requise.

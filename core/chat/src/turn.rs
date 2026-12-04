@@ -30,6 +30,10 @@ pub struct Turn {
 }
 
 impl Turn {
+    pub(crate) fn is_active(&self, generation: &Generation) -> bool {
+        self.status == TurnStatus::Streaming && self.generation.matches(generation)
+    }
+
     pub fn id(&self) -> u64 {
         self.generation.id()
     }

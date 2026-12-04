@@ -1,3 +1,3 @@
-# État : READY_FOR_REVIEW
+# État : IN_PROGRESS
 
-Première machine d'état conversation dans core/chat, 12 tests écrits, documentation et lockfile workspace actualisés. CI et revue à confirmer. Prochaine action : vérifier rustfmt, Clippy, lockfile, tests Rust et Flutter, puis port fournisseur/transport et pont natif. README et LICENSE préservés.
+Adaptateur API, tests et docs proposés. La première CI doit générer le lockfile exact via Cargo ; récupérer celui-ci depuis la preuve, appliquer rustfmt et rétablir les checks locked avant la PR. Aucun appel réseau réel de fournisseur. README et LICENSE préservés.

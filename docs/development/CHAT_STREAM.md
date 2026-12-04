@@ -1,6 +1,6 @@
 # Moteur de conversation Rust
 
-Incrément en revue : crate corvus-chat, sans dépendance externe. Le transport et l'inférence ne sont pas encore connectés. L'interface Flutter ne simule aucune réponse.
+Incrément fusionné dans main (PR #3) : crate corvus-chat, sans dépendance externe. Le transport et l'inférence ne sont pas encore connectés. L'interface Flutter ne simule aucune réponse.
 
 ## Contrat interne
 
@@ -23,6 +23,6 @@ Un dépassement de sortie arrête le flux, conserve la réponse partielle et ret
 
 ## Vérification
 
-12 tests dans `core/chat/tests/conversation.rs` : Unicode, provenance, routage autorisé/refusé, entrées invalides, double lancement, annulation, événements tardifs/étrangers, états terminaux, erreur partielle, dépassement, historique et destruction. Les commandes de CI existantes incluent cargo fmt, Clippy, cargo test --locked --workspace --all-targets et cargo build --locked --workspace. Le lockfile est confronté à la régénération Cargo. CI à confirmer sur le nouveau commit ; aucune preuve de transport ou d'interface reliée.
+12 tests dans `core/chat/tests/conversation.rs` : Unicode, provenance, routage autorisé/refusé, entrées invalides, double lancement, annulation, événements tardifs/étrangers, états terminaux, erreur partielle, dépassement, historique et destruction. Les commandes de CI existantes incluent cargo fmt, Clippy, cargo test --locked --workspace --all-targets et cargo build --locked --workspace. Le lockfile est confronté à la régénération Cargo. CI push 47355629280 et PR 47355643602 vertes sur 28b3c12 : 23 tests Rust, 5 Flutter, format/lint/build réussis. Revue indépendante non confirmée. L'adaptateur suivant introduit le transport, sans interface reliée.
 
-Suite : port de fournisseur et streaming réel, contrôle d'annulation côté adaptateur et pont Flutter/Rust, avec tests d'intégration. Générer les plateformes natives et capturer le verrou Flutter via SDK.
+Suite : [premier fournisseur API](API_PROVIDER.md), contrôle d'annulation côté adaptateur et pont Flutter/Rust, avec tests d'intégration. Générer les plateformes natives et capturer le verrou Flutter via SDK.

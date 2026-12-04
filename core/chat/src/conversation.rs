@@ -43,6 +43,14 @@ impl Conversation {
         &self.turns
     }
 
+    /// Returns only the active turn owned by this exact generation.
+    pub fn active_turn(&self, generation: &Generation) -> Result<&Turn, ChatError> {
+        self.turns
+            .last()
+            .filter(|turn| turn.is_active(generation))
+            .ok_or(ChatError::StaleGeneration)
+    }
+
     /// Selects an eligible model before retaining any conversation content.
     pub fn start(
         &mut self,
@@ -119,9 +127,7 @@ impl Conversation {
     fn active_mut(&mut self, generation: &Generation) -> Result<&mut Turn, ChatError> {
         self.turns
             .last_mut()
-            .filter(|turn| {
-                turn.status == TurnStatus::Streaming && turn.generation.matches(generation)
-            })
+            .filter(|turn| turn.is_active(generation))
             .ok_or(ChatError::StaleGeneration)
     }
 }

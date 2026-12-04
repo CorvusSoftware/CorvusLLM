@@ -1,6 +1,6 @@
 # Architecture cible
 
-Architecture cible ; les contrats de modèle et le routeur pur sont introduits dans le workspace Rust initial. Le module chat introduit une machine d'état de conversation et un contrat de flux interne ; les autres modules restent prévus. Voir [Moteur de conversation](../development/CHAT_STREAM.md). Domaine Rust indépendant de Flutter, des fournisseurs et du stockage concret. Voir [Première tranche Rust](../development/RUST_FOUNDATION.md).
+Architecture cible ; les contrats de modèle et le routeur pur sont introduits dans le workspace Rust initial. Le module chat introduit une machine d'état de conversation et un contrat de flux interne ; le premier adaptateur HTTPS/SSE dans core/providers est en revue ; les autres modules restent prévus. Voir [fournisseur API](../development/API_PROVIDER.md). Voir [Moteur de conversation](../development/CHAT_STREAM.md). Domaine Rust indépendant de Flutter, des fournisseurs et du stockage concret. Voir [Première tranche Rust](../development/RUST_FOUNDATION.md).
 
 ```text
 Flutter UI (Chat / Companion / Work)
