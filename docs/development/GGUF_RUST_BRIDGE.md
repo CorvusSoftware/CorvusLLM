@@ -23,7 +23,7 @@ cargo clippy --locked -p corvus-llama --features native --all-targets -- -D warn
 cargo test --locked -p corvus-llama --features native -- --test-threads=1
 ```
 
-Les chemins sont des paramètres, non des chemins prétendus existants. Trois tests UTF-8 indépendants du natif et sept tests d'intégration native (réponse GGUF réelle dans Conversation, politique, erreurs, annulation, double exécution, identité, panic). Les tests natifs sont sérialisés car le moteur C++ autorise une seule génération. Les tests de la workspace sans feature native restent indépendants de CMake. Cargo.lock sera généré avec Cargo en CI et versionné avant validation. Les résultats restent à confirmer.
+Les chemins sont des paramètres, non des chemins prétendus existants. Trois tests UTF-8 indépendants du natif et sept tests d'intégration native (réponse GGUF réelle dans Conversation, politique, erreurs, annulation, double exécution, identité, panic). Les tests natifs sont sérialisés car le moteur C++ autorise une seule génération. Les tests de la workspace sans feature native restent indépendants de CMake. Cargo.lock a été généré par Cargo dans le run 47361347226 et repris exactement depuis sa sortie. Le run de bootstrap a volontairement échoué sur le verrou non versionné et signalé des écarts rustfmt ; les corrections sont appliquées et les checks locked restaurés. Les résultats finaux restent à confirmer.
 
 ## Reste ouvert
 

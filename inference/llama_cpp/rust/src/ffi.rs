@@ -68,9 +68,7 @@ extern "C" fn stop<F: FnMut(&[u8]) -> bool + Send>(user_data: *mut c_void) -> i3
     // SAFETY: same lifetime guarantee as emit; this callback may run on
     // native worker threads, so it only reads thread-safe shared state.
     let state = unsafe { &*user_data.cast::<CallState<'_, F>>() };
-    i32::from(
-        state.generation.is_stop_requested() || state.callback_failed.load(Ordering::Acquire),
-    )
+    i32::from(state.generation.is_stop_requested() || state.callback_failed.load(Ordering::Acquire))
 }
 
 pub(crate) fn run<F: FnMut(&[u8]) -> bool + Send>(

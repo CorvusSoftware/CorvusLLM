@@ -22,7 +22,8 @@ impl LocalModel {
         if !id.starts_with("gguf:") || id.len() <= 5 || id.len() > 128 {
             return Err(LocalError::ModelMismatch);
         }
-        if !path.is_absolute() || path.extension().and_then(|value| value.to_str()) != Some("gguf") {
+        if !path.is_absolute() || path.extension().and_then(|value| value.to_str()) != Some("gguf")
+        {
             return Err(LocalError::InvalidPath);
         }
         let path = CString::new(path.as_os_str().as_encoded_bytes())

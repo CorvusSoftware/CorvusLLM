@@ -107,7 +107,10 @@ fn missing_model_becomes_terminal_failure() {
         prepared.execute(|id, event| chat.apply(id, event)),
         Err(LocalError::InvalidModel)
     );
-    assert_eq!(chat.turns()[0].status(), TurnStatus::Failed(Failure::Transport));
+    assert_eq!(
+        chat.turns()[0].status(),
+        TurnStatus::Failed(Failure::Transport)
+    );
 }
 
 #[test]

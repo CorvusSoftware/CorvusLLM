@@ -22,8 +22,8 @@ impl Utf8Buffer {
             }
             Err(error) if error.error_len().is_none() => {
                 let length = error.valid_up_to();
-                let text = std::str::from_utf8(&self.pending[..length])
-                    .map_err(|_| Utf8Error::Invalid)?;
+                let text =
+                    std::str::from_utf8(&self.pending[..length]).map_err(|_| Utf8Error::Invalid)?;
                 if !text.is_empty() {
                     emit(text).map_err(Utf8Error::Sink)?;
                 }
@@ -80,9 +80,6 @@ mod tests {
     #[test]
     fn sink_error_is_preserved() {
         let mut buffer = Utf8Buffer::default();
-        assert_eq!(
-            buffer.push(b"text", |_| Err(42)),
-            Err(Utf8Error::Sink(42))
-        );
+        assert_eq!(buffer.push(b"text", |_| Err(42)), Err(Utf8Error::Sink(42)));
     }
 }
