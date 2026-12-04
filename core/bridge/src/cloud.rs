@@ -1,0 +1,146 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+//! One explicitly authorized text request to the fixed API provider.
+
+use std::io::{self, Read};
+
+use corvus_chat::MAX_INPUT_BYTES;
+use serde_json::Value;
+
+const MAX_REQUEST_BYTES: usize = MAX_INPUT_BYTES * 6 + 8192;
+
+/// No Debug implementation: this envelope contains a secret and private text.
+pub struct CloudRequest {
+    model: String,
+    credential: String,
+    prompt: String,
+}
+
+impl CloudRequest {
+    pub fn model(&self) -> &str {
+        &self.model
+    }
+
+    pub fn credential(&self) -> &str {
+        &self.credential
+    }
+
+    pub fn prompt(&self) -> &str {
+        &self.prompt
+    }
+}
+
+fn invalid() -> io::Error {
+    io::Error::new(io::ErrorKind::InvalidInput, "invalid cloud request")
+}
+
+pub fn read_cloud_request(input: impl Read) -> io::Result<CloudRequest> {
+    let mut bytes = Vec::new();
+    input
+        .take((MAX_REQUEST_BYTES + 1) as u64)
+        .read_to_end(&mut bytes)?;
+    if bytes.len() > MAX_REQUEST_BYTES {
+        return Err(invalid());
+    }
+    let mut value: Value = serde_json::from_slice(&bytes).map_err(|_| invalid())?;
+    bytes.fill(0);
+    let object = value.as_object_mut().ok_or_else(invalid)?;
+    if object.len() != 6
+        || object.remove("v") != Some(Value::from(1))
+        || object.remove("mode") != Some(Value::from("cloud"))
+        || object.remove("consent") != Some(Value::Bool(true))
+    {
+        return Err(invalid());
+    }
+    let model = take_string(object.remove("model"))?;
+    let credential = take_string(object.remove("key"))?;
+    let prompt = take_string(object.remove("prompt"))?;
+    if model.is_empty()
+        || model.len() > 128
+        || !model
+            .bytes()
+            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':'))
+        || credential.is_empty()
+        || credential.len() > 4096
+        || !credential.bytes().all(|byte| byte.is_ascii_graphic())
+        || prompt.trim().is_empty()
+        || prompt.len() > MAX_INPUT_BYTES
+    {
+        return Err(invalid());
+    }
+    Ok(CloudRequest {
+        model,
+        credential,
+        prompt,
+    })
+}
+
+fn take_string(value: Option<Value>) -> io::Result<String> {
+    match value {
+        Some(Value::String(text)) => Ok(text),
+        _ => Err(invalid()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn fixture() -> Value {
+        json!({
+            "v": 1, "mode": "cloud", "consent": true,
+            "model": "fixture-model", "key": "fixture-key", "prompt": "Bonjour 世界"
+        })
+    }
+
+    fn parse(value: &Value) -> io::Result<CloudRequest> {
+        read_cloud_request(value.to_string().as_bytes())
+    }
+
+    #[test]
+    fn exact_authorized_envelope_is_accepted() {
+        let request = parse(&fixture()).unwrap();
+        assert_eq!(request.model(), "fixture-model");
+        assert_eq!(request.credential(), "fixture-key");
+        assert_eq!(request.prompt(), "Bonjour 世界");
+    }
+
+    #[test]
+    fn refuses_missing_or_false_consent_and_local_mode() {
+        let mut value = fixture();
+        value["consent"] = json!(false);
+        assert!(parse(&value).is_err());
+        value.as_object_mut().unwrap().remove("consent");
+        assert!(parse(&value).is_err());
+        value["consent"] = json!(true);
+        value["mode"] = json!("local");
+        assert!(parse(&value).is_err());
+    }
+
+    #[test]
+    fn refuses_unknown_fields_and_invalid_values() {
+        let mut value = fixture();
+        value["endpoint"] = json!("https://example.invalid");
+        assert!(parse(&value).is_err());
+        for (field, invalid_value) in [
+            ("model", json!("model with spaces")),
+            ("key", json!("")),
+            ("key", json!("bad\nkey")),
+            ("prompt", json!(" ")),
+            ("prompt", json!("a".repeat(MAX_INPUT_BYTES + 1))),
+            ("v", json!(2)),
+        ] {
+            let mut value = fixture();
+            value[field] = invalid_value;
+            assert!(parse(&value).is_err());
+        }
+    }
+
+    #[test]
+    fn refuses_oversized_and_non_utf8_input() {
+        assert!(read_cloud_request(&[0xFF][..]).is_err());
+        let oversized = vec![b' '; MAX_REQUEST_BYTES + 1];
+        assert!(read_cloud_request(oversized.as_slice()).is_err());
+    }
+}

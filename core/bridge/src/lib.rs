@@ -7,6 +7,8 @@ use std::io::{self, Read, Write};
 use corvus_chat::MAX_INPUT_BYTES;
 use serde_json::json;
 
+pub mod cloud;
+
 pub const PROTOCOL_VERSION: u32 = 1;
 
 pub enum Event<'a> {
