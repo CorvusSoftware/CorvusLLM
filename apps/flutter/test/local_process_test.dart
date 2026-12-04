@@ -29,4 +29,18 @@ void main() {
     expect(events.where((event) => event.type == EngineEventType.delta)
         .map((event) => event.text).join(), isNotEmpty);
   }, timeout: const Timeout(Duration(seconds: 150)));
+
+  test('actual worker can be cancelled after its first delta', () async {
+    final engine = configuredLocalEngine();
+    if (engine == null) {
+      expect(Platform.environment['CORVUS_REQUIRE_LOCAL_TEST'], isNot('1'));
+      return;
+    }
+    final first = await engine.generate('Once upon a time').first;
+    expect(first.type, EngineEventType.delta);
+    // Stream.first waits for subscription cancellation. A subsequent worker
+    // must still be able to run after the previous process has been reaped.
+    final events = await engine.generate('Once upon a time').toList();
+    expect(events.last.type, anyOf(EngineEventType.done, EngineEventType.limit));
+  }, timeout: const Timeout(Duration(seconds: 150)));
 }

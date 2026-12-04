@@ -52,15 +52,17 @@ class _LocalRun {
   final String library;
   final String prompt;
   late final StreamController<EngineEvent> _events;
+  final _finished = Completer<void>();
   Process? _process;
   bool _cancelled = false;
   bool _timedOut = false;
 
   Stream<EngineEvent> get events => _events.stream;
 
-  void _cancel() {
+  Future<void> _cancel() {
     _cancelled = true;
     _process?.kill(ProcessSignal.sigkill);
+    return _finished.future;
   }
 
   Future<void> _run() async {
@@ -91,6 +93,7 @@ class _LocalRun {
         process.kill(ProcessSignal.sigkill);
       });
       process.stdin.add(input);
+      await process.stdin.flush();
       await process.stdin.close();
       final terminal = await _readOutput(process.stdout);
       final exitCode = await process.exitCode;
@@ -111,6 +114,7 @@ class _LocalRun {
         }
         await stderr;
       } finally {
+        _finished.complete();
         unawaited(_events.close());
       }
     }
