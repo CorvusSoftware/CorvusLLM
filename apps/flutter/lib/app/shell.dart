@@ -6,6 +6,8 @@ import '../features/chat/chat_page.dart';
 import '../features/chat/chat_session.dart';
 import '../features/chat/local_engine.dart';
 import '../features/chat/model_status_sheet.dart';
+import '../features/history/history_dialog.dart';
+import '../features/history/history_repository.dart';
 import '../features/settings/settings_page.dart';
 import '../features/workspaces/workspace_page.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -17,6 +19,7 @@ class CorvusShell extends StatefulWidget {
     super.key,
     required this.engine,
     this.cloudFactory,
+    this.historyRepository,
     required this.locale,
     required this.themeMode,
     required this.onLocaleChanged,
@@ -25,6 +28,7 @@ class CorvusShell extends StatefulWidget {
 
   final LocalEngine? engine;
   final CloudEngineFactory? cloudFactory;
+  final HistoryRepository? historyRepository;
   final Locale? locale;
   final ThemeMode themeMode;
   final ValueChanged<Locale?> onLocaleChanged;
@@ -38,6 +42,24 @@ class _CorvusShellState extends State<CorvusShell> {
   Destination _destination = Destination.chat;
   final _draft = TextEditingController();
   late final ChatSession _session = ChatSession(widget.engine, cloudAvailable: widget.cloudFactory != null);
+
+  Future<void> _openHistory() async {
+    Navigator.of(context).pop();
+    final repository = widget.historyRepository;
+    if (repository == null) return;
+    if (_session.busy) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(AppLocalizations.of(context)!.historyBusy),
+      ));
+      return;
+    }
+    final archive = await showHistoryDialog(context, repository,
+        _session.turns.map((turn) => turn.toArchive()).toList());
+    if (!mounted || archive == null || _session.busy) return;
+    _session.restore(archive);
+    _draft.clear();
+    setState(() => _destination = Destination.chat);
+  }
 
   void _newChat() {
     _session.reset();
@@ -58,6 +80,7 @@ class _CorvusShellState extends State<CorvusShell> {
     return Scaffold(
       drawer: CorvusNavigationDrawer(
         selected: _destination,
+        onHistory: widget.historyRepository == null ? null : _openHistory,
         onSelected: (destination) {
           Navigator.of(context).pop();
           setState(() => _destination = destination);

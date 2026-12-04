@@ -36,5 +36,17 @@
   "cloudConsentDetail": "Only the message below will be sent to api.openai.com using the model you enter. API charges may apply. The key is used for this request only and is not saved. Previously displayed messages are not sent.",
   "cloudModelId": "Exact API model ID",
   "cloudKey": "API key (not saved)",
-  "cloudConfirm": "Authorize and send"
+  "cloudConfirm": "Authorize and send",
+  "historyTitle": "Conversation history",
+  "historyDetail": "Save a local copy explicitly. Archives are not encrypted and are never sent as model context.",
+  "historySave": "Save current conversation",
+  "historySaved": "Copy saved",
+  "historyEmpty": "No saved conversations",
+  "historyError": "History operation failed",
+  "historyOpen": "Open conversation",
+  "historyOpenWarning": "Opening this saved copy replaces the current conversation and draft. Unsaved changes will be lost.",
+  "historyDelete": "Delete saved copy",
+  "historyDeleteWarning": "Delete this local archive? Any open conversation stays in memory. Physical erasure is not guaranteed.",
+  "historyBusy": "Stop the generation before opening history.",
+  "historyInterrupted": "Generation interrupted"
 }

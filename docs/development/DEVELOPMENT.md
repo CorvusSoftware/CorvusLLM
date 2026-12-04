@@ -15,4 +15,6 @@ Rust/Cargo : toolchain initiale 1.85.1 épinglée. Flutter 3.29.3 est la version
 
 Branches de travail après initialisation, commits atomiques en anglais, revue avant fusion. Pas de dépendance, publication ou modification d'environnement hors périmètre. Les éventuels fichiers de suivi agent ne dupliquent pas docs/.
 
-Le [stockage SQLite](SQLITE_HISTORY.md) introduit un crate Rust en revue ; ses tests s'exécutent avec le workspace Cargo, sans moteur GGUF ni UI.
+Le [stockage SQLite](SQLITE_HISTORY.md) introduit un crate Rust fusionné ; ses tests s'exécutent avec le workspace Cargo, sans moteur GGUF ni UI.
+
+Voir [historique Flutter](FLUTTER_HISTORY.md) pour le processus local et son test de réouverture SQLite.

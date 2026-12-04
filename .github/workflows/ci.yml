@@ -132,4 +132,9 @@ jobs:
           export CORVUS_LOCAL_MODEL="$RUNNER_TEMP/corvus-native/stories260K.gguf"
           export CORVUS_LLAMA_LIB_DIR="$RUNNER_TEMP/corvus-native/build"
           export CORVUS_REQUIRE_LOCAL_TEST=1
+          export CORVUS_HISTORY_RUNNER="$GITHUB_WORKSPACE/target/debug/corvus-history"
+          history_dir="$(mktemp -d "$RUNNER_TEMP/corvus-history.XXXXXX")"
+          chmod 700 "$history_dir"
+          export CORVUS_HISTORY_DB="$history_dir/history.sqlite3"
+          export CORVUS_REQUIRE_HISTORY_TEST=1
           flutter test --no-pub

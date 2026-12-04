@@ -25,12 +25,15 @@ LocalEngine? configuredLocalEngine() {
   return LocalProcessEngine(runner, model, library);
 }
 
-class LocalProcessEngine implements LocalEngine {
+class LocalProcessEngine implements LocalEngine, IdentifiedEngine {
   LocalProcessEngine(this._runner, this._model, this._library);
 
   final String _runner;
   final String _model;
   final String _library;
+
+  @override
+  String get modelId => 'gguf:configured';
 
   @override
   Stream<EngineEvent> generate(String prompt) {

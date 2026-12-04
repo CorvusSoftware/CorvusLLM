@@ -1,6 +1,6 @@
 # Persistance locale SQLite
 
-Incrément en revue : crate Rust corvus-memory, indépendant de Flutter et des transports. Il ne modifie pas encore l'historique visible dans l'application ; la liaison UI et le choix explicite de conservation restent à réaliser.
+Incrément fusionné (PR #9) : crate Rust corvus-memory, indépendant de Flutter et des transports. La [liaison Flutter](FLUTTER_HISTORY.md) en revue propose des copies enregistrées explicitement.
 
 ## Contrat
 
@@ -18,6 +18,6 @@ Limites : 1000 conversations, 128 tours par conversation, 64 KiB par entrée, 25
 
 ## Validation
 
-Neuf tests dans `core/memory/tests/history.rs` et `core/memory/tests/private_disk.rs` : Unicode, provenance, révisions et recréation, rollback logique, suppression/cascade, état interrompu, fichier réel/réouverture, schéma inconnu, permissions/liens et deux connexions. Commandes : cargo test --locked -p corvus-memory ; CI workspace fmt/Clippy/test/build, CTest, pont natif et Flutter conservés. Le lockfile a été généré par Cargo dans le run 47428856724 et récupéré exactement depuis ses logs ; écarts rustfmt appliqués et contrôles locked restaurés. La validation finale reste à confirmer. Pas encore de preuve UI, export utilisateur ou revue indépendante.
+Neuf tests dans `core/memory/tests/history.rs` et `core/memory/tests/private_disk.rs` : Unicode, provenance, révisions et recréation, rollback logique, suppression/cascade, état interrompu, fichier réel/réouverture, schéma inconnu, permissions/liens et deux connexions. Commandes : cargo test --locked -p corvus-memory ; CI workspace fmt/Clippy/test/build, CTest, pont natif et Flutter conservés. Le lockfile a été généré par Cargo dans le run 47428856724 et récupéré exactement depuis ses logs ; écarts rustfmt appliqués et contrôles locked restaurés. Les runs [push 47428993573](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47428993573) et [PR 47429019602](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47429019602) sont verts sur 1414dfb. Pas encore de preuve UI, export utilisateur ou revue indépendante.
 
-Suite : relier le stockage aux services de conversation/Flutter, choix de conservation, liste/reprise/suppression explicites et tests de redémarrage de l'application. Aucun texte enregistré automatiquement avant cette intégration.
+Suite : [historique Flutter](FLUTTER_HISTORY.md), choix de conservation, liste/reprise/suppression explicites. Aucun enregistrement automatique.
