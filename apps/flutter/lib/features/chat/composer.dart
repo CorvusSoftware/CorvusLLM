@@ -4,12 +4,30 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import 'chat_session.dart';
+import 'cloud_consent_dialog.dart';
+import 'local_engine.dart';
 
 class Composer extends StatelessWidget {
-  const Composer({super.key, required this.controller, required this.session});
+  const Composer({super.key, required this.controller, required this.session, this.cloudFactory});
 
   final TextEditingController controller;
   final ChatSession session;
+  final CloudEngineFactory? cloudFactory;
+
+  Future<void> _send(BuildContext context) async {
+    final prompt = controller.text;
+    if (!session.canSend) return;
+    if (session.cloudSelected) {
+      final factory = cloudFactory;
+      if (factory == null) return;
+      final authorized = await confirmCloudSend(context, prompt, factory);
+      if (!context.mounted || authorized == null || controller.text != prompt ||
+          !session.cloudSelected) return;
+      if (session.send(prompt, authorizedCloud: authorized)) controller.clear();
+    } else if (session.send(prompt)) {
+      controller.clear();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,11 +50,7 @@ class Composer extends StatelessWidget {
                   onPressed: session.busy
                       ? session.cancel
                       : session.canSend && value.text.trim().isNotEmpty
-                          ? () {
-                              if (session.send(controller.text)) {
-                                controller.clear();
-                              }
-                            }
+                          ? () => _send(context)
                           : null,
                   icon: Icon(session.busy ? Icons.stop : Icons.arrow_upward),
                 ),
@@ -45,7 +59,9 @@ class Composer extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            session.engine != null ? strings.localConfigured : strings.noModel,
+            session.cloudSelected
+                ? strings.cloudConfigured
+                : session.engine != null ? strings.localConfigured : strings.noModel,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall,
           ),

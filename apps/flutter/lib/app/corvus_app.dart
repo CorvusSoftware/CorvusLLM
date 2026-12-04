@@ -8,9 +8,10 @@ import 'shell.dart';
 import 'theme.dart';
 
 class CorvusApp extends StatefulWidget {
-  const CorvusApp({super.key, this.engine});
+  const CorvusApp({super.key, this.engine, this.cloudFactory});
 
   final LocalEngine? engine;
+  final CloudEngineFactory? cloudFactory;
 
   @override
   State<CorvusApp> createState() => _CorvusAppState();
@@ -40,6 +41,7 @@ class _CorvusAppState extends State<CorvusApp> {
       },
       home: CorvusShell(
         engine: widget.engine,
+        cloudFactory: widget.cloudFactory,
         locale: _locale,
         themeMode: _themeMode,
         onLocaleChanged: (locale) => setState(() => _locale = locale),

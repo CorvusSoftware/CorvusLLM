@@ -27,6 +27,14 @@
   "stop": "Arrêter la génération",
   "generating": "Génération…",
   "outputLimit": "Limite de sortie atteinte",
-  "generationError": "Échec de la génération locale",
-  "cancelled": "Génération arrêtée"
+  "generationError": "Échec de la génération",
+  "cancelled": "Génération arrêtée",
+  "localMode": "Local",
+  "cloudMode": "Cloud · API OpenAI",
+  "cloudConfigured": "Cloud · consentement requis à chaque message",
+  "cloudConsentTitle": "Autoriser ce message cloud",
+  "cloudConsentDetail": "Seul le message ci-dessous sera envoyé à api.openai.com avec le modèle que vous indiquez. Des frais API peuvent s’appliquer. La clé sert uniquement à cette requête et n’est pas enregistrée. Les messages précédents ne sont pas transmis.",
+  "cloudModelId": "Identifiant exact du modèle API",
+  "cloudKey": "Clé API (non enregistrée)",
+  "cloudConfirm": "Autoriser et envoyer"
 }

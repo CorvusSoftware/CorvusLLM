@@ -6,12 +6,14 @@ import '../../l10n/generated/app_localizations.dart';
 import 'chat_history.dart';
 import 'chat_session.dart';
 import 'composer.dart';
+import 'local_engine.dart';
 
 class ChatPage extends StatelessWidget {
-  const ChatPage({super.key, required this.controller, required this.session});
+  const ChatPage({super.key, required this.controller, required this.session, this.cloudFactory});
 
   final TextEditingController controller;
   final ChatSession session;
+  final CloudEngineFactory? cloudFactory;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +40,7 @@ class ChatPage extends StatelessWidget {
                         )
                       : ChatHistory(turns: session.turns),
                 ),
-                Composer(controller: controller, session: session),
+                Composer(controller: controller, session: session, cloudFactory: cloudFactory),
               ],
             ),
           ),
