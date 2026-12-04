@@ -1,6 +1,6 @@
 # Première liaison Flutter → Rust → GGUF
 
-Incrément en revue, prototype de développement Linux uniquement. Le chemin local utilise un exécutable Rust, non un serveur HTTP ni un appel cloud. Le routeur Rust reste la source de vérité ; chaque processus exécute un tour en mode Local, avec un seul modèle gguf:configured, sans historique transmis ni chat template. Les tours visibles dans Flutter ne sont pas persistés.
+Incrément fusionné (PR #7), prototype de développement Linux uniquement. Le chemin local utilise un exécutable Rust, non un serveur HTTP ni un appel cloud. Le routeur Rust reste la source de vérité ; chaque processus exécute un tour en mode Local, avec un seul modèle gguf:configured, sans historique transmis ni chat template. Les tours visibles dans Flutter ne sont pas persistés.
 
 ## Contrat et configuration
 
@@ -33,3 +33,6 @@ Choix transitoire de transport local : [ADR](../architecture/decisions/0002-loca
 
 ## Diagnostic CI
 Les runs [push 47369285084](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47369285084) et [PR 47369299502](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47369299502) sur 0e7ff65 ont validé Rust, CTest, pont Rust/C++, compilation du processus, analyse Dart, trois tests du transport (dont génération et annulation GGUF réelles) et cinq tests du shell. Deux tests de widgets de chat expirent après dix minutes. L'attente de StreamController.close() dans la zone FakeAsync après annulation est l'hypothèse commune ; fermer sans attente bloquante, démonter le widget et pomper les microtâches. Toutes les assertions sont conservées ; timeout des deux tests réduit à 30 secondes pour signaler rapidement une régression. La nouvelle CI doit confirmer le diagnostic.
+
+## Preuves et évolution
+Les runs [push 47374003277](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47374003277) et [PR 47374017200](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47374017200) sont verts sur 24e24b4. Les deux tests de widgets ont été corrigés sans retirer leurs assertions ; génération GGUF et annulation réelles réussies. Le [pont API Flutter](FLUTTER_API_CHAT.md) réutilise le transport et reste en revue. Les limitations mobiles et de sécurité restent ouvertes.

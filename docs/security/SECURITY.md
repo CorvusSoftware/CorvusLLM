@@ -12,3 +12,6 @@ Menaces principales : fuite de conversations/clés, prompt injection, fichiers m
 - Dépendances et releases : versions verrouillées, audit, SBOM, signatures et provenance à mettre en place ; procédure de divulgation à établir avant publication.
 
 Les journaux d'audit contiennent métadonnées nécessaires et redaction, pas le contenu complet par défaut. Définir modèle de menaces détaillé par frontière avant activation des outils sensibles. Tester refus et chemins d'échec. Pas d'affirmation de conformité ou certification sans preuve.
+
+## Prototype API Flutter
+Voir [liaison API Flutter](../development/FLUTTER_API_CHAT.md) : consentement par message, clé éphémère via stdin, destination fixe et pas de stockage. Le client et le processus doivent être fiables ; aucun coffre système, authentification IPC, isolation OS ni effacement garanti des secrets en mémoire. Revue indépendante requise avant distribution.
