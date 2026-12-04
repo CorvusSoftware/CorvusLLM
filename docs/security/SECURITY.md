@@ -1,0 +1,14 @@
+# Sécurité et confidentialité
+
+Menaces principales : fuite de conversations/clés, prompt injection, fichiers malveillants, SSRF, exécution de code, abus de permissions, consommation incontrôlée, erreurs natives et attaques supply chain.
+
+## Exigences
+- Local-first : aucune télémétrie ni transfert implicite ; consentement granulaire, destination et données expliquées. Mode Local strict, y compris embeddings/voix ; test réseau négatif.
+- Secrets : Keychain/Keystore ou coffre serveur ; redaction des journaux, rotation, jamais en Git. Chiffrement transport distant et stockage sensible selon threat model ; export et suppression vérifiables.
+- Outils : allowlist par agent/mission, principe du moindre privilège, confirmation avant envoi/publication/achat/suppression ou changement de droits, revue des paramètres. Les sorties de sites/fichiers/outils sont données non fiables.
+- Isolation : sandbox non privilégiée, réseau et mounts limités, quotas CPU/RAM/disque/temps, aucun socket Docker/hôte exposé, nettoyage. Évaluer VM/microVM si adversaire non fiable ; conteneur seul ne constitue pas une garantie.
+- Réseau : validation URL, DNS/IP et redirections, blocage metadata services et cibles privées par défaut côté serveur, exception explicite et bornée pour endpoints LAN utilisateur.
+- GGUF/fichiers : vérifier format, taille, intégrité, licence, limites et chemin canonique ; pas d'extraction arbitraire, parser non fiable isolé si possible.
+- Dépendances et releases : versions verrouillées, audit, SBOM, signatures et provenance à mettre en place ; procédure de divulgation à établir avant publication.
+
+Les journaux d'audit contiennent métadonnées nécessaires et redaction, pas le contenu complet par défaut. Définir modèle de menaces détaillé par frontière avant activation des outils sensibles. Tester refus et chemins d'échec. Pas d'affirmation de conformité ou certification sans preuve.

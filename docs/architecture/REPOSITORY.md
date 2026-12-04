@@ -1,0 +1,37 @@
+# Organisation du dépôt
+
+La structure initiale réserve des zones par responsabilité. Les .gitkeep sont des marqueurs de dossier, à supprimer dès l'arrivée de contenu réel. Aucun fichier source ni manifest n'est inventé.
+
+| Zone | Rôle |
+|---|---|
+| apps/flutter/ | application Flutter, plateformes et ressources i18n |
+| core/domain/ | types et contrats métier indépendants |
+| core/chat/ | conversations et streaming |
+| core/dot/ | objectifs et agent persistant |
+| core/work/ | missions et orchestration bornées |
+| core/router/ | sélection de modèle et politique de routage |
+| core/providers/ | adaptateurs API et catalogue |
+| core/memory/ | mémoire, persistance, RAG |
+| core/mcp/ | outils et connecteurs |
+| core/security/ | politiques, autorisations, secrets |
+| core/bridge/ | ponts Dart/Rust et transports |
+| inference/llama_cpp/ | adaptation native GGUF |
+| inference/whisper_cpp/ | audio natif optionnel |
+| inference/gpu/ | backends/optimisations justifiés |
+| services/dot_runtime/ | exécution persistante |
+| services/scheduler/ | tâches planifiées et reprise |
+| services/browser/ | navigateur contrôlé |
+| services/sandbox/ | isolation et exécution d'outils |
+| extensions/python/ | extensions spécialisées |
+| extensions/typescript/ | extensions navigateur et outils |
+| tests/integration/ | tests inter-modules et contrats |
+| tests/e2e/ | scénarios utilisateur et plateformes |
+| tests/fixtures/ | données synthétiques légères |
+| tests/benchmarks/ | mesures reproductibles |
+| infrastructure/ | déploiement, CI auxiliaire et provisionnement |
+| tools/ | scripts de maintenance vérifiés |
+| docs/ | documentation canonique indexée |
+
+Les tests unitaires restent près du package selon la convention de son langage (Flutter test/, Rust tests intégrés ou tests/ du crate). Les dossiers core pourront devenir crates Cargo lorsque leurs frontières sont stabilisées ; pas de crate vide. Les manifests, lockfiles, configs et AGENTS locaux nécessaires peuvent vivre au niveau concerné. Les répertoires spécifiques Flutter sont générés par l'outil officiel après choix des plateformes. Ne pas maintenir deux arbres de localisation.
+
+Dépendances : UI → bridge → services métier → domaine/ports ; adaptateurs implémentent les ports. Les services permanents réutilisent core sans dépendre de l'UI. Éviter les imports transversaux directs et cycles ; tests peuvent dépendre des modules testés, jamais l'inverse. Les nouveaux dossiers sont ajoutés à ce document avec leur responsabilité. Noms exacts vérifiés par outils avant lecture ou modification.

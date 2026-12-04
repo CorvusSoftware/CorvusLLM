@@ -1,0 +1,42 @@
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+# Model weights / local data
+*.gguf
+*.safetensors
+*.onnx
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+# Build and cache
+.dart_tool/
+.flutter-plugins-dependencies
+.packages
+build/
+target/
+.gradle/
+.cxx/
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+node_modules/
+__pycache__/
+.venv/
+.pytest_cache/
+coverage/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+# IDE local state
+.idea/
+*.iml

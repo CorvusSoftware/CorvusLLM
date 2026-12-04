@@ -1,0 +1,30 @@
+# Architecture cible
+
+Les modules sont prévus, non implémentés. Domaine Rust indépendant de Flutter, des fournisseurs et du stockage concret.
+
+```text
+Flutter UI (Chat / Dot / Work)
+        |
+        | bridge FFI ou transport HTTP/SSE (Web / serveur)
+        v
+Rust application services --> domain contracts
+        |                         ^
+        v                         |
+router / orchestration --> ports (inference, tools, storage)
+        |                         |
+        +--> adapters GGUF / API / MCP / database
+        |
+        +--> runtime permanent optionnel (scheduler / sandbox)
+```
+
+## Frontières et contrats à formaliser
+- Messages typés, rôle, pièces jointes, capacités, provenance, usage et erreurs structurées. Flux asynchrone d'événements : début, delta, outil, usage, fin ou erreur ; annulation propagée et backpressure. Versionner contrat et fixture avant de l'exposer.
+- Routeur : reçoit politique de confidentialité, capacités requises, budget, disponibilité et préférences ; retourne modèle, fournisseur, lieu et motif. Autorisation réseau avant exécution ; pas de fallback implicite vers cloud.
+- Mémoire : persistance séparée du contexte immédiat, provenance, portée utilisateur/projet/agent, rétention, export et suppression. RAG facultatif avec isolation des espaces.
+- Agents : état de mission durable, transitions explicites, lease, retry borné, idempotence, journal des actions, approbation et arrêt. Dot utilise runtime permanent si configuré, Work exécute missions bornées. Pas de scheduler dupliqué dans l'UI.
+- Outils : adaptateurs MCP et outils natifs derrière port de permissions ; sorties non fiables, délais et quotas. Séparer lecture et écriture.
+- Données : SQLite local ; PostgreSQL serveur uniquement si nécessaire, migrations versionnées et sauvegardes. Aucun secret brut en base de conversation.
+- C ABI : handles opaques, buffers avec longueur et ownership explicite, libération documentée, pas de fuite d'exception ; tests ABI et concurrence.
+- UI : rendu/état de présentation uniquement. API/FFI partagent les mêmes contrats métier ; état d'erreur et capacités exposés à l'utilisateur.
+
+Les noms de types, fichiers source et protocoles précis seront établis dans le code et documentés au fur et à mesure ; ne pas les présenter comme existants.

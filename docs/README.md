@@ -1,0 +1,20 @@
+# Documentation CorvusLLM
+
+État : fondation documentaire, application non implémentée. Ce répertoire est la source de vérité documentaire ; les manifests et le code restent les preuves de l'état réel.
+
+## Index
+- [Vision et expérience utilisateur](product/VISION.md)
+- [Internationalisation](product/LOCALIZATION.md)
+- [Architecture et contrats](architecture/ARCHITECTURE.md)
+- [Langages et stack](architecture/STACK.md)
+- [Arborescence et frontières](architecture/REPOSITORY.md)
+- [Décision initiale](architecture/decisions/0001-local-first-polyglot.md)
+- [Chat, Dot et Work](features/EXPERIENCES.md)
+- [Modèles GGUF, API et routeur](features/MODELS.md)
+- [Sécurité et confidentialité](security/SECURITY.md)
+- [Guide de développement](development/DEVELOPMENT.md)
+- [Qualité, refactorisation et tests](development/QUALITY.md)
+- [Déploiement et exploitation](operations/DEPLOYMENT.md)
+- [Feuille de route](roadmap/ROADMAP.md)
+
+Documentation initiale en français ; identifiants techniques en anglais. Conserver un index unique et des liens relatifs valides. Une fonctionnalité prévue n'est pas une fonctionnalité disponible. Les changements de contrat, décisions, commandes vérifiées et limites doivent être documentés dans la section appropriée.
