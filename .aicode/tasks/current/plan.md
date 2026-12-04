@@ -1,3 +1,3 @@
-# Premier adaptateur API
+# Moteur natif GGUF
 
-Objectif : appel HTTPS fixe, texte seul, consentement par tour, identité active, une exécution par génération, limites SSE, erreurs et arrêt coopératif. Tests P0 consentement, HTTP loopback, protocole malformé, annulation, double exécution, limites ; P1 régression Rust/Flutter et lockfile. Risque DEEP (réseau, secrets, coûts). Pas d'appel réel ni pont natif. Générer Cargo.lock via CI puis restaurer contrôle locked. Revue sécurité et licences requise.
+Objectif : bibliothèque CPU llama.cpp épinglée et ABI C, test de complétion réelle avec fixture vérifiée, contrôle des options et arrêt. Risque DEEP : code natif, modèle non fiable, ownership et limites. Pas de pont Rust, téléchargement utilisateur, GPU ni plateforme mobile. P0 CTest contrat et inférence ; P1 CI Rust/Flutter et taille ; revue sécurité avant distribution.

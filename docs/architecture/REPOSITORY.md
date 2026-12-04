@@ -1,6 +1,6 @@
 # Organisation du dépôt
 
-La structure initiale réserve des zones par responsabilité. Les .gitkeep sont des marqueurs de dossier, à supprimer dès l'arrivée de contenu réel. Les premiers manifests Cargo et sources existent dans core/domain/, core/router/, core/chat/ et core/providers/. Les autres réservations ne sont pas des implémentations.
+La structure initiale réserve des zones par responsabilité. Les .gitkeep sont des marqueurs de dossier, à supprimer dès l'arrivée de contenu réel. Les premiers manifests Cargo et sources existent dans core/domain/, core/router/, core/chat/ et core/providers/. Le module inference/llama_cpp/ contient maintenant CMake, un header C, des sources C++ et des tests C en revue. Les autres réservations ne sont pas des implémentations.
 
 | Zone | Rôle |
 |---|---|

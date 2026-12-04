@@ -1,3 +1,3 @@
 # État : READY_FOR_REVIEW
 
-Adaptateur API, 10 tests écrits et Cargo.lock généré en CI (run 47357616580), corrections rustfmt intégrées. Les vérifications locked sont restaurées ; revue et CI complète à confirmer. Prochain : consulter les logs, revoir la frontière de consentement et les licences, puis connexion Flutter/Rust et GGUF. Aucun appel de fournisseur réel. README et LICENSE préservés.
+CMake, C ABI v1, moteur CPU, validation fichier et tests C implémentés. CI native réelle ajoutée avec révision et checksum épinglés ; résultats à confirmer. Prochain : logs CI, revue, pont Rust/FFI et import contrôlé. Pas de preuve de support mobile ou interface connectée. README et LICENSE préservés.

@@ -1,7 +1,7 @@
 # Développement
 
 ## État réel
-Le dépôt comprend maintenant un workspace Rust initial et des tests de routage. La CI Rust a réussi sur le premier incrément ; voir les preuves dans le guide ci-dessous. Une première interface Flutter est fusionnée et le moteur de conversation Rust est fusionné (voir [contrat](CHAT_STREAM.md)) ; Le premier adaptateur API est en revue (voir [fournisseur API](API_PROVIDER.md)). CMake/FFI et plateformes natives restent à initialiser. Voir [Première interface Flutter](FLUTTER_SHELL.md). Voir [Première tranche Rust](RUST_FOUNDATION.md) pour les commandes, contrats et limites. Ne pas confondre architecture cible et code existant.
+Le dépôt comprend maintenant un workspace Rust initial et des tests de routage. La CI Rust a réussi sur le premier incrément ; voir les preuves dans le guide ci-dessous. Une première interface Flutter est fusionnée et le moteur de conversation Rust est fusionné (voir [contrat](CHAT_STREAM.md)) ; Le premier adaptateur API est fusionné (voir [fournisseur API](API_PROVIDER.md)). CMake natif est en revue (voir [GGUF natif](GGUF_NATIVE.md)) ; FFI et plateformes natives restent à initialiser. Voir [Première interface Flutter](FLUTTER_SHELL.md). Voir [Première tranche Rust](RUST_FOUNDATION.md) pour les commandes, contrats et limites. Ne pas confondre architecture cible et code existant.
 
 ## Workflow
 1. Confirmer dépôt, branche et état ; lire AGENTS et docs pertinentes.
