@@ -3,6 +3,7 @@
 #![cfg(unix)]
 
 use std::cell::Cell;
+use std::fmt::Write as _;
 use std::fs::{self, DirBuilder};
 use std::os::unix::fs::{symlink, DirBuilderExt, PermissionsExt};
 use std::path::PathBuf;
@@ -58,11 +59,10 @@ fn header() -> Vec<u8> {
 }
 
 fn checksum(bytes: &[u8]) -> Sha256 {
-    let text: String = digest(&SHA256, bytes)
-        .as_ref()
-        .iter()
-        .map(|byte| format!("{byte:02x}"))
-        .collect();
+    let mut text = String::with_capacity(64);
+    for byte in digest(&SHA256, bytes).as_ref() {
+        write!(&mut text, "{byte:02x}").unwrap();
+    }
     text.parse().unwrap()
 }
 

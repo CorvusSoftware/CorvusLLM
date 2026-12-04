@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
+use std::fmt::Write as _;
 use std::fs::{self, File, OpenOptions};
 use std::io::{ErrorKind, Read, Write};
 use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
@@ -121,7 +122,10 @@ impl Temporary {
         SystemRandom::new()
             .fill(&mut random)
             .map_err(|_| CatalogError::Io)?;
-        let name: String = random.iter().map(|byte| format!("{byte:02x}")).collect();
+        let mut name = String::with_capacity(random.len() * 2);
+        for byte in random {
+            write!(&mut name, "{byte:02x}").map_err(|_| CatalogError::Io)?;
+        }
         let path = directory.join(format!(".import-{name}"));
         let file = OpenOptions::new()
             .write(true)

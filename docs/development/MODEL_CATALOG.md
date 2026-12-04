@@ -24,3 +24,5 @@ Suite : persistance du catalogue et métadonnées de licence, vérification rée
 
 ## Diagnostic CI
 Les runs 47437248120 et 47437275255 sur 805ee73 ont validé Cargo.lock, mais rustfmt a détecté une ligne d'import mal déplacée lors de la reprise du diff de formatage. Correction ciblée dans gguf.rs et import.rs, sans changement de logique ni de tests. Nouvelle CI à confirmer.
+
+Les runs [push 47437404809](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47437404809) et [PR 47437412273](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47437412273) sur 9a5f311 ont validé Cargo.lock et rustfmt, puis échoué sur clippy::format_collect dans import.rs:124. Correction : écrire directement les octets hexadécimaux dans une chaîne préallouée via write!, y compris dans le helper de checksum des tests qui utilisait le même motif. Format, aléa, permissions et assertions inchangés. Nouvelle CI à confirmer.
