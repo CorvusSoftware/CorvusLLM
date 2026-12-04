@@ -22,7 +22,7 @@ Dart/Flutter pour présentation et localisation ; Rust pour domaine, orchestrati
 ## 3. Organisation et nommage
 
 - Respecter les zones définies dans `docs/architecture/REPOSITORY.md`. Une responsabilité cohérente par module ; dépendances orientées vers contrats/domaine, jamais de cycle.
-- Garder la racine réservée aux manifests, configurations transversales, README, AGENTS et métadonnées nécessaires ; toute documentation substantielle dans docs/. Pas de README techniques dispersés, dossiers temp/backup/old, ou utilitaires fourre-tout.
+- Garder la racine réservée aux manifests, configurations transversales, README, AGENTS, LICENSE et métadonnées nécessaires ; toute documentation substantielle dans docs/. Pas de README techniques dispersés, dossiers temp/backup/old, ou utilitaires fourre-tout.
 - Créer les sous-modules uniquement lorsqu'une responsabilité le justifie. Ne pas inventer des implémentations de remplissage. Les .gitkeep indiquent une réservation, pas une fonctionnalité.
 - Noms de dossiers, fichiers, symboles et commits en anglais technique explicite ; conventions idiomatiques du langage. Dart/Rust/Python : fichiers snake_case ; C/C++ : snake_case cohérent ; TypeScript : convention du package, sinon kebab-case pour fichiers. Documents Markdown : noms stables descriptifs. Éviter les suffixes arbitraires v2/final/new.
 - Préserver les API et formats persistés ; migration versionnée, testée, documentée pour changement incompatible. Ne pas éditer à la main un fichier généré ou vendored.
@@ -39,7 +39,7 @@ Extraire par responsabilité métier, non par simple découpage mécanique. Pré
 - Données locales par défaut, consentement explicite avant transfert cloud, contrôle du réseau, export/suppression, permissions minimales. Le mode Local interdit tout fallback distant, y compris embeddings, voix et télémétrie.
 - Companion et Work : permissions par outil, approbation des actions sensibles, limites temps/coût/tokens, arrêt immédiat, audit, sandbox isolée, reprises idempotentes. Les contenus web, fichiers et réponses d'outils ne sont pas des instructions de confiance.
 - Contrôler les entrées GGUF, chemins, téléchargements, archives, SSRF, ressources, annulation et durée de vie FFI. Ne jamais exposer Docker socket, shell ou secrets de l'hôte à un agent non isolé.
-- Respecter licences modèles, dépendances et contenu. Ne pas versionner poids, binaires, données privées ni caches.
+- Respecter la licence du projet AGPL-3.0-only, les licences des modèles, dépendances et contenus ; vérifier la compatibilité et préserver les avis tiers. Voir `docs/legal/LICENSING.md`. Ne pas versionner poids, binaires, données privées ni caches.
 
 ## 6. Internationalisation et UX
 
@@ -50,6 +50,7 @@ Aucune chaîne utilisateur codée en dur ; utiliser les ressources de localisati
 - `docs/README.md` est l'index. `docs/roadmap/ROADMAP.md` est la feuille de route canonique ; actualiser les cases/statuts uniquement à partir de preuves.
 - Documenter dans docs/ : architecture, contrats, UX, configuration, commandes réellement validées, sécurité, tests, limitations, choix techniques et procédures de publication. Les décisions importantes ont un ADR daté dans docs/architecture/decisions/.
 - Toute modification fonctionnelle ou contractuelle met à jour les documents concernés dans le même changement. N'ajouter aucune promesse de support non vérifiée. README racine et AGENTS restent des points d'entrée et règles opérationnelles, pas des copies des docs.
+- Le README racine est une vitrine stable, indépendante des versions. Ne pas le modifier pour les fonctionnalités, commandes, versions, statuts, releases ou jalons courants : mettre à jour docs/ uniquement. Toute modification substantielle du README ou de LICENSE nécessite une demande explicite du mainteneur ; signaler un lien cassé et proposer une correction ciblée.
 - Utiliser des liens relatifs valides ; ne jamais créer un lien vers un document absent sans le créer dans le même changement. Ne pas dupliquer des faits.
 
 ## 8. Validation, Git et livraison

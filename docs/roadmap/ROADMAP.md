@@ -5,7 +5,8 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 ## Phase 0 — Fondation
 - [x] Définir vision, stack, architecture cible, conventions, politique i18n et roadmap dans docs/.
 - [x] Définir AGENTS.md et réserver les dossiers modulaires via marqueurs Git.
-- [ ] Vérifier outils et versions compatibles sur plateformes cibles, choisir licence avec mainteneur.
+- [x] Adopter la licence AGPL-3.0-only et établir un README racine durable.
+- [ ] Vérifier outils et versions compatibles sur plateformes cibles.
 - [ ] Initialiser Flutter, Cargo workspace, CMake/FFI ; établir commandes réelles, CI et garde-fous de taille.
 
 ## Phase 1 — MVP Chat

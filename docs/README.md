@@ -15,6 +15,7 @@
 - [Guide de développement](development/DEVELOPMENT.md)
 - [Qualité, refactorisation et tests](development/QUALITY.md)
 - [Déploiement et exploitation](operations/DEPLOYMENT.md)
+- [Licence et composants tiers](legal/LICENSING.md)
 - [Feuille de route](roadmap/ROADMAP.md)
 
 Documentation initiale en français ; identifiants techniques en anglais. Conserver un index unique et des liens relatifs valides. Une fonctionnalité prévue n'est pas une fonctionnalité disponible. Les changements de contrat, décisions, commandes vérifiées et limites doivent être documentés dans la section appropriée.
