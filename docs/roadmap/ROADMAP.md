@@ -7,19 +7,19 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [x] Définir AGENTS.md et réserver les dossiers modulaires via marqueurs Git.
 - [x] Adopter la licence AGPL-3.0-only et établir un README racine durable.
 - [ ] Vérifier outils et versions compatibles sur plateformes cibles.
-- [ ] Initialiser Cargo workspace, CI Rust et premiers garde-fous de taille (PR #1 fusionnée, CI verte ; verrou Cargo ajouté en revue et revue indépendante non confirmée).
-- [ ] Initialiser Flutter (shell et tests en revue), CMake/FFI et plateformes ; compléter les garde-fous de taille multi-langages.
+- [ ] Initialiser Cargo workspace, CI Rust et premiers garde-fous de taille (PR #1 fusionnée, CI verte ; verrou Cargo vérifié en PR #2 ; revue indépendante non confirmée).
+- [ ] Initialiser Flutter (shell et 5 tests fusionnés), CMake/FFI et plateformes ; compléter les garde-fous de taille multi-langages.
 
 ## Phase 1 — MVP Chat
-- [ ] UI minimaliste Chat, menu latéral et état modèle (shell en revue) ; sélecteur réel et historique SQLite restent à faire.
-- [ ] Anglais et français (catalogues et tests initiaux en revue ; accessibilité complète restante).
-- [ ] Contrat Rust streaming/annulation, API compatible OpenAI via faux serveur et test autorisé.
+- [ ] UI minimaliste Chat, menu latéral et état modèle (shell fusionné) ; sélecteur réel et historique SQLite restent à faire.
+- [ ] Anglais et français (catalogues et tests initiaux verts, PR #2 fusionnée ; accessibilité complète restante).
+- [ ] Contrat Rust streaming/annulation (machine d'état en revue) ; API compatible OpenAI via faux serveur et test autorisé restent à faire.
 - [ ] Inférence GGUF locale via llama.cpp, import, limites mémoire, test hors ligne.
 - [ ] Build/test sur Android et iOS ; documenter matériel et modèles compatibles.
 
 ## Phase 2 — Fournisseurs et routeur
 - [ ] Adaptateurs fournisseurs et endpoints personnalisés selon tests.
-- [ ] Modes Local/Cloud/Auto, profils, budget, consentement et motif du routage (première politique pure Rust en revue ; intégration et budgets restants).
+- [ ] Modes Local/Cloud/Auto, profils, budget, consentement et motif du routage (première politique pure Rust fusionnée ; intégration et budgets restants).
 - [ ] Gestion catalogue/download/checksum/licence, erreurs, benchmarks.
 - [ ] Projets, fichiers, export/suppression et réglages de confidentialité.
 
@@ -40,4 +40,4 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [ ] Releases versionnées, documentation utilisateur et procédures de mise à jour.
 
 ## Suivi
-État : première tranche Rust fusionnée ; voir [preuves et limites](../development/RUST_FOUNDATION.md). [Shell Flutter](../development/FLUTTER_SHELL.md) en revue ; aucune inférence ni intégration fournisseur. Les jalons applicatifs restent ouverts. Pour chaque changement, noter résultat vérifié, lien commit/PR si disponible, limites et prochain jalon ; pas de pourcentage fictif.
+État : première tranche Rust fusionnée ; voir [preuves et limites](../development/RUST_FOUNDATION.md). [Shell Flutter](../development/FLUTTER_SHELL.md) fusionné ; [contrat conversation Rust](../development/CHAT_STREAM.md) en revue ; aucune inférence ni intégration fournisseur. Les jalons applicatifs restent ouverts. Pour chaque changement, noter résultat vérifié, lien commit/PR si disponible, limites et prochain jalon ; pas de pourcentage fictif.
