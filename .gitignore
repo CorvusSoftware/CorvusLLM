@@ -40,3 +40,6 @@ Thumbs.db
 # IDE local state
 .idea/
 *.iml
+
+# Flutter generated localization output
+/apps/flutter/lib/l10n/generated/

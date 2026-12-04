@@ -1,3 +1,3 @@
-# Première tranche Rust
+# Première interface Flutter
 
-Objectif : workspace Cargo minimal, types modèle, politique de sélection pure et tests de confidentialité. Périmètre core/domain, core/router, CI Rust, documentation. Pas de réseau ni d'inférence. Critères : format/lint/test/build, contrôle de taille, revue et documentation synchronisée. Risque : consentement, contrats futurs et preuve d'outillage absente. Prochain lot : Flutter/FFI après validation.
+Objectif : shell minimal, navigation Chat/Companion/Work, i18n en/fr, thème, état modèle absent, tests et CI. Consolider le verrou Cargo. Pas de simulation IA ni de plateformes natives. Critères : analyse et tests Flutter, Rust en mode locked, docs et chemins vérifiés. Risque : SDK Flutter et dépendances non disponibles localement ; CI requise.

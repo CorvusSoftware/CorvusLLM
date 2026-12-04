@@ -40,11 +40,61 @@ jobs:
         run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
       - name: Check source file sizes
         run: python3 tools/check_source_size.py
+      - name: Verify generated Cargo lockfile
+        run: |
+          cargo generate-lockfile
+          git diff --exit-code -- Cargo.lock
       - name: Check formatting
         run: cargo fmt --all -- --check
       - name: Lint
-        run: cargo clippy --workspace --all-targets -- -D warnings -D clippy::too_many_lines
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings -D clippy::too_many_lines
       - name: Test
-        run: cargo test --workspace --all-targets
+        run: cargo test --locked --workspace --all-targets
       - name: Build
-        run: cargo build --workspace
+        run: cargo build --locked --workspace
+      - name: Install pinned Flutter SDK
+        env:
+          FLUTTER_VERSION: '3.29.3'
+        run: |
+          set -euo pipefail
+          sdk_dir="$RUNNER_TEMP/corvus-flutter"
+          mkdir -p "$sdk_dir"
+          curl --fail --silent --show-error --location \
+            https://storage.googleapis.com/flutter_infra_release/releases/releases_linux.json \
+            --output "$sdk_dir/releases.json"
+          python3 - "$sdk_dir" "$FLUTTER_VERSION" <<'PY'
+          import hashlib
+          import json
+          import pathlib
+          import sys
+          import urllib.request
+          directory = pathlib.Path(sys.argv[1])
+          manifest = json.loads((directory / 'releases.json').read_text())
+          release = next(r for r in manifest['releases'] if
+                         r['version'] == sys.argv[2] and
+                         r['channel'] == 'stable' and
+                         r.get('dart_sdk_arch', 'x64') == 'x64')
+          archive = directory / 'flutter.tar.xz'
+          digest = hashlib.sha256()
+          with urllib.request.urlopen(manifest['base_url'] + '/' + release['archive'], timeout=120) as source, archive.open('wb') as target:
+              while chunk := source.read(1024 * 1024):
+                  target.write(chunk)
+                  digest.update(chunk)
+          if digest.hexdigest() != release['sha256']:
+              raise SystemExit('Flutter archive checksum mismatch')
+          PY
+          tar -xf "$sdk_dir/flutter.tar.xz" -C "$sdk_dir"
+          echo "$sdk_dir/flutter/bin" >> "$GITHUB_PATH"
+      - name: Flutter dependencies and localization
+        working-directory: apps/flutter
+        run: |
+          flutter config --no-analytics
+          flutter --version
+          flutter pub get
+          flutter gen-l10n
+      - name: Flutter analysis
+        working-directory: apps/flutter
+        run: flutter analyze --no-pub
+      - name: Flutter widget tests
+        working-directory: apps/flutter
+        run: flutter test --no-pub

@@ -1,3 +1,5 @@
 # État : READY_FOR_REVIEW
 
-Workspace Rust, routeur pur, CI et 11 tests. Le checkout SHA-256 et rustfmt ont été corrigés. CI push et PR verte sur f9a4f08 ; 11 tests réussis, format/lint/build OK. Voir [preuves](../../../docs/development/RUST_FOUNDATION.md). Quality Gate de la première tranche : PARTIAL tant que la revue indépendante et le lockfile généré restent ouverts. Prochaine action : revue, génération Cargo.lock via Cargo, puis Flutter/FFI. README et LICENSE préservés.
+Première interface Flutter et verrou Cargo proposés. CI Rust locked et Flutter analyse/tests à vérifier ; pas de runtime. Prochaine action : consulter les logs CI, corriger les écarts, récupérer le verrou pub généré, puis générer les projets plateformes et définir le pont Rust. README et LICENSE préservés.
+
+Rust locked, SDK Flutter, localisation générée et analyse validés ; 3/5 widgets verts sur le premier commit. Deux tests corrigés, nouvelle CI à vérifier.

@@ -1,3 +1,5 @@
 # Constats
 
-Le dépôt de départ ne contenait que documentation et marqueurs. Rust et Flutter sont absents de l'environnement local ; accès GitHub direct indisponible. Les logs CI ont démontré un conflit Git SHA-1/SHA-256. Le checkout natif avec format explicite et vérification HEAD corrige le problème ; test local sur dépôts SHA-1 et SHA-256 réussi. Le formatage Rust a aussi été corrigé. Voir [preuves CI](../../../docs/development/RUST_FOUNDATION.md).
+PR #1 fusionnée ; checks 47352689673 et 47352682432 verts. Le checkout SHA-256 est conservé. Pas de Flutter, Dart, Rust ou Cargo dans l'environnement local actuel. Aucun projet plateforme Flutter généré. Le shell utilise uniquement les SDK Flutter, localizations et intl. La revue indépendante de la PR #1 n'est pas documentée ; preuves conservées dans docs/development/RUST_FOUNDATION.md.
+
+CI #2 : Rust et analyse Dart verts ; deux tests widgets en échec (cast Tooltip/IconButton et langue système simulée). Correction ciblée dans apps/flutter/test/shell_test.dart ; aucun comportement de production modifié.

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Enforce the physical-line ceiling for tracked Rust core source files."""
+"""Enforce the physical-line ceiling for tracked Rust core and Flutter source files."""
 
 from pathlib import Path
 import subprocess
@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> int:
     result = subprocess.run(
-        ["git", "ls-files", "-z", "--", "core"],
+        ["git", "ls-files", "-z", "--", "core", "apps/flutter"],
         cwd=ROOT,
         check=True,
         stdout=subprocess.PIPE,
@@ -18,7 +18,7 @@ def main() -> int:
     paths = [
         ROOT / path.decode("utf-8")
         for path in result.stdout.split(b"\0")
-        if path.endswith(b".rs")
+        if path.endswith((b".rs", b".dart"))
     ]
     failed = False
     for path in paths:
