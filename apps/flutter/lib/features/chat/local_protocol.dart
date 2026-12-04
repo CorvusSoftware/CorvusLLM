@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+import 'dart:convert';
+
+import 'local_engine.dart';
+
+const maxPromptBytes = 64 * 1024;
+const maxOutputBytes = 256 * 1024;
+const maxWireBytes = 2 * 1024 * 1024;
+
+EngineEvent parseLocalEvent(String line) {
+  final value = jsonDecode(line);
+  if (value is! Map<String, dynamic> || value['v'] != 1) {
+    throw const FormatException('Unsupported protocol');
+  }
+  switch (value['type']) {
+    case 'delta':
+      final text = value['text'];
+      if (text is! String || text.isEmpty) {
+        throw const FormatException('Invalid delta');
+      }
+      return EngineEvent(EngineEventType.delta, text);
+    case 'done':
+      return const EngineEvent(EngineEventType.done);
+    case 'limit':
+      return const EngineEvent(EngineEventType.limit);
+    case 'error':
+      return const EngineEvent(EngineEventType.error);
+    default:
+      throw const FormatException('Invalid event');
+  }
+}
+
+/// Bound input before UTF-8 decoding or line buffering.
+Stream<List<int>> boundWire(Stream<List<int>> source) async* {
+  var bytes = 0;
+  await for (final chunk in source) {
+    bytes += chunk.length;
+    if (bytes > maxWireBytes) {
+      throw const FormatException('Wire limit');
+    }
+    yield chunk;
+  }
+}

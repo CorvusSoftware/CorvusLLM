@@ -1,3 +1,3 @@
-# État : READY_FOR_REVIEW
+# État : IN_PROGRESS
 
-Pont Rust/C++ proposé, Cargo.lock généré par Cargo (run 47361347226) et corrections rustfmt intégrées. CI locked restaurée ; vérifications natives et régression Flutter à confirmer. Prochain : logs CI et revue indépendante, puis pont Flutter et orchestration. README et LICENSE préservés.
+Bridge local, interface Flutter, protocole, tests et docs proposés. Générer Cargo.lock via CI, appliquer formatage, rétablir validation locked ; ouvrir PR et vérifier les preuves natives/Flutter. README et LICENSE préservés.

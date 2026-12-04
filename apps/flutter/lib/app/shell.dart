@@ -3,6 +3,8 @@
 import 'package:flutter/material.dart';
 
 import '../features/chat/chat_page.dart';
+import '../features/chat/chat_session.dart';
+import '../features/chat/local_engine.dart';
 import '../features/chat/model_status_sheet.dart';
 import '../features/settings/settings_page.dart';
 import '../features/workspaces/workspace_page.dart';
@@ -13,12 +15,14 @@ import 'navigation_drawer.dart';
 class CorvusShell extends StatefulWidget {
   const CorvusShell({
     super.key,
+    required this.engine,
     required this.locale,
     required this.themeMode,
     required this.onLocaleChanged,
     required this.onThemeChanged,
   });
 
+  final LocalEngine? engine;
   final Locale? locale;
   final ThemeMode themeMode;
   final ValueChanged<Locale?> onLocaleChanged;
@@ -31,9 +35,16 @@ class CorvusShell extends StatefulWidget {
 class _CorvusShellState extends State<CorvusShell> {
   Destination _destination = Destination.chat;
   final _draft = TextEditingController();
+  late final ChatSession _session = ChatSession(widget.engine);
+
+  void _newChat() {
+    _session.reset();
+    _draft.clear();
+  }
 
   @override
   void dispose() {
+    _session.dispose();
     _draft.dispose();
     super.dispose();
   }
@@ -53,7 +64,7 @@ class _CorvusShellState extends State<CorvusShell> {
       appBar: AppBar(
         title: isChat
             ? TextButton(
-                onPressed: () => showModelStatusSheet(context),
+                onPressed: () => showModelStatusSheet(context, configured: widget.engine != null),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -67,7 +78,7 @@ class _CorvusShellState extends State<CorvusShell> {
           if (isChat)
             IconButton(
               tooltip: strings.newChat,
-              onPressed: _draft.clear,
+              onPressed: _newChat,
               icon: const Icon(Icons.edit_square),
             ),
         ],
@@ -77,7 +88,7 @@ class _CorvusShellState extends State<CorvusShell> {
   }
 
   Widget _body(AppLocalizations strings) => switch (_destination) {
-        Destination.chat => ChatPage(controller: _draft),
+        Destination.chat => ChatPage(controller: _draft, session: _session),
         Destination.companion => WorkspacePage(
             icon: Destination.companion.icon,
             title: strings.companion,

@@ -3,7 +3,9 @@
 import 'package:flutter/material.dart';
 
 import 'app/corvus_app.dart';
+import 'features/chat/local_process_stub.dart'
+    if (dart.library.io) 'features/chat/local_process.dart';
 
 void main() {
-  runApp(const CorvusApp());
+  runApp(CorvusApp(engine: configuredLocalEngine()));
 }

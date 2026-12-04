@@ -2,12 +2,15 @@
 
 import 'package:flutter/material.dart';
 
+import '../features/chat/local_engine.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'shell.dart';
 import 'theme.dart';
 
 class CorvusApp extends StatefulWidget {
-  const CorvusApp({super.key});
+  const CorvusApp({super.key, this.engine});
+
+  final LocalEngine? engine;
 
   @override
   State<CorvusApp> createState() => _CorvusAppState();
@@ -36,6 +39,7 @@ class _CorvusAppState extends State<CorvusApp> {
         return const Locale('en');
       },
       home: CorvusShell(
+        engine: widget.engine,
         locale: _locale,
         themeMode: _themeMode,
         onLocaleChanged: (locale) => setState(() => _locale = locale),

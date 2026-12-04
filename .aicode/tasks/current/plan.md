@@ -1,3 +1,3 @@
-# Pont Rust/C++ GGUF
+# Liaison Flutter locale
 
-Objectif : crate native opt-in, C ABI v1, liaison conversation/routage, UTF-8, arrêt et erreurs. Risque DEEP : FFI, callbacks, durée de vie, modèle fiable. P0 tests UTF-8, CTest, Rust→GGUF réel, permission, état terminal et panic ; P1 format/lint/build Rust et Flutter. Aucun changement UI, aucune nouvelle dépendance externe Rust. Générer Cargo.lock via CI, restaurer locked. Revue indépendante requise.
+Objectif : preuve de bout en bout Flutter → processus Rust → llama.cpp. DEEP : durée de vie enfant, limites, confidentialité et protocole. P0 protocole Rust, parsing Dart, génération réelle en CI, affichage/annulation/reset widget. P1 CTest, pont Rust natif, régression Rust/Flutter, lockfile et docs. Pas d'API cloud, FFI mobile ni packaging. Récupérer lockfile Cargo réel puis rétablir checks locked.

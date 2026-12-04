@@ -1,6 +1,6 @@
 # Pont Rust/C++ pour GGUF
 
-Incrément en revue : crate corvus-llama dans inference/llama_cpp/rust/, feature native opt-in. Linux uniquement pour cette première liaison. Le moteur Rust de conversation peut recevoir les fragments d'une complétion native sans réseau ; Flutter n'est pas encore connecté.
+Incrément fusionné (PR #6) : crate corvus-llama dans inference/llama_cpp/rust/, feature native opt-in. Linux uniquement pour cette première liaison. Le moteur Rust de conversation peut recevoir les fragments d'une complétion native sans réseau ; La [liaison Flutter locale](FLUTTER_LOCAL_CHAT.md) est en revue.
 
 ## Contrat et frontières
 
@@ -23,7 +23,7 @@ cargo clippy --locked -p corvus-llama --features native --all-targets -- -D warn
 cargo test --locked -p corvus-llama --features native -- --test-threads=1
 ```
 
-Les chemins sont des paramètres, non des chemins prétendus existants. Trois tests UTF-8 indépendants du natif et sept tests d'intégration native (réponse GGUF réelle dans Conversation, politique, erreurs, annulation, double exécution, identité, panic). Les tests natifs sont sérialisés car le moteur C++ autorise une seule génération. Les tests de la workspace sans feature native restent indépendants de CMake. Cargo.lock a été généré par Cargo dans le run 47361347226 et repris exactement depuis sa sortie. Le run de bootstrap a volontairement échoué sur le verrou non versionné et signalé des écarts rustfmt ; les corrections sont appliquées et les checks locked restaurés. Les résultats finaux restent à confirmer.
+Les chemins sont des paramètres, non des chemins prétendus existants. Trois tests UTF-8 indépendants du natif et sept tests d'intégration native (réponse GGUF réelle dans Conversation, politique, erreurs, annulation, double exécution, identité, panic). Les tests natifs sont sérialisés car le moteur C++ autorise une seule génération. Les tests de la workspace sans feature native restent indépendants de CMake. Cargo.lock a été généré par Cargo dans le run 47361347226 et repris exactement depuis sa sortie. Le run de bootstrap a volontairement échoué sur le verrou non versionné et signalé des écarts rustfmt ; les corrections sont appliquées et les checks locked restaurés. Les runs [push 47361499497](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47361499497) et [PR 47361536063](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47361536063) sont verts sur 4111c66 ; 36 tests Rust standard, 10 tests Rust avec feature native, 2 CTest et 5 Flutter. Revue indépendante non confirmée.
 
 ## Reste ouvert
 

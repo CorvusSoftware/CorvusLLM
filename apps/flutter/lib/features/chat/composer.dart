@@ -3,11 +3,13 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import 'chat_session.dart';
 
 class Composer extends StatelessWidget {
-  const Composer({super.key, required this.controller});
+  const Composer({super.key, required this.controller, required this.session});
 
   final TextEditingController controller;
+  final ChatSession session;
 
   @override
   Widget build(BuildContext context) {
@@ -23,16 +25,27 @@ class Composer extends StatelessWidget {
             maxLines: 3,
             decoration: InputDecoration(
               hintText: strings.draftHint,
-              suffixIcon: IconButton(
-                tooltip: strings.send,
-                onPressed: null,
-                icon: const Icon(Icons.arrow_upward),
+              suffixIcon: ValueListenableBuilder<TextEditingValue>(
+                valueListenable: controller,
+                builder: (context, value, _) => IconButton(
+                  tooltip: session.busy ? strings.stop : strings.send,
+                  onPressed: session.busy
+                      ? session.cancel
+                      : session.canSend && value.text.trim().isNotEmpty
+                          ? () {
+                              if (session.send(controller.text)) {
+                                controller.clear();
+                              }
+                            }
+                          : null,
+                  icon: Icon(session.busy ? Icons.stop : Icons.arrow_upward),
+                ),
               ),
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            strings.noModel,
+            session.engine != null ? strings.localConfigured : strings.noModel,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall,
           ),

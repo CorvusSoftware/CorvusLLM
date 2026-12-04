@@ -3,12 +3,15 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import 'chat_history.dart';
+import 'chat_session.dart';
 import 'composer.dart';
 
 class ChatPage extends StatelessWidget {
-  const ChatPage({super.key, required this.controller});
+  const ChatPage({super.key, required this.controller, required this.session});
 
   final TextEditingController controller;
+  final ChatSession session;
 
   @override
   Widget build(BuildContext context) {
@@ -17,22 +20,27 @@ class ChatPage extends StatelessWidget {
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
-          child: Column(
-            children: [
-              Expanded(
-                child: Center(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(24),
-                    child: Text(
-                      strings.greeting,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                  ),
+          child: ListenableBuilder(
+            listenable: session,
+            builder: (context, _) => Column(
+              children: [
+                Expanded(
+                  child: session.turns.isEmpty
+                      ? Center(
+                          child: SingleChildScrollView(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(
+                              strings.greeting,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.headlineSmall,
+                            ),
+                          ),
+                        )
+                      : ChatHistory(turns: session.turns),
                 ),
-              ),
-              Composer(controller: controller),
-            ],
+                Composer(controller: controller, session: session),
+              ],
+            ),
           ),
         ),
       ),

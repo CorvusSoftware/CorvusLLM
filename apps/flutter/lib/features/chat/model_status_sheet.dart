@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 
-Future<void> showModelStatusSheet(BuildContext context) {
+Future<void> showModelStatusSheet(BuildContext context, {required bool configured}) {
   final strings = AppLocalizations.of(context)!;
   return showModalBottomSheet<void>(
     context: context,
@@ -21,9 +21,9 @@ Future<void> showModelStatusSheet(BuildContext context) {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
-            Text(strings.noModel),
+            Text(configured ? strings.localConfigured : strings.noModel),
             const SizedBox(height: 8),
-            Text(strings.modelDetail),
+            Text(configured ? strings.localDetail : strings.modelDetail),
             const SizedBox(height: 16),
             Align(
               alignment: AlignmentDirectional.centerEnd,

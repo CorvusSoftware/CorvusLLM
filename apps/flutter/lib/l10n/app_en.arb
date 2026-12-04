@@ -21,5 +21,12 @@
   "appearance": "Appearance",
   "light": "Light",
   "dark": "Dark",
-  "close": "Close"
+  "close": "Close",
+  "localConfigured": "Local GGUF · configured",
+  "localDetail": "A trusted local model is configured. Each turn uses a new local process; previous messages are not sent.",
+  "stop": "Stop generation",
+  "generating": "Generating…",
+  "outputLimit": "Output limit reached",
+  "generationError": "Local generation failed",
+  "cancelled": "Generation stopped"
 }
