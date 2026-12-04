@@ -44,9 +44,14 @@ impl Fixture {
     }
 
     fn register(&self, source: &Path, hash: &str) -> StoredModel {
-        let imported =
-            import_gguf(source, &self.managed(), hash.parse().unwrap(), "fixture", || false)
-                .unwrap();
+        let imported = import_gguf(
+            source,
+            &self.managed(),
+            hash.parse().unwrap(),
+            "fixture",
+            || false,
+        )
+        .unwrap();
         let record = StoredModel::Gguf {
             checksum: imported.checksum(),
             bytes: imported.bytes(),
