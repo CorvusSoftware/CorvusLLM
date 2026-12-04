@@ -1,6 +1,6 @@
 # Organisation du dépôt
 
-La structure initiale réserve des zones par responsabilité. Les .gitkeep sont des marqueurs de dossier, à supprimer dès l'arrivée de contenu réel. Les premiers manifests Cargo et sources existent dans core/domain/ et core/router/. Les autres réservations ne sont pas des implémentations.
+La structure initiale réserve des zones par responsabilité. Les .gitkeep sont des marqueurs de dossier, à supprimer dès l'arrivée de contenu réel. Les premiers manifests Cargo et sources existent dans core/domain/, core/router/ et core/chat/. Les autres réservations ne sont pas des implémentations.
 
 | Zone | Rôle |
 |---|---|
@@ -32,6 +32,6 @@ La structure initiale réserve des zones par responsabilité. Les .gitkeep sont 
 | tools/ | scripts de maintenance vérifiés |
 | docs/ | documentation canonique indexée |
 
-Les tests unitaires restent près du package selon la convention de son langage (Flutter test/, Rust tests intégrés ou tests/ du crate). core/domain/ et core/router/ sont les premières crates du workspace Cargo racine ; les autres dossiers core pourront devenir crates quand leurs frontières seront stabilisées. Pas de crate vide. Les manifests, lockfiles, configs et AGENTS locaux nécessaires peuvent vivre au niveau concerné. Les répertoires spécifiques Flutter sont générés par l'outil officiel après choix des plateformes. Ne pas maintenir deux arbres de localisation.
+Les tests unitaires restent près du package selon la convention de son langage (Flutter test/, Rust tests intégrés ou tests/ du crate). core/domain/, core/router/ et core/chat/ sont les premières crates du workspace Cargo racine ; les autres dossiers core pourront devenir crates quand leurs frontières seront stabilisées. Pas de crate vide. Les manifests, lockfiles, configs et AGENTS locaux nécessaires peuvent vivre au niveau concerné. Les répertoires spécifiques Flutter sont générés par l'outil officiel après choix des plateformes. Ne pas maintenir deux arbres de localisation.
 
 Dépendances : UI → bridge → services métier → domaine/ports ; adaptateurs implémentent les ports. Les services permanents réutilisent core sans dépendre de l'UI. Éviter les imports transversaux directs et cycles ; tests peuvent dépendre des modules testés, jamais l'inverse. Les nouveaux dossiers sont ajoutés à ce document avec leur responsabilité. Noms exacts vérifiés par outils avant lecture ou modification.

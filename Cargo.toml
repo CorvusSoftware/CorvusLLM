@@ -1,5 +1,5 @@
 [workspace]
-members = ["core/domain", "core/router"]
+members = ["core/chat", "core/domain", "core/router"]
 resolver = "2"
 
 [workspace.package]
