@@ -14,14 +14,23 @@ jobs:
   rust:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: ${{ github.ref }}
-          persist-credentials: false
-      - name: Verify checked-out commit
+      - name: Checkout event commit
         env:
           EXPECTED_SHA: ${{ github.sha }}
+          EVENT_REF: ${{ github.ref }}
+          SERVER_URL: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
         run: |
+          set -euo pipefail
+          case "${#EXPECTED_SHA}" in
+            40) object_format=sha1 ;;
+            64) object_format=sha256 ;;
+            *) echo "::error::Unsupported Git object ID length"; exit 1 ;;
+          esac
+          git init --object-format="$object_format"
+          git remote add origin "$SERVER_URL/$REPOSITORY.git"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$EVENT_REF"
+          git checkout --detach FETCH_HEAD
           actual_sha="$(git rev-parse HEAD)"
           if [ "$actual_sha" != "$EXPECTED_SHA" ]; then
             echo "::error::Checkout does not match the event commit"

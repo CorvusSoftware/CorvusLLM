@@ -34,3 +34,5 @@ Après CI verte et revue : générer les manifests et plateformes Flutter via SD
 
 ### Diagnostic CI
 Les runs 47351400407 (deux tentatives) et 47351422055 ont échoué au checkout : Git ne trouve pas la référence SHA demandée (code 128), avant tout test Rust. Correction proposée : checkout explicite de la référence de l'événement et vérification stricte de HEAD contre github.sha ; en cas de référence déplacée, échec explicite plutôt que validation du mauvais code. Résultat du nouveau run à confirmer.
+
+Les runs 47352143675 et 47352150761 ont isolé la cause : `fatal: mismatched algorithms: client sha1; server sha256`. L'initialisation explicite de Git sélectionne SHA-1 (40 caractères) ou SHA-256 (64 caractères) selon l'identifiant attendu, récupère la référence de l'événement et vérifie strictement HEAD. Le dépôt étant public, aucun jeton n'est nécessaire pour cette lecture. Le résultat CI reste à confirmer.
