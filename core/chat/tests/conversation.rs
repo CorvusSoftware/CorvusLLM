@@ -161,10 +161,7 @@ fn terminal_events_cannot_change_completed_turn() {
     let mut chat = Conversation::new();
     let generation = start(&mut chat);
     chat.apply(&generation, StreamEvent::Finished).unwrap();
-    assert_eq!(
-        chat.cancel(&generation),
-        Err(ChatError::StaleGeneration)
-    );
+    assert_eq!(chat.cancel(&generation), Err(ChatError::StaleGeneration));
     assert_eq!(
         chat.apply(&generation, StreamEvent::Failed(Failure::Transport)),
         Err(ChatError::StaleGeneration)
