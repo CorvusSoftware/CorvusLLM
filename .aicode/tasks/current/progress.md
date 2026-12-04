@@ -1,7 +1,3 @@
-# État : READY_FOR_REVIEW
+# État : IN_PROGRESS
 
-Catalogue et import local, huit tests et fixture réelle en CI. Cargo.lock produit par Cargo (run 47437102655), écarts rustfmt appliqués, vérifications locked restaurées. CI et revue indépendante à confirmer ; pas de registre persistant ni liaison UI. README et LICENSE préservés.
-
-Correction des deux imports après échec rustfmt sur 805ee73 ; CI à relancer. Aucun contrôle désactivé.
-
-Rustfmt et Cargo.lock verts sur 9a5f311 ; correction du lint format_collect dans import et helper de test. CI finale à confirmer.
+Persistance des inscriptions, préférence, oubli, revalidation GGUF et huit nouveaux tests proposés. Lockfile Cargo à générer par CI, rustfmt puis vérifications locked à rétablir. Pas de liaison UI, de vérification de compatibilité native ni de clé stockée. README et LICENSE préservés.

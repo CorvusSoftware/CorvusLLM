@@ -90,3 +90,46 @@ fn separate_connections_never_overwrite_an_existing_model() {
     first.forget(&model.id()).unwrap();
     assert_eq!(second.preferred().unwrap(), None);
 }
+
+#[test]
+fn actual_gguf_registration_survives_database_reopening() {
+    let Some(source) = std::env::var_os("CORVUS_TEST_GGUF") else {
+        assert_ne!(
+            std::env::var("CORVUS_REQUIRE_CATALOG_FIXTURE").as_deref(),
+            Ok("1")
+        );
+        return;
+    };
+    let fixture = Fixture::new();
+    let path = fixture.db();
+    let managed = fixture.0.join("managed");
+    DirBuilder::new().mode(0o700).create(&managed).unwrap();
+    let checksum = "047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b"
+        .parse()
+        .unwrap();
+    let imported = corvus_catalog::import_gguf(
+        &PathBuf::from(source),
+        &managed,
+        checksum,
+        "TinyStories fixture; upstream terms documented",
+        || false,
+    )
+    .unwrap();
+    let weights = imported.path().to_owned();
+    let mut catalog = Catalog::default();
+    let id = catalog.register_local(imported).unwrap();
+    {
+        let mut store = CatalogStore::open(&path).unwrap();
+        store.register(&StoredModel::from(&catalog.entries()[0])).unwrap();
+        store.set_preferred(Some(&id)).unwrap();
+    }
+    let mut store = CatalogStore::open(&path).unwrap();
+    let records = store.list().unwrap();
+    assert_eq!(store.preferred().unwrap().as_deref(), Some(id.as_str()));
+    let mut restored = Catalog::default();
+    assert_eq!(records[0].restore_into(&mut restored, &managed, || false), Ok(id.clone()));
+    assert!(!restored.entries()[0].model().available);
+    store.forget(&id).unwrap();
+    assert!(weights.is_file());
+    assert_eq!(store.preferred().unwrap(), None);
+}

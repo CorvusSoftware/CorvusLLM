@@ -1,6 +1,6 @@
 # Catalogue partagé et import GGUF
 
-Incrément en revue : crate Rust corvus-catalog, indépendant de Flutter et des transports, destiné à être réutilisé par Chat, Companion et Work. Il ne remplace pas encore le catalogue synthétique des processus de développement existants.
+Incrément fusionné (PR #11) : crate Rust corvus-catalog, indépendant de Flutter et des transports, destiné à être réutilisé par Chat, Companion et Work. Il ne remplace pas encore le catalogue synthétique des processus de développement existants.
 
 ## Catalogue
 
@@ -14,7 +14,7 @@ Une nouvelle entrée n'a aucune capacité, aucun contexte confirmé et available
 - `core/catalog/src/gguf.rs` : métadonnées de l'import, chemin, taille, digest et référence de licence fournie ; contrôle minimal des 24 premiers octets, GGUF little-endian v2/v3 et nombre de tenseurs non nul.
 - `core/catalog/src/import.rs` : Unix seulement, copie locale en flux de 64 KiB, taille maximale 8 GiB, aucun téléchargement. Chemins absolus, source régulière .gguf et répertoire de destination privé existant (pas de lien final). Référence de licence obligatoire, non vérifiée juridiquement. Digest calculé avec ring 0.17.14, déjà présent dans le verrou via TLS ; dépendance directe épinglée. Le checksum attendu doit provenir d'une source fiable et indépendante du fichier.
 - Fichier temporaire créé exclusivement en 0600, nom aléatoire, SHA-256 comparé avant publication, chmod 0400 et sync_all. Publication sans remplacement par hard link vers <sha256>.gguf dans le même répertoire. Nettoyage du temporaire par RAII ; doublon, fichier invalide, checksum divergent ou annulation avant publication ne remplacent pas la destination. Le callback d'annulation est consulté avant copie, pendant les lectures et avant publication ; pas d'arrêt immédiat d'un appel disque bloquant.
-- Le stockage de poids survit à la fin du processus ; le registre et les références de licence ne sont pas encore persistés. Pas de récupération automatique, suppression de poids, scan de dossier, quota global ni reprise d'import. Un crash brutal peut laisser un temporaire et la synchronisation du répertoire n'est pas encore garantie. Les ancêtres et la source doivent rester fiables et stables ; permissions et checksum ne protègent pas d'un adversaire du même UID. Ce n'est pas une validation complète GGUF, une signature ou une sandbox. Fichier importé ne signifie pas modèle chargé/compatible.
+- Le stockage de poids survit à la fin du processus ; la [persistance des inscriptions](CATALOG_PERSISTENCE.md) et références de licence est en revue. Pas de récupération automatique, suppression de poids, scan de dossier, quota global ni reprise d'import. Un crash brutal peut laisser un temporaire et la synchronisation du répertoire n'est pas encore garantie. Les ancêtres et la source doivent rester fiables et stables ; permissions et checksum ne protègent pas d'un adversaire du même UID. Ce n'est pas une validation complète GGUF, une signature ou une sandbox. Fichier importé ne signifie pas modèle chargé/compatible.
 
 ## Validation
 
@@ -26,3 +26,6 @@ Suite : persistance du catalogue et métadonnées de licence, vérification rée
 Les runs 47437248120 et 47437275255 sur 805ee73 ont validé Cargo.lock, mais rustfmt a détecté une ligne d'import mal déplacée lors de la reprise du diff de formatage. Correction ciblée dans gguf.rs et import.rs, sans changement de logique ni de tests. Nouvelle CI à confirmer.
 
 Les runs [push 47437404809](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47437404809) et [PR 47437412273](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47437412273) sur 9a5f311 ont validé Cargo.lock et rustfmt, puis échoué sur clippy::format_collect dans import.rs:124. Correction : écrire directement les octets hexadécimaux dans une chaîne préallouée via write!, y compris dans le helper de checksum des tests qui utilisait le même motif. Format, aléa, permissions et assertions inchangés. Nouvelle CI à confirmer.
+
+## Preuves et évolution
+Les runs [push 47439249282](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47439249282) et [PR 47439254939](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47439254939) sur e5a5600 sont verts, y compris import réel et régressions. La [persistance du catalogue](CATALOG_PERSISTENCE.md) introduit une revalidation locale et une préférence non autorisante. Revue indépendante non confirmée.
