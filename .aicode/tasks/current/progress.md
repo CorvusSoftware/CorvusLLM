@@ -1,3 +1,3 @@
-# État : READY_FOR_REVIEW
+# État : IN_PROGRESS
 
-CMake, C ABI v1, moteur CPU, validation fichier et tests C implémentés. CI native réelle ajoutée avec révision et checksum épinglés ; résultats à confirmer. Prochain : logs CI, revue, pont Rust/FFI et import contrôlé. Pas de preuve de support mobile ou interface connectée. README et LICENSE préservés.
+Pont Rust/C++ et tests proposés, CI bootstrap Cargo.lock nécessaire avant validation locked. Prochain : récupérer verrou produit par Cargo, corriger rustfmt si requis, ouvrir PR et vérifier CTest, Rust natif et régression Flutter. README et LICENSE préservés.
