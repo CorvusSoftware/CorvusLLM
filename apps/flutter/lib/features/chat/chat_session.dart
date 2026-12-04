@@ -23,9 +23,19 @@ class ChatTurn {
 
 /// Presentation state only; Rust owns routing and generation.
 class ChatSession extends ChangeNotifier {
-  ChatSession(this.engine);
+  ChatSession(this.engine, {this.cloudAvailable = false});
 
   final LocalEngine? engine;
+  final bool cloudAvailable;
+  bool _cloudSelected = false;
+
+  bool get cloudSelected => _cloudSelected;
+
+  void selectCloud(bool selected) {
+    if (busy || (selected && !cloudAvailable)) return;
+    _cloudSelected = selected;
+    notifyListeners();
+  }
   final List<ChatTurn> _turns = [];
   StreamSubscription<EngineEvent>? _subscription;
   int _revision = 0;
@@ -33,9 +43,12 @@ class ChatSession extends ChangeNotifier {
   List<ChatTurn> get turns => List.unmodifiable(_turns);
   bool get busy => _turns.isNotEmpty &&
       _turns.last.status == ChatStatus.streaming;
-  bool get canSend => engine != null && !busy && _turns.length < 128;
+  bool get canSend => (_cloudSelected ? cloudAvailable : engine != null) &&
+      !busy && _turns.length < 128;
 
-  bool send(String text) {
+  bool send(String text, {ChatEngine? authorizedCloud}) {
+    if (_cloudSelected != (authorizedCloud != null)) return false;
+    final selectedEngine = _cloudSelected ? authorizedCloud : engine;
     if (!canSend || text.trim().isEmpty ||
         utf8.encode(text).length > maxPromptBytes) {
       return false;
@@ -45,7 +58,7 @@ class ChatSession extends ChangeNotifier {
     final revision = ++_revision;
     notifyListeners();
     try {
-      _subscription = engine!.generate(text).listen(
+      _subscription = selectedEngine!.generate(text).listen(
         (event) => _apply(revision, turn, event),
         onError: (Object _) => _finish(revision, turn, ChatStatus.error),
         onDone: () => _finish(revision, turn, ChatStatus.error),
@@ -89,6 +102,7 @@ class ChatSession extends ChangeNotifier {
     _revision++;
     _detach();
     _turns.clear();
+    _cloudSelected = false;
     notifyListeners();
   }
 

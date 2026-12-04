@@ -27,6 +27,14 @@
   "stop": "Stop generation",
   "generating": "Generating…",
   "outputLimit": "Output limit reached",
-  "generationError": "Local generation failed",
-  "cancelled": "Generation stopped"
+  "generationError": "Generation failed",
+  "cancelled": "Generation stopped",
+  "localMode": "Local",
+  "cloudMode": "Cloud · OpenAI API",
+  "cloudConfigured": "Cloud · consent required for each message",
+  "cloudConsentTitle": "Authorize this cloud message",
+  "cloudConsentDetail": "Only the message below will be sent to api.openai.com using the model you enter. API charges may apply. The key is used for this request only and is not saved. Previously displayed messages are not sent.",
+  "cloudModelId": "Exact API model ID",
+  "cloudKey": "API key (not saved)",
+  "cloudConfirm": "Authorize and send"
 }

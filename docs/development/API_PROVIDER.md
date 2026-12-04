@@ -21,3 +21,6 @@ Références : [protocole Chat Completions](https://developers.openai.com/api/re
 ## Suite
 
 Les runs [push 47358064464](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47358064464) et [PR 47358098330](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47358098330) ont réussi sur 2ebb257 : 33 tests Rust, 5 Flutter, format/lint/build. Revue sécurité indépendante et audit des licences transitives non confirmés. Ensuite : gestion de secrets, UI et pont Rust, autres endpoints compatibles avec politiques distinctes, historique opt-in, annulation asynchrone, budgets réels, GGUF. Aucun support de modèle spécifique, exécution mobile ou connexion API publique n'est encore démontré.
+
+## Liaison UI
+La [liaison API Flutter](FLUTTER_API_CHAT.md) en revue utilise le fournisseur existant, un processus de confiance et une autorisation par message. Aucun appel API externe autorisé n'a encore été démontré.

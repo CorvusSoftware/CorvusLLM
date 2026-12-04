@@ -6,6 +6,9 @@ import 'app/corvus_app.dart';
 import 'features/chat/local_process_stub.dart'
     if (dart.library.io) 'features/chat/local_process.dart';
 
+import 'features/chat/cloud_process_stub.dart'
+    if (dart.library.io) 'features/chat/cloud_process.dart';
+
 void main() {
-  runApp(CorvusApp(engine: configuredLocalEngine()));
+  runApp(CorvusApp(engine: configuredLocalEngine(), cloudFactory: configuredCloudEngine()));
 }

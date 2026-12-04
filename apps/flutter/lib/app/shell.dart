@@ -16,6 +16,7 @@ class CorvusShell extends StatefulWidget {
   const CorvusShell({
     super.key,
     required this.engine,
+    this.cloudFactory,
     required this.locale,
     required this.themeMode,
     required this.onLocaleChanged,
@@ -23,6 +24,7 @@ class CorvusShell extends StatefulWidget {
   });
 
   final LocalEngine? engine;
+  final CloudEngineFactory? cloudFactory;
   final Locale? locale;
   final ThemeMode themeMode;
   final ValueChanged<Locale?> onLocaleChanged;
@@ -35,7 +37,7 @@ class CorvusShell extends StatefulWidget {
 class _CorvusShellState extends State<CorvusShell> {
   Destination _destination = Destination.chat;
   final _draft = TextEditingController();
-  late final ChatSession _session = ChatSession(widget.engine);
+  late final ChatSession _session = ChatSession(widget.engine, cloudAvailable: widget.cloudFactory != null);
 
   void _newChat() {
     _session.reset();
@@ -64,7 +66,13 @@ class _CorvusShellState extends State<CorvusShell> {
       appBar: AppBar(
         title: isChat
             ? TextButton(
-                onPressed: () => showModelStatusSheet(context, configured: widget.engine != null),
+                onPressed: () => showModelStatusSheet(
+                  context,
+                  configured: widget.engine != null,
+                  cloudAvailable: _session.cloudAvailable,
+                  cloudSelected: _session.cloudSelected,
+                  onSelection: _session.busy ? null : _session.selectCloud,
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -88,7 +96,7 @@ class _CorvusShellState extends State<CorvusShell> {
   }
 
   Widget _body(AppLocalizations strings) => switch (_destination) {
-        Destination.chat => ChatPage(controller: _draft, session: _session),
+        Destination.chat => ChatPage(controller: _draft, session: _session, cloudFactory: widget.cloudFactory),
         Destination.companion => WorkspacePage(
             icon: Destination.companion.icon,
             title: strings.companion,

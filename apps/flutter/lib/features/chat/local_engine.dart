@@ -9,7 +9,11 @@ class EngineEvent {
   final String text;
 }
 
-/// One local generation. Cancelling the subscription must stop its worker.
-abstract interface class LocalEngine {
+/// One generation. Cancelling the subscription must stop its worker.
+abstract interface class ChatEngine {
   Stream<EngineEvent> generate(String prompt);
 }
+
+abstract interface class LocalEngine implements ChatEngine {}
+
+typedef CloudEngineFactory = ChatEngine Function(String model, String key);
