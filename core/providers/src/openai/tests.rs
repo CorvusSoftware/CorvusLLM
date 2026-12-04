@@ -210,8 +210,7 @@ fn cancellation_between_events_stops_the_stream() {
 fn duplicate_execution_claim_cannot_send_again() {
     let (mut conversation, generation) = active();
     let first = PreparedRequest::new(&conversation, &generation, &permission()).unwrap();
-    let mut second =
-        Some(PreparedRequest::new(&conversation, &generation, &permission()).unwrap());
+    let mut second = Some(PreparedRequest::new(&conversation, &generation, &permission()).unwrap());
     let (endpoint, server) = fixture("200 OK", &format!("{DELTA}{STOP}"));
     first
         .execute_to(&endpoint, false, "fixture-key", |id, event| {
@@ -250,7 +249,9 @@ fn oversized_event_is_rejected_before_accumulation() {
 fn prepared_request_cannot_execute_after_conversation_finishes() {
     let (mut conversation, generation) = active();
     let prepared = PreparedRequest::new(&conversation, &generation, &permission()).unwrap();
-    conversation.apply(&generation, StreamEvent::Finished).unwrap();
+    conversation
+        .apply(&generation, StreamEvent::Finished)
+        .unwrap();
     assert_eq!(
         prepared.execute_to("http://127.0.0.1:0", false, "fixture-key", |_, _| {
             panic!("terminal generation emitted an event")
