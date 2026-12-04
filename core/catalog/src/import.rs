@@ -74,7 +74,6 @@ fn validate_paths(source: &Path, directory: &Path) -> Result<(), CatalogError> {
     }
     let source = fs::symlink_metadata(source).map_err(|_| CatalogError::InvalidPath)?;
     let directory = fs::symlink_metadata(directory).map_err(|_| CatalogError::InvalidPath)?;
-use crate::Sha256;
     if !source.is_file() || !directory.is_dir() || directory.permissions().mode() & 0o077 != 0 {
         return Err(CatalogError::InvalidPath);
     }

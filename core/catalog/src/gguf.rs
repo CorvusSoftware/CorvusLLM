@@ -2,9 +2,9 @@
 
 use std::path::{Path, PathBuf};
 
-
 #[cfg(unix)]
 use crate::CatalogError;
+use crate::Sha256;
 
 pub struct ImportedGguf {
     pub(crate) path: PathBuf,
