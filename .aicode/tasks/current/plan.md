@@ -1,3 +1,3 @@
-# Catalogue et import GGUF
+# Persistance du catalogue
 
-DEEP : fichiers, ressources et intégrité. Catalogue commun sans confiance implicite, import Unix privé avec SHA-256, validation d'en-tête, limite, arrêt et publication non destructive. P0 tests de refus et routage, véritable fixture en CI ; P1 Rust/native/Flutter. Pas de registre persistant ni sélection UI, de téléchargement, ni d'activation automatique. Générer Cargo.lock via CI et restaurer locked.
+DEEP : stockage, intégrité et séparation préférence/autorisation. Réutiliser SQLite privé, base distincte, métadonnées uniquement, inscription sans overwrite, préférence, oubli sans suppression de poids, revalidation à la demande. P0 réouverture, consentement, capacité, permissions et tamper, vraie fixture ; P1 Rust/native/Flutter. Aucun UI ni vérification de compatibilité native ajoutée. Générer verrou Cargo et restaurer locked.

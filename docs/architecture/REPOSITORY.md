@@ -1,6 +1,6 @@
 # Organisation du dépôt
 
-La structure initiale réserve des zones par responsabilité. Les .gitkeep sont des marqueurs de dossier, à supprimer dès l'arrivée de contenu réel. Les premiers manifests Cargo et sources existent dans core/domain/, core/router/, core/chat/ et core/providers/. Le module inference/llama_cpp/ contient maintenant CMake, un header C, des sources C++ et des tests C fusionnés ; inference/llama_cpp/rust/ contient le crate de liaison natif fusionné ; core/bridge/ contient le crate de protocole et les exécutables local/cloud fusionnés ; core/memory/ contient le crate de stockage conversationnel et ses migrations fusionnés ; apps/flutter/lib/features/history/ contient la présentation et le transport d'archives fusionnés ; core/catalog/ contient le registre partagé et l'import local en revue. Les autres réservations ne sont pas des implémentations.
+La structure initiale réserve des zones par responsabilité. Les .gitkeep sont des marqueurs de dossier, à supprimer dès l'arrivée de contenu réel. Les premiers manifests Cargo et sources existent dans core/domain/, core/router/, core/chat/ et core/providers/. Le module inference/llama_cpp/ contient maintenant CMake, un header C, des sources C++ et des tests C fusionnés ; inference/llama_cpp/rust/ contient le crate de liaison natif fusionné ; core/bridge/ contient le crate de protocole et les exécutables local/cloud fusionnés ; core/memory/ contient le crate de stockage conversationnel et ses migrations fusionnés ; apps/flutter/lib/features/history/ contient la présentation et le transport d'archives fusionnés ; core/catalog/ contient le registre partagé et l'import local fusionnés ; la persistance des inscriptions et préférences dans core/memory/ est en revue. Les autres réservations ne sont pas des implémentations.
 
 | Zone | Rôle |
 |---|---|
@@ -12,7 +12,7 @@ La structure initiale réserve des zones par responsabilité. Les .gitkeep sont 
 | core/router/ | sélection de modèle et politique de routage |
 | core/providers/ | adaptateurs API |
 | core/catalog/ | registre de modèles et import local |
-| core/memory/ | stockage SQLite des conversations, mémoire et RAG futurs |
+| core/memory/ | stockage SQLite des conversations et inscriptions de modèles, mémoire et RAG futurs |
 | core/mcp/ | outils et connecteurs |
 | core/security/ | politiques, autorisations, secrets |
 | core/bridge/ | ponts Dart/Rust et transports |

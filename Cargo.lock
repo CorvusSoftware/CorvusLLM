@@ -131,6 +131,7 @@ dependencies = [
 name = "corvus-memory"
 version = "0.1.0"
 dependencies = [
+ "corvus-catalog",
  "corvus-chat",
  "corvus-domain",
  "corvus-router",

@@ -12,7 +12,7 @@ use ring::rand::{SecureRandom, SystemRandom};
 use crate::gguf::validate_header;
 use crate::{CatalogError, ImportedGguf, Sha256};
 
-const MAX_MODEL_BYTES: u64 = 8 * 1024 * 1024 * 1024;
+pub(crate) const MAX_MODEL_BYTES: u64 = 8 * 1024 * 1024 * 1024;
 
 /// Copy into a trusted, existing private directory, checking the expected
 /// digest during the copy. Never overwrite an existing content-addressed file.
@@ -81,9 +81,9 @@ fn validate_paths(source: &Path, directory: &Path) -> Result<(), CatalogError> {
     Ok(())
 }
 
-fn copy_checked(
+pub(crate) fn copy_checked(
     input: &mut File,
-    output: &mut File,
+    output: &mut impl Write,
     cancelled: &impl Fn() -> bool,
 ) -> Result<(Sha256, u64), CatalogError> {
     let mut header = [0; 24];

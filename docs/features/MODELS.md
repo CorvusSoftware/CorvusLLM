@@ -13,4 +13,4 @@ Fallback uniquement vers modèles autorisés, compatible avec confidentialité e
 
 La liaison locale est fusionnée (PR #7). La [liaison API Flutter](../development/FLUTTER_API_CHAT.md) propose un choix Local/Cloud et un identifiant fournisseur saisi par l'utilisateur, sans catalogue confirmé ni persistance de clé. Le mode Auto reste à intégrer.
 
-Le [catalogue partagé et import GGUF](../development/MODEL_CATALOG.md) en revue distingue enregistrement et vérification, avec identifiants par checksum ou fournisseur, copie locale contrôlée et consentement inchangé. Pas encore de liste persistée, de vérification automatique par adaptateur ni de connexion à l'interface.
+Le [catalogue partagé et import GGUF](../development/MODEL_CATALOG.md) fusionné distingue enregistrement et vérification, avec identifiants par checksum ou fournisseur, copie locale contrôlée et consentement inchangé. La [persistance du catalogue](../development/CATALOG_PERSISTENCE.md) en revue conserve les inscriptions et une préférence, jamais la disponibilité ni le consentement. Pas encore de vérification automatique par adaptateur ni de connexion à l'interface.

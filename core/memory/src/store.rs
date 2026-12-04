@@ -3,7 +3,7 @@
 use std::path::Path;
 
 use corvus_chat::MAX_TURNS;
-use rusqlite::{params, Connection, OpenFlags, OptionalExtension, TransactionBehavior};
+use rusqlite::{params, Connection, OptionalExtension, TransactionBehavior};
 
 use crate::record::{decode_location, valid_id};
 use crate::{schema, Snapshot, StoreError, StoredStatus, StoredTurn};
@@ -17,20 +17,7 @@ pub struct HistoryStore {
 impl HistoryStore {
     /// File-backed history requires a trusted private directory on Unix.
     pub fn open(path: &Path) -> Result<Self, StoreError> {
-        #[cfg(not(unix))]
-        {
-            let _ = path;
-            Err(StoreError::InvalidPath)
-        }
-        #[cfg(unix)]
-        {
-            crate::private_file::prepare(path)?;
-            let flags = OpenFlags::SQLITE_OPEN_READ_WRITE
-                | OpenFlags::SQLITE_OPEN_NO_MUTEX
-                | OpenFlags::SQLITE_OPEN_NOFOLLOW;
-            let connection = Connection::open_with_flags(path, flags)?;
-            Self::from_connection(connection)
-        }
+        Self::from_connection(crate::open_private_database(path)?)
     }
 
     pub fn in_memory() -> Result<Self, StoreError> {

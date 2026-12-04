@@ -8,6 +8,7 @@ repository.workspace = true
 
 [dependencies]
 corvus-chat = { path = "../chat" }
+corvus-catalog = { path = "../catalog" }
 corvus-domain = { path = "../domain" }
 rusqlite = { version = "=0.32.1", features = ["bundled"] }
 

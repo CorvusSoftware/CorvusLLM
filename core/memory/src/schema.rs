@@ -11,6 +11,14 @@ const SCHEMA_VERSION: i64 = 1;
 const MIGRATION: &str = include_str!("../migrations/0001_history.sql");
 
 pub(crate) fn initialize(connection: &mut Connection) -> Result<(), StoreError> {
+    initialize_database(connection, APPLICATION_ID, MIGRATION)
+}
+
+pub(crate) fn initialize_database(
+    connection: &mut Connection,
+    application_id: i64,
+    migration: &str,
+) -> Result<(), StoreError> {
     connection.busy_timeout(Duration::from_secs(3))?;
     connection.execute_batch(
         "PRAGMA foreign_keys = ON;
@@ -29,9 +37,9 @@ pub(crate) fn initialize(connection: &mut Connection) -> Result<(), StoreError> 
             if objects != 0 {
                 return Err(StoreError::UnsupportedSchema);
             }
-            transaction.execute_batch(MIGRATION)?;
+            transaction.execute_batch(migration)?;
         }
-        (APPLICATION_ID, SCHEMA_VERSION) => {}
+        (id, SCHEMA_VERSION) if id == application_id => {}
         _ => return Err(StoreError::UnsupportedSchema),
     }
     transaction.commit()?;

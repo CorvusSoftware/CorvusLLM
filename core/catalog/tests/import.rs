@@ -9,7 +9,7 @@ use std::os::unix::fs::{symlink, DirBuilderExt, PermissionsExt};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use corvus_catalog::{import_gguf, Catalog, CatalogError, Sha256};
+use corvus_catalog::{import_gguf, verify_managed_gguf, Catalog, CatalogError, Sha256};
 use corvus_domain::model::Capability;
 use corvus_router::{select_model, ExecutionMode, RoutingRequest};
 use ring::digest::{digest, SHA256};
@@ -181,7 +181,47 @@ fn imports_real_pinned_gguf_fixture() {
     .unwrap();
     assert_eq!(imported.checksum(), expected);
     assert!(imported.bytes() > 24);
+    let restored = verify_managed_gguf(
+        &directory,
+        expected,
+        imported.bytes(),
+        imported.license(),
+        || false,
+    )
+    .unwrap();
     let mut catalog = Catalog::default();
-    catalog.register_local(imported).unwrap();
+    catalog.register_local(restored).unwrap();
     assert!(!catalog.entries()[0].model().available);
+}
+
+#[test]
+fn managed_recheck_refuses_tampering_links_and_cancellation() {
+    let fixture = Fixture::new();
+    let bytes = header();
+    let source = fixture.input(&bytes);
+    let directory = fixture.empty_managed();
+    let expected = checksum(&bytes);
+    let imported = import_gguf(&source, &directory, expected, "fixture", || false).unwrap();
+    let recheck =
+        || verify_managed_gguf(&directory, expected, imported.bytes(), "fixture", || false);
+    assert_eq!(recheck().unwrap().checksum(), expected);
+    assert_eq!(
+        verify_managed_gguf(&directory, expected, imported.bytes(), "fixture", || true).err(),
+        Some(CatalogError::Cancelled)
+    );
+    let link = directory.join("second-link.gguf");
+    fs::hard_link(imported.path(), &link).unwrap();
+    assert_eq!(recheck().err(), Some(CatalogError::InvalidPath));
+    fs::remove_file(link).unwrap();
+    fs::set_permissions(imported.path(), fs::Permissions::from_mode(0o600)).unwrap();
+    assert_eq!(recheck().err(), Some(CatalogError::InvalidPath));
+    let mut modified = bytes;
+    *modified.last_mut().unwrap() ^= 1;
+    fs::write(imported.path(), modified).unwrap();
+    fs::set_permissions(imported.path(), fs::Permissions::from_mode(0o400)).unwrap();
+    assert_eq!(recheck().err(), Some(CatalogError::ChecksumMismatch));
+    fs::remove_file(imported.path()).unwrap();
+    assert_eq!(recheck().err(), Some(CatalogError::InvalidPath));
+    symlink(source, imported.path()).unwrap();
+    assert_eq!(recheck().err(), Some(CatalogError::InvalidPath));
 }
