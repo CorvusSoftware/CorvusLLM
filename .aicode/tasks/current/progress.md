@@ -5,3 +5,5 @@ Première tranche : workspace Cargo, contrats de modèle, routeur pur, 11 tests 
 CI rouge avant compilation : checkout en échec sur les deux événements. Correction de la récupération de référence et garde HEAD ajoutés ; relire les nouveaux checks. Aucun test Rust encore validé.
 
 Le checkout par référence a révélé le conflit SHA-1/SHA-256. Checkout natif avec format d'objet explicite ajouté ; consulter les checks suivants avant validation.
+
+Checkout, installation Rust et contrôle de taille verts. Format corrigé selon log rustfmt ; vérifier nouvelle CI jusqu'au build.

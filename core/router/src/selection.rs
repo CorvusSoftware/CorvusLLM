@@ -36,7 +36,9 @@ pub fn select_model<'a>(
 ) -> Result<Selection<'a>, RoutingError> {
     validate_catalog(catalog)?;
     if request.context_tokens == 0
-        || request.manual_model_id.is_some_and(|id| id.trim().is_empty())
+        || request
+            .manual_model_id
+            .is_some_and(|id| id.trim().is_empty())
     {
         return Err(RoutingError::InvalidRequest);
     }
