@@ -31,3 +31,6 @@ Preuves requises : format, lint, tests et build Cargo ; contrôle de taille. Auc
 
 ## Prochain incrément
 Après CI verte et revue : générer les manifests et plateformes Flutter via SDK, brancher l'interface au moteur Rust par un contrat testé, puis introduire le streaming et les adaptateurs réels. Ne pas simuler de réponse IA ni de support GGUF.
+
+### Diagnostic CI
+Les runs 47351400407 (deux tentatives) et 47351422055 ont échoué au checkout : Git ne trouve pas la référence SHA demandée (code 128), avant tout test Rust. Correction proposée : checkout explicite de la référence de l'événement et vérification stricte de HEAD contre github.sha ; en cas de référence déplacée, échec explicite plutôt que validation du mauvais code. Résultat du nouveau run à confirmer.
