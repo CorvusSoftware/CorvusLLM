@@ -10,10 +10,10 @@
 
 *Chat · Companion · Work*
 
-[![License AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-663399?style=plastic&logo=gnu&logoColor=white)](LICENSE)
 [![Architecture](https://img.shields.io/badge/Architecture-Flutter%20%2B%20Rust%20%2B%20C%2B%2B-02569B?style=plastic)](docs/architecture/STACK.md)
-[![Local inference](https://img.shields.io/badge/Inference-GGUF-2E8B57?style=plastic)](docs/features/MODELS.md)
 [![Remote inference](https://img.shields.io/badge/Inference-Multi--provider%20API-4169E1?style=plastic)](docs/features/MODELS.md)
+[![Local inference](https://img.shields.io/badge/Inference-GGUF-2E8B57?style=plastic)](docs/features/MODELS.md)
+[![License AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-663399?style=plastic&logo=gnu&logoColor=white)](LICENSE)
 
 [Vision](#why-corvusllm) · [Architecture](docs/architecture/ARCHITECTURE.md) · [Documentation](docs/README.md) · [Roadmap](docs/roadmap/ROADMAP.md) · [Contributing](#community-and-contributions)
 
