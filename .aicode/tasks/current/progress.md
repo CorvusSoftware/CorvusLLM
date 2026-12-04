@@ -1,3 +1,3 @@
-# État : READY_FOR_REVIEW
+# État : IN_PROGRESS
 
-Sélection Local/Cloud, consentement par message et processus API proposés. Cargo.lock produit par Cargo (run 47421598419), vérification de format sans écart, contrôles locked restaurés. CI et revue indépendante à confirmer ; aucun appel API externe ni coffre persistant. README et LICENSE préservés.
+Crate corvus-memory et migration v1, neuf tests écrits, docs et roadmap actualisées. Cargo.lock à générer via CI puis contrôle locked à restaurer ; revue indépendante et CI finale non confirmées. Pas de liaison Flutter, aucun stockage automatique. README et LICENSE préservés.
