@@ -1,0 +1,50 @@
+name: Core CI
+
+on:
+  push:
+    branches:
+      - main
+      - 'development/**'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout event commit
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          EVENT_REF: ${{ github.ref }}
+          SERVER_URL: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          case "${#EXPECTED_SHA}" in
+            40) object_format=sha1 ;;
+            64) object_format=sha256 ;;
+            *) echo "::error::Unsupported Git object ID length"; exit 1 ;;
+          esac
+          git init --object-format="$object_format"
+          git remote add origin "$SERVER_URL/$REPOSITORY.git"
+          git -c protocol.version=2 fetch --no-tags --depth=1 origin "$EVENT_REF"
+          git checkout --detach FETCH_HEAD
+          actual_sha="$(git rev-parse HEAD)"
+          if [ "$actual_sha" != "$EXPECTED_SHA" ]; then
+            echo "::error::Checkout does not match the event commit"
+            exit 1
+          fi
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.85.1 --profile minimal --component rustfmt --component clippy
+      - name: Check source file sizes
+        run: python3 tools/check_source_size.py
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings -D clippy::too_many_lines
+      - name: Test
+        run: cargo test --workspace --all-targets
+      - name: Build
+        run: cargo build --workspace

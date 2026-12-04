@@ -7,7 +7,8 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [x] Définir AGENTS.md et réserver les dossiers modulaires via marqueurs Git.
 - [x] Adopter la licence AGPL-3.0-only et établir un README racine durable.
 - [ ] Vérifier outils et versions compatibles sur plateformes cibles.
-- [ ] Initialiser Flutter, Cargo workspace, CMake/FFI ; établir commandes réelles, CI et garde-fous de taille.
+- [ ] Initialiser Cargo workspace, CI Rust et premiers garde-fous de taille (CI Rust verte, revue et lockfile restant à finaliser).
+- [ ] Initialiser Flutter et CMake/FFI ; compléter les garde-fous de taille multi-langages.
 
 ## Phase 1 — MVP Chat
 - [ ] UI minimaliste Chat, menu latéral, sélecteur et historique SQLite.
@@ -18,7 +19,7 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 
 ## Phase 2 — Fournisseurs et routeur
 - [ ] Adaptateurs fournisseurs et endpoints personnalisés selon tests.
-- [ ] Modes Local/Cloud/Auto, profils, budget, consentement et motif du routage.
+- [ ] Modes Local/Cloud/Auto, profils, budget, consentement et motif du routage (première politique pure Rust en revue ; intégration et budgets restants).
 - [ ] Gestion catalogue/download/checksum/licence, erreurs, benchmarks.
 - [ ] Projets, fichiers, export/suppression et réglages de confidentialité.
 
@@ -39,4 +40,4 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [ ] Releases versionnées, documentation utilisateur et procédures de mise à jour.
 
 ## Suivi
-État initial : fondation documentaire ; aucune application fonctionnelle, aucune intégration fournisseur, aucun test de build exécuté. Les phases 1–5 ne sont pas démarrées. Pour chaque changement, noter résultat vérifié, lien commit/PR si disponible, limites et prochain jalon ; pas de pourcentage fictif.
+État : premier incrément Rust en revue ; voir [preuves et limites](../development/RUST_FOUNDATION.md). Aucune application fonctionnelle ni intégration fournisseur. Les jalons applicatifs restent ouverts. Pour chaque changement, noter résultat vérifié, lien commit/PR si disponible, limites et prochain jalon ; pas de pourcentage fictif.

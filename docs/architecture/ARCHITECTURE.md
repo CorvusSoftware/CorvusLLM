@@ -1,6 +1,6 @@
 # Architecture cible
 
-Les modules sont prévus, non implémentés. Domaine Rust indépendant de Flutter, des fournisseurs et du stockage concret.
+Architecture cible ; les contrats de modèle et le routeur pur sont introduits dans le workspace Rust initial. Les autres modules restent prévus. Domaine Rust indépendant de Flutter, des fournisseurs et du stockage concret. Voir [Première tranche Rust](../development/RUST_FOUNDATION.md).
 
 ```text
 Flutter UI (Chat / Companion / Work)
