@@ -7,12 +7,16 @@ mod checksum;
 mod gguf;
 #[cfg(unix)]
 mod import;
+#[cfg(unix)]
+mod managed;
 
-pub use catalog::{Catalog, CatalogEntry, ModelSource};
+pub use catalog::{valid_openai_id, Catalog, CatalogEntry, ModelSource};
 pub use checksum::Sha256;
 pub use gguf::ImportedGguf;
 #[cfg(unix)]
 pub use import::import_gguf;
+#[cfg(unix)]
+pub use managed::verify_managed_gguf;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CatalogError {

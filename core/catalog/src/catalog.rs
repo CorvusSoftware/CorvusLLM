@@ -46,12 +46,7 @@ impl Catalog {
     /// Only the implemented fixed-destination provider is represented.
     /// The caller supplies an exact identifier; no invented model list.
     pub fn register_openai(&mut self, model_id: &str) -> Result<String, CatalogError> {
-        if model_id.is_empty()
-            || model_id.len() > 128
-            || !model_id.bytes().all(|byte| {
-                byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':')
-            })
-        {
+        if !valid_openai_id(model_id) {
             return Err(CatalogError::InvalidId);
         }
         self.insert(
@@ -129,4 +124,12 @@ impl Catalog {
             .find(|entry| entry.model.id == id)
             .ok_or(CatalogError::NotFound)
     }
+}
+
+pub fn valid_openai_id(model_id: &str) -> bool {
+    !model_id.is_empty()
+        && model_id.len() <= 128
+        && model_id.bytes().all(|byte| {
+            byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':')
+        })
 }
