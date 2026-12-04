@@ -1,6 +1,6 @@
 # Premier fournisseur API Rust
 
-PR en préparation : adaptateur texte Chat Completions sur HTTPS (endpoint fixe api.openai.com/v1/chat/completions). Aucun compte ni appel payant utilisé par les tests. Le module n'est pas encore relié à Flutter.
+PR #4 fusionnée dans main : adaptateur texte Chat Completions sur HTTPS (endpoint fixe api.openai.com/v1/chat/completions). Aucun compte ni appel payant utilisé par les tests. Le module n'est pas encore relié à Flutter.
 
 ## Contrat et sécurité
 
@@ -20,4 +20,4 @@ Références : [protocole Chat Completions](https://developers.openai.com/api/re
 
 ## Suite
 
-Faire valider la CI, revue sécurité et licences transitives. Ensuite : gestion de secrets, UI et pont Rust, autres endpoints compatibles avec politiques distinctes, historique opt-in, annulation asynchrone, budgets réels, GGUF. Aucun support de modèle spécifique, exécution mobile ou connexion API publique n'est encore démontré.
+Les runs [push 47358064464](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47358064464) et [PR 47358098330](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47358098330) ont réussi sur 2ebb257 : 33 tests Rust, 5 Flutter, format/lint/build. Revue sécurité indépendante et audit des licences transitives non confirmés. Ensuite : gestion de secrets, UI et pont Rust, autres endpoints compatibles avec politiques distinctes, historique opt-in, annulation asynchrone, budgets réels, GGUF. Aucun support de modèle spécifique, exécution mobile ou connexion API publique n'est encore démontré.

@@ -50,6 +50,23 @@ jobs:
         run: cargo test --locked --workspace --all-targets
       - name: Build
         run: cargo build --locked --workspace
+      - name: Build and test pinned native GGUF engine
+        run: |
+          set -euo pipefail
+          native_dir="$RUNNER_TEMP/corvus-native"
+          mkdir -p "$native_dir"
+          git clone --depth 1 --branch b5046 https://github.com/ggml-org/llama.cpp.git "$native_dir/llama.cpp"
+          test "$(git -C "$native_dir/llama.cpp" rev-parse HEAD)" = "74d4f5b041ad837153b0e90fc864b8290e01d8d5"
+          curl --fail --location --silent --show-error --max-time 120 \
+            https://huggingface.co/ggml-org/tiny-llamas/resolve/def3e2dd70df35ecbf6403ea347de4c5977220c1/stories260K.gguf \
+            --output "$native_dir/stories260K.gguf"
+          echo "047bf46455a544931cff6fef14d7910154c56afbc23ab1c5e56a72e69912c04b  $native_dir/stories260K.gguf" | sha256sum --check
+          cmake -S inference/llama_cpp -B "$native_dir/build" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCORVUS_LLAMA_SOURCE_DIR="$native_dir/llama.cpp" \
+            -DCORVUS_TEST_MODEL="$native_dir/stories260K.gguf"
+          cmake --build "$native_dir/build" --parallel 2
+          ctest --test-dir "$native_dir/build" --output-on-failure --timeout 120
       - name: Install pinned Flutter SDK
         env:
           FLUTTER_VERSION: '3.29.3'
