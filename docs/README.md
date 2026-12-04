@@ -1,6 +1,6 @@
 # Documentation CorvusLLM
 
-État : fondation documentaire, application non implémentée. Ce répertoire est la source de vérité documentaire ; les manifests et le code restent les preuves de l'état réel.
+État : fondation documentaire et première tranche Rust ; application non implémentée. Ce répertoire est la source de vérité documentaire ; les manifests et le code restent les preuves de l'état réel.
 
 ## Index
 - [Vision et expérience utilisateur](product/VISION.md)
@@ -13,6 +13,7 @@
 - [Modèles GGUF, API et routeur](features/MODELS.md)
 - [Sécurité et confidentialité](security/SECURITY.md)
 - [Guide de développement](development/DEVELOPMENT.md)
+- [Première tranche Rust](development/RUST_FOUNDATION.md)
 - [Qualité, refactorisation et tests](development/QUALITY.md)
 - [Déploiement et exploitation](operations/DEPLOYMENT.md)
 - [Licence et composants tiers](legal/LICENSING.md)
