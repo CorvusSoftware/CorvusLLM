@@ -1,0 +1,17 @@
+[package]
+name = "corvus-catalog"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+corvus-domain = { path = "../domain" }
+ring = "=0.17.14"
+
+[dev-dependencies]
+corvus-router = { path = "../router" }
+
+[lints]
+workspace = true

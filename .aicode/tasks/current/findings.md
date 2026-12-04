@@ -1,5 +1,5 @@
 # Constats
 
-PR #9 fusionnée ; CI 47428993573 et 47429019602 vertes. Le stockage Rust accepte des snapshots et des révisions globales. La liaison ajoute un processus de confiance sans réseau prévu et une UI de copies distinctes. Les archives ne contiennent pas de clés dédiées ; texte sensible possible. Base non chiffrée et suppression logique. Le modèle enregistré est celui sélectionné, pas une preuve de consommation. Le prototype Linux reste non empaqueté.
+PR #10 fusionnée et runs 47435650208/47435659974 verts. Le routeur exige disponibilité, capacités, contexte et autorisation. Le catalogue ne doit pas les inventer : enregistrement indisponible jusqu'à vérification explicite par adapter de confiance. ring 0.17.14 est déjà verrouillé. Import via copie et hard link sans remplacement ; fichier et ancêtres fiables, pas de sandbox, pas de validation complète GGUF ni de licence vérifiée.
 
-Sur 99d48de, les deux runs échouent seulement sur les deux tests widgets d'ouverture/suppression (pumpAndSettle timed out aux lignes 97/112). _busy maintient le LinearProgressIndicator indéterminé pendant le dialogue de confirmation. Correction ciblée : _confirming masque l'indicateur, sans déverrouiller les actions. Assertions de non-régression ajoutées ; CI finale à confirmer.
+CI 47437404809/47437412273 : erreur clippy::format_collect sur import.rs:124 ; même motif dans helper de test. Écriture directe préallouée, aucun lint désactivé. Tests d'import conservés.

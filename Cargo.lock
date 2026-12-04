@@ -98,6 +98,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "corvus-catalog"
+version = "0.1.0"
+dependencies = [
+ "corvus-domain",
+ "corvus-router",
+ "ring",
+]
+
+[[package]]
 name = "corvus-chat"
 version = "0.1.0"
 dependencies = [

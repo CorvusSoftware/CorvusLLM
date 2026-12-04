@@ -18,3 +18,5 @@ Branches de travail après initialisation, commits atomiques en anglais, revue a
 Le [stockage SQLite](SQLITE_HISTORY.md) introduit un crate Rust fusionné ; ses tests s'exécutent avec le workspace Cargo, sans moteur GGUF ni UI.
 
 Voir [historique Flutter](FLUTTER_HISTORY.md) pour le processus local et son test de réouverture SQLite.
+
+Le [catalogue partagé](MODEL_CATALOG.md) ajoute des tests Rust d'import contrôlé et de routage ; le test CI de fixture réelle utilise le GGUF déjà épinglé, sans poids dans Git.

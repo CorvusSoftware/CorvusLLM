@@ -68,6 +68,11 @@ jobs:
             -DCORVUS_TEST_MODEL="$native_dir/stories260K.gguf"
           cmake --build "$native_dir/build" --parallel 2
           ctest --test-dir "$native_dir/build" --output-on-failure --timeout 120
+      - name: Validate actual GGUF import
+        run: |
+          export CORVUS_TEST_GGUF="$RUNNER_TEMP/corvus-native/stories260K.gguf"
+          export CORVUS_REQUIRE_CATALOG_FIXTURE=1
+          cargo test --locked -p corvus-catalog --test import imports_real_pinned_gguf_fixture -- --exact
       - name: Validate Rust to native GGUF bridge
         run: |
           set -euo pipefail
