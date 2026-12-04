@@ -68,7 +68,7 @@ class ChatSession extends ChangeNotifier {
       return false;
     }
     final modelId = selectedEngine is IdentifiedEngine
-        ? (selectedEngine as IdentifiedEngine).modelId
+        ? selectedEngine.modelId
         : (_cloudSelected ? 'unknown:remote' : 'unknown:local');
     final turn = ChatTurn(text, modelId: modelId, remote: _cloudSelected);
     _turns.add(turn);

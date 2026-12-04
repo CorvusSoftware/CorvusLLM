@@ -112,7 +112,7 @@ class _HistoryDialogState extends State<_HistoryDialog> {
     if (match == null) return id;
     final date = DateTime.fromMillisecondsSinceEpoch(int.parse(match.group(1)!));
     final locale = MaterialLocalizations.of(context);
-    return '${locale.formatShortDate(date)} · ${locale.formatTimeOfDay(TimeOfDay.fromDateTime(date))}';
+    return '${locale.formatShortDate(date)} · ${locale.formatTimeOfDay(TimeOfDay.fromDateTime(date))} · ${id.substring(id.length - 6)}';
   }
 
   @override
