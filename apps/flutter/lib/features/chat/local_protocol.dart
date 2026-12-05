@@ -43,15 +43,19 @@ Stream<List<int>> boundWire(Stream<List<int>> source) async* {
   }
 }
 
-bool validCloudInput(String model, String key) {
+bool validCloudModel(String model) {
   return model.isNotEmpty &&
       model.length <= 128 &&
       model.codeUnits.every((unit) =>
           (unit >= 48 && unit <= 57) ||
           (unit >= 65 && unit <= 90) ||
           (unit >= 97 && unit <= 122) ||
-          const [45, 46, 58, 95].contains(unit)) &&
-      key.isNotEmpty &&
+          const [45, 46, 58, 95].contains(unit));
+}
+
+bool validApiKey(String key) => key.isNotEmpty &&
       key.length <= 4096 &&
       key.codeUnits.every((unit) => unit >= 33 && unit <= 126);
-}
+
+bool validCloudInput(String model, String key) =>
+    validCloudModel(model) && validApiKey(key);

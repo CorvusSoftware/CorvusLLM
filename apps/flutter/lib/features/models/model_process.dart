@@ -7,7 +7,7 @@ import '../chat/local_engine.dart';
 import '../chat/local_protocol.dart';
 import '../chat/process_transport.dart';
 import 'model_repository.dart';
-import 'model_worker.dart';
+import '../process/json_worker.dart';
 
 /// Explicit Linux developer configuration, never supplied by model output.
 ModelRepository? configuredModelRepository() {
@@ -42,7 +42,7 @@ class ModelProcessRepository implements ModelRepository {
   final String _library;
 
   Future<Map<String, dynamic>> _request(Map<String, Object> fields) async {
-    final value = await runModelWorker(_catalog, [_database, _directory],
+    final value = await runJsonWorker(_catalog, [_database, _directory],
         utf8.encode(jsonEncode({'v': 1, ...fields})), const {});
     final result = value['result'];
     if (result is! Map<String, dynamic>) {
@@ -89,7 +89,7 @@ class ModelProcessRepository implements ModelRepository {
   @override
   Future<LocalEngine> select(String id) async {
     if (!validGgufId(id)) throw const FormatException('Invalid model');
-    final result = await runModelWorker(_probe, [_database, _directory, id],
+    final result = await runJsonWorker(_probe, [_database, _directory, id],
         const [], {'LD_LIBRARY_PATH': _library});
     if (result['model'] != id || result['context_tokens'] != 512 ||
         result['capability'] != 'text' || result['location'] != 'device') {

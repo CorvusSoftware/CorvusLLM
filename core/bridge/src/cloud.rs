@@ -5,6 +5,7 @@
 use std::io::{self, Read};
 
 use corvus_chat::MAX_INPUT_BYTES;
+use corvus_security::{valid_api_key, VaultError};
 use serde_json::Value;
 
 const MAX_REQUEST_BYTES: usize = MAX_INPUT_BYTES * 6 + 8192;
@@ -35,15 +36,25 @@ fn invalid() -> io::Error {
 }
 
 pub fn read_cloud_request(input: impl Read) -> io::Result<CloudRequest> {
+    read_cloud_request_with_vault(input, || Err(VaultError::Unavailable))
+}
+
+/// Resolve a saved key only after validating the complete consent envelope.
+pub fn read_cloud_request_with_vault(
+    input: impl Read,
+    load: impl FnOnce() -> Result<String, VaultError>,
+) -> io::Result<CloudRequest> {
     let mut bytes = Vec::new();
-    input
+    let result = input
         .take((MAX_REQUEST_BYTES + 1) as u64)
-        .read_to_end(&mut bytes)?;
-    if bytes.len() > MAX_REQUEST_BYTES {
+        .read_to_end(&mut bytes);
+    if result.is_err() || bytes.len() > MAX_REQUEST_BYTES {
+        bytes.fill(0);
         return Err(invalid());
     }
-    let mut value: Value = serde_json::from_slice(&bytes).map_err(|_| invalid())?;
+    let decoded = serde_json::from_slice(&bytes);
     bytes.fill(0);
+    let mut value: Value = decoded.map_err(|_| invalid())?;
     let object = value.as_object_mut().ok_or_else(invalid)?;
     if object.len() != 6
         || object.remove("v") != Some(Value::from(1))
@@ -53,19 +64,25 @@ pub fn read_cloud_request(input: impl Read) -> io::Result<CloudRequest> {
         return Err(invalid());
     }
     let model = take_string(object.remove("model"))?;
-    let credential = take_string(object.remove("key"))?;
     let prompt = take_string(object.remove("prompt"))?;
     if model.is_empty()
         || model.len() > 128
         || !model
             .bytes()
             .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':'))
-        || credential.is_empty()
-        || credential.len() > 4096
-        || !credential.bytes().all(|byte| byte.is_ascii_graphic())
         || prompt.trim().is_empty()
         || prompt.len() > MAX_INPUT_BYTES
     {
+        return Err(invalid());
+    }
+    let credential = match (object.remove("key"), object.remove("credential")) {
+        (Some(Value::String(key)), None) => key,
+        (None, Some(Value::String(source))) if source == "vault" => {
+            load().map_err(|_| invalid())?
+        }
+        _ => return Err(invalid()),
+    };
+    if !valid_api_key(&credential) {
         return Err(invalid());
     }
     Ok(CloudRequest {

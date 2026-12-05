@@ -14,7 +14,7 @@ Menaces principales : fuite de conversations/clés, prompt injection, fichiers m
 Les journaux d'audit contiennent métadonnées nécessaires et redaction, pas le contenu complet par défaut. Définir modèle de menaces détaillé par frontière avant activation des outils sensibles. Tester refus et chemins d'échec. Pas d'affirmation de conformité ou certification sans preuve.
 
 ## Prototype API Flutter
-Voir [liaison API Flutter](../development/FLUTTER_API_CHAT.md) : consentement par message, clé éphémère via stdin, destination fixe et pas de stockage. Le client et le processus doivent être fiables ; aucun coffre système, authentification IPC, isolation OS ni effacement garanti des secrets en mémoire. Revue indépendante requise avant distribution.
+Voir [liaison API Flutter](../development/FLUTTER_API_CHAT.md) : consentement par message, clé éphémère via stdin, destination fixe et pas de stockage par le chemin éphémère. Le client et le processus doivent être fiables ; aucune authentification IPC, isolation OS ni effacement garanti des secrets en mémoire. Revue indépendante requise avant distribution.
 
 ## Historique local
 Le [stockage SQLite](../development/SQLITE_HISTORY.md) fusionné ne contient aucun champ de credential ; le texte peut contenir des secrets saisis. Base non chiffrée, permissions privées Unix, révisions atomiques et suppression logique. Effacement physique, sauvegardes, rétention, consentement de conservation et audit restent ouverts. Le répertoire doit être fiable.
@@ -28,4 +28,7 @@ La [persistance du catalogue](../development/CATALOG_PERSISTENCE.md) en revue ne
 
 La [vérification native GGUF](../development/GGUF_COMPATIBILITY.md) ne manipule aucun message utilisateur et n'accorde aucune permission distante. Elle exige une inscription locale et un contrôle d'intégrité avant le chargement ; l'absence de sandbox et de limites mémoire OS reste une restriction importante.
 
-Le [gestionnaire Flutter](../development/FLUTTER_MODEL_MANAGER.md) en revue vérifie les inscriptions locales avant sélection et avant chaque génération. Pas de fallback cloud, pas d'autorisation persistée, chemins de configuration de confiance et stderr non fiable ignoré. Le chargement de poids non fiables reste interdit hors isolation adéquate ; sandbox et limites mémoire OS ouvertes.
+Le [gestionnaire Flutter](../development/FLUTTER_MODEL_MANAGER.md) fusionné vérifie les inscriptions locales avant sélection et avant chaque génération. Pas de fallback cloud, pas d'autorisation persistée, chemins de configuration de confiance et stderr non fiable ignoré. Le chargement de poids non fiables reste interdit hors isolation adéquate ; sandbox et limites mémoire OS ouvertes.
+
+## Coffre système
+Le [coffre système des clés](../development/SYSTEM_CREDENTIAL_VAULT.md) en revue utilise uniquement Secret Service sous Linux, refuse les bus non locaux et n'expose aucune lecture au protocole UI. Les clés ne vont ni dans SQLite ni dans les prompts. Consentement cloud vérifié avant résolution, pas de fallback. Coffre système et session de confiance nécessaires ; même UID, mémoire runtime, révocation fournisseur, isolation et audit restent hors garantie.

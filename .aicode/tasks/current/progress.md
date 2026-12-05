@@ -1,3 +1,3 @@
 # État : READY_FOR_REVIEW
 
-Processus catalogue, sélection, import Flutter et génération enregistrée proposés. Quatre nouveaux tests. Cargo.lock et taille sources validés dans 47461420564 ; diffs rustfmt repris. CI complète et revue indépendante à confirmer. README et LICENSE préservés.
+Coffre Linux, worker gestion, résolution consentie et UI proposés ; huit nouveaux tests. Cargo.lock produit par Cargo (run 47475935083), écarts rustfmt appliqués, vérifications locked restaurées. CI et revue indépendante à confirmer ; aucun appel API réel ni clé réelle, cibles mobiles et multi-fournisseurs restent à faire. README et LICENSE préservés.

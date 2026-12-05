@@ -3,24 +3,27 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../credentials/credential_repository.dart';
 import 'local_engine.dart';
 import 'local_protocol.dart';
 
 Future<ChatEngine?> confirmCloudSend(
   BuildContext context,
   String prompt,
-  CloudEngineFactory factory,
-) =>
+  CloudEngineFactory factory, {
+  CredentialRepository? credentials,
+}) =>
     showDialog<ChatEngine>(
       context: context,
-      builder: (context) => _ConsentDialog(prompt: prompt, factory: factory),
+      builder: (context) => _ConsentDialog(prompt: prompt, factory: factory, credentials: credentials),
     );
 
 class _ConsentDialog extends StatefulWidget {
-  const _ConsentDialog({required this.prompt, required this.factory});
+  const _ConsentDialog({required this.prompt, required this.factory, this.credentials});
 
   final String prompt;
   final CloudEngineFactory factory;
+  final CredentialRepository? credentials;
 
   @override
   State<_ConsentDialog> createState() => _ConsentDialogState();
@@ -29,6 +32,7 @@ class _ConsentDialog extends StatefulWidget {
 class _ConsentDialogState extends State<_ConsentDialog> {
   final _model = TextEditingController();
   final _key = TextEditingController();
+  bool _useVault = false;
 
   @override
   void dispose() {
@@ -38,7 +42,9 @@ class _ConsentDialogState extends State<_ConsentDialog> {
   }
 
   void _confirm() {
-    final engine = widget.factory(_model.text, _key.text);
+    final engine = _useVault
+        ? widget.credentials!.authorizeOpenAi(_model.text)
+        : widget.factory(_model.text, _key.text);
     _key.clear();
     Navigator.of(context).pop(engine);
   }
@@ -66,7 +72,17 @@ class _ConsentDialogState extends State<_ConsentDialog> {
               maxLength: 128,
               onChanged: (_) => setState(() {}),
             ),
-            TextField(
+            if (widget.credentials != null)
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(strings.vaultUseSaved),
+                value: _useVault,
+                onChanged: (value) => setState(() {
+                  _key.clear();
+                  _useVault = value ?? false;
+                }),
+              ),
+            if (!_useVault) TextField(
               key: const Key('cloud-key'),
               controller: _key,
               decoration: InputDecoration(labelText: strings.cloudKey),
@@ -88,7 +104,8 @@ class _ConsentDialogState extends State<_ConsentDialog> {
           child: Text(strings.close),
         ),
         FilledButton(
-          onPressed: validCloudInput(_model.text, _key.text) ? _confirm : null,
+          onPressed: validCloudModel(_model.text) &&
+              (_useVault || validApiKey(_key.text)) ? _confirm : null,
           child: Text(strings.cloudConfirm),
         ),
       ],

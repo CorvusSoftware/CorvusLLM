@@ -3,6 +3,8 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../credentials/credential_repository.dart';
+import '../credentials/credential_settings_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({
@@ -11,8 +13,10 @@ class SettingsPage extends StatelessWidget {
     required this.themeMode,
     required this.onLocaleChanged,
     required this.onThemeChanged,
+    this.credentials,
   });
 
+  final CredentialRepository? credentials;
   final Locale? locale;
   final ThemeMode themeMode;
   final ValueChanged<Locale?> onLocaleChanged;
@@ -57,6 +61,16 @@ class SettingsPage extends StatelessWidget {
             }
           },
         ),
+        if (credentials != null) ...[
+          const SizedBox(height: 24),
+          ListTile(
+            leading: const Icon(Icons.key),
+            title: Text(strings.vaultTitle),
+            onTap: () => Navigator.of(context).push<void>(MaterialPageRoute(
+              builder: (_) => CredentialSettingsPage(repository: credentials!),
+            )),
+          ),
+        ],
       ],
     );
   }

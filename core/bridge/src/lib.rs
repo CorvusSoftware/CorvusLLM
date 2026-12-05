@@ -10,6 +10,7 @@ use serde_json::json;
 #[cfg(unix)]
 pub mod catalog_protocol;
 pub mod cloud;
+pub mod credentials;
 pub mod history;
 #[cfg(feature = "native")]
 pub mod model_probe;

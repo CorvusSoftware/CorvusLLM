@@ -5,14 +5,16 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'chat_session.dart';
 import 'cloud_consent_dialog.dart';
+import '../credentials/credential_repository.dart';
 import 'local_engine.dart';
 
 class Composer extends StatelessWidget {
-  const Composer({super.key, required this.controller, required this.session, this.cloudFactory});
+  const Composer({super.key, required this.controller, required this.session, this.cloudFactory, this.credentials});
 
   final TextEditingController controller;
   final ChatSession session;
   final CloudEngineFactory? cloudFactory;
+  final CredentialRepository? credentials;
 
   Future<void> _send(BuildContext context) async {
     final prompt = controller.text;
@@ -20,7 +22,7 @@ class Composer extends StatelessWidget {
     if (session.cloudSelected) {
       final factory = cloudFactory;
       if (factory == null) return;
-      final authorized = await confirmCloudSend(context, prompt, factory);
+      final authorized = await confirmCloudSend(context, prompt, factory, credentials: credentials);
       if (!context.mounted || authorized == null || controller.text != prompt ||
           !session.cloudSelected) return;
       if (session.send(prompt, authorizedCloud: authorized)) controller.clear();

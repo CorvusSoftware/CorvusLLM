@@ -61,5 +61,14 @@
   "modelEmpty": "No registered local models",
   "modelPreferred": "Saved preference · verification required",
   "modelUnverified": "Verification required",
-  "modelVerifySelect": "Verify and select"
+  "modelVerifySelect": "Verify and select",
+  "vaultTitle": "API credentials",
+  "vaultDetail": "OpenAI · Save or replace a key in your Linux system keyring. It is never shown again in CorvusLLM. Saving a key does not authorize cloud messages.",
+  "vaultKey": "OpenAI API key",
+  "vaultSave": "Save or replace key",
+  "vaultDelete": "Delete saved key",
+  "vaultDeleteDetail": "Remove the OpenAI key from the system keyring? This does not revoke the key at OpenAI or stop requests already sent.",
+  "vaultDone": "Keyring operation completed",
+  "vaultError": "Keyring operation failed. Check that the system keyring is unlocked and available.",
+  "vaultUseSaved": "Use saved system key"
 }
