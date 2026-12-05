@@ -172,6 +172,9 @@ fn actual_isolated_secret_service_roundtrip() {
         vault.load(Provider::OpenAi).err(),
         Some(VaultError::Missing)
     );
+    let mut gemini_save = save("gemini-fixture");
+    gemini_save["provider"] = json!("gemini");
+    assert_eq!(run_worker(worker, &gemini_save, Some(&bus)), json!({"v":1,"ok":true}));
     let mut anthropic_save = save("anthropic-fixture");
     anthropic_save["provider"] = json!("anthropic");
     assert_eq!(
@@ -217,6 +220,7 @@ fn actual_isolated_secret_service_roundtrip() {
         json!({"v":1,"type":"error"})
     );
     assert_anthropic_vault(worker, &bus, &vault);
+    gemini::assert_vault(worker, &bus, &vault);
     let mut request = stored_request();
     request["provider"] = json!("mistral");
     let parsed = read_cloud_request_with_vault(request.to_string().as_bytes(), |provider| {
@@ -310,3 +314,5 @@ fn anthropic_consent_binds_vault_resolution_to_anthropic() {
     assert_eq!(parsed.provider(), Provider::Anthropic);
     assert_eq!(parsed.credential(), "anthropic-fixture");
 }
+
+mod gemini;

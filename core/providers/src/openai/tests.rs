@@ -288,4 +288,5 @@ fn malformed_json_is_not_accepted_as_completion() {
 }
 
 mod anthropic;
+mod gemini;
 mod mistral;
