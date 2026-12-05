@@ -54,23 +54,34 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends dbus gnome-keyring
+          sudo apt-get install -y --no-install-recommends dbus gnome-keyring libglib2.0-bin
           vault_dir="$(mktemp -d "$RUNNER_TEMP/corvus-vault.XXXXXX")"
           chmod 700 "$vault_dir"
           trap 'rm -rf "$vault_dir"' EXIT
-          export CORVUS_VAULT_TEST_HOME="$vault_dir"
           # Build before replacing HOME, so the pinned Rust toolchain remains available.
           test_executable="$(cargo test --locked -p corvus-bridge --test credentials --no-run --message-format=json | python3 -c 'import json,sys; print([m["executable"] for m in map(json.loads,sys.stdin) if m.get("reason")=="compiler-artifact" and m.get("target",{}).get("name")=="credentials" and m.get("executable")][0])' )"
           test -x "$test_executable"
           export CORVUS_VAULT_TEST_EXE="$test_executable"
+          # The bus and daemon must inherit the same isolated directories.
+          export HOME="$vault_dir"
+          export XDG_DATA_HOME="$HOME/data"
+          export XDG_CONFIG_HOME="$HOME/config"
+          export XDG_RUNTIME_DIR="$HOME/runtime"
+          export GNOME_KEYRING_CONTROL="$XDG_RUNTIME_DIR/keyring"
+          mkdir -m 700 -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$GNOME_KEYRING_CONTROL"
           timeout 90s dbus-run-session -- bash -c '
             set -euo pipefail
-            export HOME="$CORVUS_VAULT_TEST_HOME"
-            export XDG_DATA_HOME="$HOME/data"
-            export XDG_CONFIG_HOME="$HOME/config"
-            export XDG_RUNTIME_DIR="$HOME/runtime"
-            mkdir -m 700 -p "$XDG_DATA_HOME" "$XDG_CONFIG_HOME" "$XDG_RUNTIME_DIR"
-            printf %s fixture-unlock | gnome-keyring-daemon --unlock --components=secrets > /dev/null
+            gnome-keyring-daemon --foreground --unlock --components=secrets \
+              --control-directory="$GNOME_KEYRING_CONTROL" < <(printf %s fixture-unlock) &
+            keyring_pid=$!
+            cleanup_keyring() {
+              kill "$keyring_pid" 2>/dev/null || true
+              wait "$keyring_pid" 2>/dev/null || true
+            }
+            trap cleanup_keyring EXIT
+            # Wait for the daemon we started, without triggering bus activation.
+            gdbus wait --session --timeout=10 org.freedesktop.secrets
+            kill -0 "$keyring_pid"
             export CORVUS_REQUIRE_VAULT_TEST=1
             # Run only the already compiled test executable in this isolated session.
             "$CORVUS_VAULT_TEST_EXE" --exact actual_isolated_secret_service_roundtrip --test-threads=1
