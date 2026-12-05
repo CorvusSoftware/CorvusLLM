@@ -45,10 +45,11 @@ pub fn read_cloud_request_with_vault(
     load: impl FnOnce() -> Result<String, VaultError>,
 ) -> io::Result<CloudRequest> {
     let mut bytes = Vec::new();
-    input
+    let result = input
         .take((MAX_REQUEST_BYTES + 1) as u64)
-        .read_to_end(&mut bytes)?;
-    if bytes.len() > MAX_REQUEST_BYTES {
+        .read_to_end(&mut bytes);
+    if result.is_err() || bytes.len() > MAX_REQUEST_BYTES {
+        bytes.fill(0);
         return Err(invalid());
     }
     let decoded = serde_json::from_slice(&bytes);
