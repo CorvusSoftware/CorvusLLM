@@ -6,9 +6,10 @@ use std::time::{Duration, Instant};
 use corvus_chat::{ChatError, Generation, StreamEvent};
 use reqwest::blocking::Client;
 use reqwest::header::{ACCEPT, CONTENT_TYPE};
-use serde_json::json;
+use serde_json::{json, Value};
 
 use super::{protocol, PreparedRequest};
+use super::request::ChatApi;
 use crate::{sse::check, ProviderError};
 
 const MAX_COMPLETION_TOKENS: u32 = 1024;
@@ -41,14 +42,7 @@ pub(super) fn send(
         .post(endpoint)
         .bearer_auth(api_key)
         .header(ACCEPT, "text/event-stream")
-        .json(&json!({
-            "model": request.model,
-            "messages": [{"role": "user", "content": request.user}],
-            "stream": true,
-            "store": false,
-            "n": 1,
-            "max_completion_tokens": MAX_COMPLETION_TOKENS
-        }))
+        .json(&body(request))
         .send()
         .map_err(|_| ProviderError::Transport)?;
     check(&request.generation, deadline)?;
@@ -70,4 +64,24 @@ pub(super) fn send(
         deadline,
         emit,
     )
+}
+
+fn body(request: &PreparedRequest) -> Value {
+    let mut body = json!({
+        "model": request.model,
+        "messages": [{"role": "user", "content": request.user}],
+        "stream": true,
+        "n": 1
+    });
+    match request.api {
+        ChatApi::OpenAi => {
+            body["store"] = json!(false);
+            body["max_completion_tokens"] = json!(MAX_COMPLETION_TOKENS);
+        }
+        ChatApi::Mistral => {
+            body["max_tokens"] = json!(MAX_COMPLETION_TOKENS);
+            body["tool_choice"] = json!("none");
+        }
+    }
+    body
 }

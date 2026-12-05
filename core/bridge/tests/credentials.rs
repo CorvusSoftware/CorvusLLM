@@ -91,27 +91,27 @@ fn saved_key_resolution_is_after_all_consent_and_input_checks() {
         let mut request = stored_request();
         request[field] = invalid;
         assert!(
-            read_cloud_request_with_vault(request.to_string().as_bytes(), || vault
-                .load(Provider::OpenAi))
+            read_cloud_request_with_vault(request.to_string().as_bytes(), |provider| vault
+                .load(provider))
             .is_err()
         );
     }
     let mut request = stored_request();
     request["key"] = json!("inline");
     assert!(
-        read_cloud_request_with_vault(request.to_string().as_bytes(), || vault
-            .load(Provider::OpenAi))
+        read_cloud_request_with_vault(request.to_string().as_bytes(), |provider| vault
+            .load(provider))
         .is_err()
     );
     assert_eq!(vault.calls.get(), 0);
-    let request = read_cloud_request_with_vault(stored_request().to_string().as_bytes(), || {
-        vault.load(Provider::OpenAi)
+    let request = read_cloud_request_with_vault(stored_request().to_string().as_bytes(), |provider| {
+        vault.load(provider)
     })
     .unwrap();
     assert_eq!(vault.calls.get(), 1);
     assert_eq!(request.credential(), "fixture-key");
     assert!(
-        read_cloud_request_with_vault(stored_request().to_string().as_bytes(), || Err(
+        read_cloud_request_with_vault(stored_request().to_string().as_bytes(), |_| Err(
             VaultError::Unavailable
         ))
         .is_err()
@@ -177,8 +177,8 @@ fn actual_isolated_secret_service_roundtrip() {
             json!({"v":1,"ok":true})
         );
         let request =
-            read_cloud_request_with_vault(stored_request().to_string().as_bytes(), || {
-                vault.load(Provider::OpenAi)
+            read_cloud_request_with_vault(stored_request().to_string().as_bytes(), |provider| {
+                vault.load(provider)
             })
             .unwrap();
         assert_eq!(request.credential(), key);

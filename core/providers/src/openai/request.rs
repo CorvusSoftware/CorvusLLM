@@ -7,11 +7,32 @@ use corvus_router::{ExecutionMode, RoutingRequest};
 use super::transport;
 use crate::ProviderError;
 
-const ENDPOINT: &str = "https://api.openai.com/v1/chat/completions";
+#[derive(Clone, Copy)]
+pub(super) enum ChatApi {
+    OpenAi,
+    Mistral,
+}
+
+impl ChatApi {
+    fn prefix(self) -> &'static str {
+        match self {
+            Self::OpenAi => "openai:",
+            Self::Mistral => "mistral:",
+        }
+    }
+
+    fn endpoint(self) -> &'static str {
+        match self {
+            Self::OpenAi => "https://api.openai.com/v1/chat/completions",
+            Self::Mistral => "https://api.mistral.ai/v1/chat/completions",
+        }
+    }
+}
 
 /// Holds the one explicitly authorized user message, not conversation history.
 /// No Debug implementation, credentials, or configurable destination.
 pub struct PreparedRequest {
+    pub(super) api: ChatApi,
     pub(super) generation: Generation,
     pub(super) model: String,
     pub(super) user: String,
@@ -19,6 +40,23 @@ pub struct PreparedRequest {
 
 impl PreparedRequest {
     pub fn new(
+        conversation: &Conversation,
+        generation: &Generation,
+        permission: &RoutingRequest<'_>,
+    ) -> Result<Self, ProviderError> {
+        Self::prepare(ChatApi::OpenAi, conversation, generation, permission)
+    }
+
+    pub fn new_mistral(
+        conversation: &Conversation,
+        generation: &Generation,
+        permission: &RoutingRequest<'_>,
+    ) -> Result<Self, ProviderError> {
+        Self::prepare(ChatApi::Mistral, conversation, generation, permission)
+    }
+
+    fn prepare(
+        api: ChatApi,
         conversation: &Conversation,
         generation: &Generation,
         permission: &RoutingRequest<'_>,
@@ -37,10 +75,11 @@ impl PreparedRequest {
         }
         let model = turn
             .model_id()
-            .strip_prefix("openai:")
+            .strip_prefix(api.prefix())
             .filter(|id| valid_model_id(id))
             .ok_or(ProviderError::UnsupportedModel)?;
         Ok(Self {
+            api,
             generation: generation.clone(),
             model: model.to_owned(),
             user: turn.user().to_owned(),
@@ -54,7 +93,8 @@ impl PreparedRequest {
         api_key: &str,
         emit: impl FnMut(&Generation, StreamEvent<'_>) -> Result<(), ChatError>,
     ) -> Result<(), ProviderError> {
-        self.execute_to(ENDPOINT, true, api_key, emit)
+        let endpoint = self.api.endpoint();
+        self.execute_to(endpoint, true, api_key, emit)
     }
 
     pub(super) fn execute_to(

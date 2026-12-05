@@ -12,7 +12,7 @@ use corvus_router::{ExecutionMode, RoutingRequest};
 use corvus_security::{CredentialVault, Provider, SystemVault};
 
 fn generate(request: &CloudRequest, output: &mut impl Write) -> Event<'static> {
-    let model_id = format!("openai:{}", request.model());
+    let model_id = format!("{}:{}", request.provider().id(), request.model());
     // Request ceiling only; actual provider context compatibility is not verified.
     let catalog = [Model {
         id: model_id.clone(),
@@ -32,7 +32,11 @@ fn generate(request: &CloudRequest, output: &mut impl Write) -> Event<'static> {
     let Ok(generation) = conversation.start(request.prompt(), &catalog, &permission) else {
         return Event::Error;
     };
-    let Ok(prepared) = PreparedRequest::new(&conversation, &generation, &permission) else {
+    let prepared = match request.provider() {
+        Provider::OpenAi => PreparedRequest::new(&conversation, &generation, &permission),
+        Provider::Mistral => PreparedRequest::new_mistral(&conversation, &generation, &permission),
+    };
+    let Ok(prepared) = prepared else {
         return Event::Error;
     };
     let result = prepared.execute(request.credential(), |id, event| {
@@ -53,8 +57,8 @@ fn generate(request: &CloudRequest, output: &mut impl Write) -> Event<'static> {
 fn main() -> ExitCode {
     let mut output = BufWriter::new(io::stdout());
     let terminal = if std::env::args_os().len() == 1 {
-        match read_cloud_request_with_vault(io::stdin().lock(), || {
-            SystemVault.load(Provider::OpenAi)
+        match read_cloud_request_with_vault(io::stdin().lock(), |provider| {
+            SystemVault.load(provider)
         }) {
             Ok(request) => generate(&request, &mut output),
             Err(_) => Event::Error,
