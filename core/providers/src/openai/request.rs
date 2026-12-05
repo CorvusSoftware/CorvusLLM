@@ -13,6 +13,7 @@ pub(super) enum ChatApi {
     Mistral,
     Anthropic,
     Gemini,
+    DeepSeek,
 }
 
 impl ChatApi {
@@ -22,6 +23,7 @@ impl ChatApi {
             Self::Mistral => "mistral:",
             Self::Anthropic => "anthropic:",
             Self::Gemini => "gemini:",
+            Self::DeepSeek => "deepseek:",
         }
     }
 
@@ -29,6 +31,7 @@ impl ChatApi {
         match self {
             Self::OpenAi => "https://api.openai.com/v1/chat/completions".into(),
             Self::Mistral => "https://api.mistral.ai/v1/chat/completions".into(),
+            Self::DeepSeek => "https://api.deepseek.com/chat/completions".into(),
             Self::Anthropic => "https://api.anthropic.com/v1/messages".into(),
             Self::Gemini => format!("https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse"),
         }
@@ -75,6 +78,14 @@ impl PreparedRequest {
         permission: &RoutingRequest<'_>,
     ) -> Result<Self, ProviderError> {
         Self::prepare(ChatApi::Gemini, conversation, generation, permission)
+    }
+
+    pub fn new_deepseek(
+        conversation: &Conversation,
+        generation: &Generation,
+        permission: &RoutingRequest<'_>,
+    ) -> Result<Self, ProviderError> {
+        Self::prepare(ChatApi::DeepSeek, conversation, generation, permission)
     }
 
     fn prepare(

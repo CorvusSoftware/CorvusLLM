@@ -61,6 +61,7 @@ class _CredentialSettingsState extends State<CredentialSettingsPage> {
           CloudProvider.mistral => strings.mistralVaultDeleteDetail,
           CloudProvider.anthropic => strings.anthropicVaultDeleteDetail,
           CloudProvider.gemini => strings.geminiVaultDeleteDetail,
+          CloudProvider.deepseek => strings.deepseekVaultDeleteDetail,
         }),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false),
@@ -109,6 +110,7 @@ class _CredentialSettingsState extends State<CredentialSettingsPage> {
                   CloudProvider.mistral => strings.mistralVaultKey,
                   CloudProvider.anthropic => strings.anthropicVaultKey,
                   CloudProvider.gemini => strings.geminiVaultKey,
+                  CloudProvider.deepseek => strings.deepseekVaultKey,
                 }),
                 onChanged: (_) => setState(() {}),
               ),

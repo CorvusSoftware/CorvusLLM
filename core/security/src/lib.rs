@@ -11,6 +11,7 @@ pub enum Provider {
     Mistral,
     Anthropic,
     Gemini,
+    DeepSeek,
 }
 
 impl Provider {
@@ -20,6 +21,7 @@ impl Provider {
             "mistral" => Some(Self::Mistral),
             "anthropic" => Some(Self::Anthropic),
             "gemini" => Some(Self::Gemini),
+            "deepseek" => Some(Self::DeepSeek),
             _ => None,
         }
     }
@@ -30,6 +32,7 @@ impl Provider {
             Self::Mistral => "mistral",
             Self::Anthropic => "anthropic",
             Self::Gemini => "gemini",
+            Self::DeepSeek => "deepseek",
         }
     }
 }
@@ -91,6 +94,8 @@ mod tests {
         assert_eq!(Provider::Anthropic.id(), "anthropic");
         assert_eq!(Provider::parse("gemini"), Some(Provider::Gemini));
         assert_eq!(Provider::Gemini.id(), "gemini");
+        assert_eq!(Provider::parse("deepseek"), Some(Provider::DeepSeek));
+        assert_eq!(Provider::DeepSeek.id(), "deepseek");
         assert_eq!(Provider::parse("other"), None);
         assert!(valid_api_key("fixture-key"));
         for key in ["", "with space", "bad\nkey", "世界"] {

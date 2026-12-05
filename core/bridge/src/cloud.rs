@@ -169,6 +169,28 @@ mod tests {
     }
 
     #[test]
+    fn deepseek_loads_its_own_key_only_after_consent() {
+        let mut value = fixture();
+        value.as_object_mut().unwrap().remove("key");
+        value["credential"] = json!("vault");
+        value["provider"] = json!("deepseek");
+        let request = read_cloud_request_with_vault(value.to_string().as_bytes(), |provider| {
+            assert_eq!(provider, Provider::DeepSeek);
+            Ok("deepseek-fixture".into())
+        })
+        .unwrap();
+        assert_eq!(request.provider(), Provider::DeepSeek);
+        assert_eq!(request.credential(), "deepseek-fixture");
+        value["consent"] = json!(false);
+        assert!(
+            read_cloud_request_with_vault(value.to_string().as_bytes(), |_| {
+                panic!("denied request must not access the vault")
+            })
+            .is_err()
+        );
+    }
+
+    #[test]
     fn refuses_oversized_and_non_utf8_input() {
         assert!(read_cloud_request(&[0xFF][..]).is_err());
         let oversized = vec![b' '; MAX_REQUEST_BYTES + 1];

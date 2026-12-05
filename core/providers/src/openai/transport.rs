@@ -92,9 +92,11 @@ fn body(request: &PreparedRequest) -> Value {
     let mut body = json!({
         "model": request.model,
         "messages": [{"role": "user", "content": request.user}],
-        "stream": true,
-        "n": 1
+        "stream": true
     });
+    if matches!(request.api, ChatApi::OpenAi | ChatApi::Mistral) {
+        body["n"] = json!(1);
+    }
     match request.api {
         ChatApi::OpenAi => {
             body["store"] = json!(false);
@@ -103,6 +105,10 @@ fn body(request: &PreparedRequest) -> Value {
         ChatApi::Mistral => {
             body["max_tokens"] = json!(MAX_COMPLETION_TOKENS);
             body["tool_choice"] = json!("none");
+        }
+        ChatApi::DeepSeek => {
+            body["max_tokens"] = json!(MAX_COMPLETION_TOKENS);
+            body["thinking"] = json!({"type": "disabled"});
         }
         ChatApi::Gemini => {
             return json!({
