@@ -18,7 +18,7 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [ ] Build/test sur Android et iOS ; documenter matériel et modèles compatibles.
 
 ## Phase 2 — Fournisseurs et routeur
-- [ ] Adaptateurs fournisseurs et endpoints personnalisés selon tests (premier adaptateur OpenAI fusionné ; Mistral AI fusionné PR #16 ; Anthropic Claude fusionné PR #17 ; Google Gemini fusionné PR #18, API publique non essayée ; DeepSeek, xAI et OpenRouter proposés dans [la tranche Chat Completions](../development/ADDITIONAL_CLOUD_PROVIDERS.md)).
+- [ ] Adaptateurs fournisseurs et endpoints personnalisés selon tests (premier adaptateur OpenAI fusionné ; Mistral AI fusionné PR #16 ; Anthropic Claude fusionné PR #17 ; Google Gemini fusionné PR #18, API publique non essayée ; PR #19 en validation, dans l’ordre : [DeepSeek](../development/DEEPSEEK_PROVIDER.md), [xAI](../development/XAI_PROVIDER.md), [OpenRouter](../development/OPENROUTER_PROVIDER.md)).
 - [ ] Modes Local/Cloud/Auto, profils, budget, consentement et motif du routage (première politique pure Rust fusionnée ; sélection Local/Cloud et autorisation par message fusionnées PR #8 ; coffre Linux OpenAI fusionné PR #15 ; extension Mistral fusionnée PR #16 ; Anthropic fusionné PR #17 ; Gemini fusionné PR #18 ; DeepSeek, xAI et OpenRouter proposés ; Auto, autres coffres et budgets restants).
 - [ ] Gestion catalogue/download/checksum/licence, erreurs, benchmarks (catalogue Rust et import local fusionnés PR #11 ; persistance et préférence fusionnées PR #12 ; essai GGUF fusionné PR #13, gestionnaire Flutter fusionné PR #14 ; téléchargement et catalogue distant restent ouverts).
 - [ ] Projets, fichiers, export/suppression et réglages de confidentialité.
