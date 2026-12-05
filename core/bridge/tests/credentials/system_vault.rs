@@ -16,6 +16,7 @@ pub(super) fn roundtrip() {
         Provider::Gemini,
         Provider::DeepSeek,
         Provider::Xai,
+        Provider::OpenRouter,
     ] {
         assert_eq!(vault.load(provider).err(), Some(VaultError::Missing));
     }
@@ -25,6 +26,7 @@ pub(super) fn roundtrip() {
         (Provider::Gemini, "gemini-fixture"),
         (Provider::DeepSeek, "deepseek-fixture"),
         (Provider::Xai, "xai-fixture"),
+        (Provider::OpenRouter, "openrouter-fixture"),
     ];
     for (provider, key) in other_providers {
         let mut request = save(key);
@@ -38,6 +40,9 @@ pub(super) fn roundtrip() {
     for (provider, key) in other_providers {
         let mut request = stored_request();
         request["provider"] = json!(provider.id());
+        if provider == Provider::OpenRouter {
+            request["model"] = json!("publisher/model");
+        }
         let parsed = read_cloud_request_with_vault(request.to_string().as_bytes(), |resolved| {
             assert_eq!(resolved, provider);
             vault.load(resolved)

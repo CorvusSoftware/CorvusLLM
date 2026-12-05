@@ -5,7 +5,7 @@ use corvus_domain::model::{Capability, ExecutionLocation};
 use corvus_router::{ExecutionMode, RoutingRequest};
 
 use super::transport;
-use crate::{deepseek, xai, ProviderError};
+use crate::{deepseek, openrouter, xai, ProviderError};
 
 #[derive(Clone, Copy)]
 pub(super) enum ChatApi {
@@ -15,6 +15,7 @@ pub(super) enum ChatApi {
     Gemini,
     DeepSeek,
     Xai,
+    OpenRouter,
 }
 
 impl ChatApi {
@@ -26,6 +27,7 @@ impl ChatApi {
             Self::Gemini => "gemini:",
             Self::DeepSeek => deepseek::MODEL_PREFIX,
             Self::Xai => xai::MODEL_PREFIX,
+            Self::OpenRouter => openrouter::MODEL_PREFIX,
         }
     }
 
@@ -35,6 +37,7 @@ impl ChatApi {
             Self::Mistral => "https://api.mistral.ai/v1/chat/completions".into(),
             Self::DeepSeek => deepseek::ENDPOINT.into(),
             Self::Xai => xai::ENDPOINT.into(),
+            Self::OpenRouter => openrouter::ENDPOINT.into(),
             Self::Anthropic => "https://api.anthropic.com/v1/messages".into(),
             Self::Gemini => format!("https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse"),
         }
@@ -99,6 +102,14 @@ impl PreparedRequest {
         Self::prepare(ChatApi::Xai, conversation, generation, permission)
     }
 
+    pub fn new_openrouter(
+        conversation: &Conversation,
+        generation: &Generation,
+        permission: &RoutingRequest<'_>,
+    ) -> Result<Self, ProviderError> {
+        Self::prepare(ChatApi::OpenRouter, conversation, generation, permission)
+    }
+
     fn prepare(
         api: ChatApi,
         conversation: &Conversation,
@@ -122,6 +133,7 @@ impl PreparedRequest {
             .strip_prefix(api.prefix())
             .filter(|id| match api {
                 ChatApi::Gemini => crate::valid_gemini_model(id),
+                ChatApi::OpenRouter => openrouter::valid_openrouter_model(id),
                 _ => valid_model_id(id),
             })
             .ok_or(ProviderError::UnsupportedModel)?;

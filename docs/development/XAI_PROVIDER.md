@@ -1,6 +1,6 @@
 # Sixième fournisseur : xAI
 
-Incrément en revue, prototype Linux. Sélection explicite dans Chat (FR/EN) et clé ponctuelle ou compte `xai` du coffre. Seul le message autorisé est transmis, sans historique. Changer de fournisseur efface modèle, clé saisie et choix du coffre. Aucun envoi en mode Local ni repli silencieux.
+Incrément fusionné (PR #21), prototype Linux. Sélection explicite dans Chat (FR/EN) et clé ponctuelle ou compte `xai` du coffre. Seul le message autorisé est transmis, sans historique. Changer de fournisseur efface modèle, clé saisie et choix du coffre. Aucun envoi en mode Local ni repli silencieux.
 
 ## Contrat
 - Profil dans `core/providers/src/xai.rs`, avec le transport et le parseur Chat Completions partagés.

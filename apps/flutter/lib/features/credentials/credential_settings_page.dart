@@ -63,6 +63,7 @@ class _CredentialSettingsState extends State<CredentialSettingsPage> {
           CloudProvider.gemini => strings.geminiVaultDeleteDetail,
           CloudProvider.deepseek => strings.deepseekVaultDeleteDetail,
           CloudProvider.xai => strings.xaiVaultDeleteDetail,
+          CloudProvider.openrouter => strings.openrouterVaultDeleteDetail,
         }),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false),
@@ -113,6 +114,7 @@ class _CredentialSettingsState extends State<CredentialSettingsPage> {
                   CloudProvider.gemini => strings.geminiVaultKey,
                   CloudProvider.deepseek => strings.deepseekVaultKey,
                   CloudProvider.xai => strings.xaiVaultKey,
+                  CloudProvider.openrouter => strings.openrouterVaultKey,
                 }),
                 onChanged: (_) => setState(() {}),
               ),
