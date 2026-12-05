@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 import 'package:corvus_llm/app/corvus_app.dart';
-import 'package:corvus_llm/features/chat/chat_session.dart';
 import 'package:corvus_llm/features/chat/local_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';

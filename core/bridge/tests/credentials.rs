@@ -160,85 +160,7 @@ fn missing_bus_fails_closed_in_both_real_workers() {
 }
 
 #[cfg(target_os = "linux")]
-#[test]
-fn actual_isolated_secret_service_roundtrip() {
-    if std::env::var("CORVUS_REQUIRE_VAULT_TEST").as_deref() != Ok("1") {
-        return;
-    }
-    let bus = std::env::var("DBUS_SESSION_BUS_ADDRESS").unwrap();
-    let worker = env!("CARGO_BIN_EXE_corvus-credentials");
-    let vault = SystemVault;
-    assert_eq!(
-        vault.load(Provider::OpenAi).err(),
-        Some(VaultError::Missing)
-    );
-    let mut gemini_save = save("gemini-fixture");
-    gemini_save["provider"] = json!("gemini");
-    assert_eq!(run_worker(worker, &gemini_save, Some(&bus)), json!({"v":1,"ok":true}));
-    let mut anthropic_save = save("anthropic-fixture");
-    anthropic_save["provider"] = json!("anthropic");
-    assert_eq!(
-        run_worker(worker, &anthropic_save, Some(&bus)),
-        json!({"v":1,"ok":true})
-    );
-    let mut mistral_save = save("mistral-fixture");
-    mistral_save["provider"] = json!("mistral");
-    assert_eq!(
-        run_worker(worker, &mistral_save, Some(&bus)),
-        json!({"v":1,"ok":true})
-    );
-    for key in ["fixture-first", "fixture-rotated"] {
-        assert_eq!(
-            run_worker(worker, &save(key), Some(&bus)),
-            json!({"v":1,"ok":true})
-        );
-        let request =
-            read_cloud_request_with_vault(stored_request().to_string().as_bytes(), |provider| {
-                vault.load(provider)
-            })
-            .unwrap();
-        assert_eq!(request.credential(), key);
-    }
-    assert_eq!(
-        run_worker(worker, &delete(), Some(&bus)),
-        json!({"v":1,"ok":true})
-    );
-    assert_eq!(
-        vault.load(Provider::OpenAi).err(),
-        Some(VaultError::Missing)
-    );
-    assert_eq!(
-        run_worker(worker, &delete(), Some(&bus)),
-        json!({"v":1,"ok":true})
-    );
-    assert_eq!(
-        run_worker(
-            env!("CARGO_BIN_EXE_corvus-cloud"),
-            &stored_request(),
-            Some(&bus)
-        ),
-        json!({"v":1,"type":"error"})
-    );
-    assert_anthropic_vault(worker, &bus, &vault);
-    gemini::assert_vault(worker, &bus, &vault);
-    let mut request = stored_request();
-    request["provider"] = json!("mistral");
-    let parsed = read_cloud_request_with_vault(request.to_string().as_bytes(), |provider| {
-        vault.load(provider)
-    })
-    .unwrap();
-    assert_eq!(parsed.credential(), "mistral-fixture");
-    let mut mistral_delete = delete();
-    mistral_delete["provider"] = json!("mistral");
-    assert_eq!(
-        run_worker(worker, &mistral_delete, Some(&bus)),
-        json!({"v":1,"ok":true})
-    );
-    assert_eq!(
-        vault.load(Provider::Mistral).err(),
-        Some(VaultError::Missing)
-    );
-}
+mod system_vault;
 
 #[test]
 fn explicit_provider_is_validated_before_key_resolution() {
@@ -270,28 +192,6 @@ fn explicit_provider_is_validated_before_key_resolution() {
     assert_eq!(parsed.provider(), Provider::Mistral);
     assert_eq!(parsed.credential(), "mistral-fixture");
     assert_eq!(calls.get(), 1);
-}
-
-#[cfg(target_os = "linux")]
-fn assert_anthropic_vault(worker: &str, bus: &str, vault: &SystemVault) {
-    let mut request = stored_request();
-    request["provider"] = json!("anthropic");
-    let parsed = read_cloud_request_with_vault(request.to_string().as_bytes(), |provider| {
-        assert_eq!(provider, Provider::Anthropic);
-        vault.load(provider)
-    })
-    .unwrap();
-    assert_eq!(parsed.credential(), "anthropic-fixture");
-    let mut remove = delete();
-    remove["provider"] = json!("anthropic");
-    assert_eq!(
-        run_worker(worker, &remove, Some(bus)),
-        json!({"v":1,"ok":true})
-    );
-    assert_eq!(
-        vault.load(Provider::Anthropic).err(),
-        Some(VaultError::Missing)
-    );
 }
 
 #[test]
