@@ -1,26 +1,34 @@
 # Feuille de route CorvusLLM
 
-Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier présent ne signifie pas que son module est implémenté. Statuts : prévu, en cours, bloqué, validé. Les étapes peuvent évoluer via ADR.
+Les cases cochées correspondent à un périmètre fusionné et vérifié. Elles ne signifient ni disponibilité sur mobile, ni validation en production. Les références indiquent les preuves et limites de chaque incrément. Pas de date promise ; les décisions d’architecture peuvent évoluer via ADR.
 
 ## Phase 0 — Fondation
-- [x] Définir vision, stack, architecture cible, conventions, politique i18n et roadmap dans docs/.
+
+- [x] Définir vision, stack, architecture cible, conventions, politique i18n et feuille de route.
 - [x] Définir AGENTS.md et réserver les dossiers modulaires via marqueurs Git.
 - [x] Adopter la licence AGPL-3.0-only et établir un README racine durable.
-- [ ] Vérifier outils et versions compatibles sur plateformes cibles.
-- [ ] Initialiser Cargo workspace, CI Rust et premiers garde-fous de taille (PR #1 fusionnée, CI verte ; verrou Cargo vérifié en PR #2 ; revue indépendante non confirmée).
-- [ ] Initialiser Flutter (shell et 5 tests fusionnés), CMake natif fusionné, FFI Rust/C++ fusionnée et plateformes ; compléter les garde-fous de taille multi-langages.
+- [x] Initialiser le workspace Cargo, le verrou des dépendances, la CI Rust et les contrôles de taille des fichiers source. Voir [fondation Rust](../development/RUST_FOUNDATION.md) et [qualité](../development/QUALITY.md).
+- [x] Initialiser le [shell Flutter](../development/FLUTTER_SHELL.md), la [bibliothèque native CMake/ABI C](../development/GGUF_NATIVE.md) et le [pont Rust/C++](../development/GGUF_RUST_BRIDGE.md).
+- [ ] Vérifier l’outillage et les versions sur toutes les cibles prévues ; compléter les contrôles de taille des fonctions pour les autres langages.
 
 ## Phase 1 — MVP Chat
-- [ ] UI minimaliste Chat, menu latéral et état modèle (shell fusionné) ; liaison Flutter locale et historique en mémoire fusionnés PR #7 ; sélection Local/Cloud et consentement ponctuel fusionnés PR #8 ; crate SQLite fusionné PR #9 ; historique Flutter explicite fusionné PR #10 ; catalogue Rust fusionné PR #11, persistance des inscriptions et préférence fusionnées PR #12, gestionnaire GGUF et sélection UI fusionnés PR #14.
-- [ ] Anglais et français (catalogues et tests initiaux verts, PR #2 fusionnée ; accessibilité complète restante).
-- [ ] Contrat Rust streaming/annulation (machine d'état fusionnée et 12 tests verts en PR #3) ; premier adaptateur Chat Completions et 10 tests loopback/contrat fusionnés en PR #4 ; test API externe autorisé restant.
-- [ ] Inférence GGUF locale via llama.cpp (bibliothèque CPU/ABI C et tests fusionnés en PR #5 ; pont Rust fusionné en PR #6), import local vérifié par checksum fusionné PR #11 ; essai de compatibilité native fusionné PR #13 ; limites mémoire réelles et test hors ligne OS restant à faire.
-- [ ] Build/test sur Android et iOS ; documenter matériel et modèles compatibles.
+
+- [x] [Interface Flutter](../development/FLUTTER_SHELL.md) : Chat, navigation latérale, état du modèle, thèmes et localisation initiale anglais/français. Work et Companion ont des écrans d’attente, sans runtime.
+- [x] [Streaming et annulation côté Rust](../development/CHAT_STREAM.md), avec [liaison Flutter locale](../development/FLUTTER_LOCAL_CHAT.md) et inférence GGUF CPU testée sous Linux.
+- [x] [Historique Flutter](../development/FLUTTER_HISTORY.md) : sauvegarde, ouverture et suppression explicites des copies dans SQLite sous Linux. Pas de sauvegarde automatique.
+- [x] [Catalogue local](../development/MODEL_CATALOG.md), [persistance et préférence](../development/CATALOG_PERSISTENCE.md), [essai de compatibilité native](../development/GGUF_COMPATIBILITY.md) et [gestionnaire de modèles Flutter](../development/FLUTTER_MODEL_MANAGER.md). Import GGUF avec checksum et référence de licence ; pas de téléchargement.
+- [ ] **Android/iOS** : générer les projets natifs Flutter ; compiler et tester les paquets sur appareil ; adapter les ponts Rust et le stockage sécurisé aux deux plateformes. L’interface Dart existe ; aucun APK ni IPA n’est validé.
+- [ ] Mesurer les limites de mémoire, vérifier l’inférence hors ligne (réseau coupé) sur les cibles et documenter le matériel et les modèles compatibles.
+- [ ] Compléter la validation d’accessibilité et verrouiller les dépendances Flutter résolues.
 
 ## Phase 2 — Fournisseurs et routeur
-- [ ] Adaptateurs fournisseurs et endpoints personnalisés selon tests (premier adaptateur OpenAI fusionné ; Mistral AI fusionné PR #16 ; Anthropic Claude fusionné PR #17 ; Google Gemini fusionné PR #18 ; [DeepSeek](../development/DEEPSEEK_PROVIDER.md) fusionné PR #20 ; [xAI](../development/XAI_PROVIDER.md) fusionné PR #21 ; [OpenRouter](../development/OPENROUTER_PROVIDER.md) en revue).
-- [ ] Modes Local/Cloud/Auto, profils, budget, consentement et motif du routage (première politique pure Rust fusionnée ; sélection Local/Cloud et autorisation par message fusionnées PR #8 ; coffre Linux OpenAI fusionné PR #15 ; extension Mistral fusionnée PR #16 ; Anthropic fusionné PR #17 ; Gemini fusionné PR #18 ; DeepSeek fusionné PR #20 ; xAI fusionné PR #21 ; OpenRouter en revue ; Auto, autres coffres et budgets restants).
-- [ ] Gestion catalogue/download/checksum/licence, erreurs, benchmarks (catalogue Rust et import local fusionnés PR #11 ; persistance et préférence fusionnées PR #12 ; essai GGUF fusionné PR #13, gestionnaire Flutter fusionné PR #14 ; téléchargement et catalogue distant restent ouverts).
+
+- [x] Adaptateurs texte à destination fixe : [OpenAI](../development/API_PROVIDER.md), [Mistral AI](../development/MISTRAL_PROVIDER.md), [Anthropic](../development/ANTHROPIC_PROVIDER.md), [Google Gemini](../development/GEMINI_PROVIDER.md), [DeepSeek](../development/DEEPSEEK_PROVIDER.md), [xAI](../development/XAI_PROVIDER.md) et [OpenRouter](../development/OPENROUTER_PROVIDER.md). Dernier fournisseur fusionné dans la [PR #22](https://github.com/CorvusSoftware/CorvusLLM/pull/22).
+- [x] Politique de routage Rust et [sélection Local/Cloud dans Chat](../development/FLUTTER_API_CHAT.md), avec consentement Cloud par message. Le mode Auto n’est pas encore proposé dans l’interface.
+- [x] [Coffre système Linux](../development/SYSTEM_CREDENTIAL_VAULT.md) : clé distincte par fournisseur, usage explicite après consentement, sans repli sur une autre clé.
+- [ ] Valider les appels authentifiés aux API publiques avec un budget autorisé ; aucun appel réel revendiqué par les tests de l’intégration OpenRouter.
+- [ ] Compléter le mode Auto côté application, les profils, budgets et explications du routage ; adapter et valider les coffres sur les autres plateformes.
+- [ ] Prendre en charge les endpoints personnalisés selon leurs contrats, le catalogue distant, les téléchargements et les benchmarks.
 - [ ] Projets, fichiers, export/suppression et réglages de confidentialité.
 
 ## Phase 3 — Outils, mémoire et multimodal
@@ -40,4 +48,5 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [ ] Releases versionnées, documentation utilisateur et procédures de mise à jour.
 
 ## Suivi
-État : première tranche Rust fusionnée ; voir [preuves et limites](../development/RUST_FOUNDATION.md). [Shell Flutter](../development/FLUTTER_SHELL.md) fusionné ; [contrat conversation Rust](../development/CHAT_STREAM.md) fusionné ; [premier fournisseur API](../development/API_PROVIDER.md) fusionné ; [moteur natif GGUF](../development/GGUF_NATIVE.md) fusionné ; [pont Rust/C++](../development/GGUF_RUST_BRIDGE.md) fusionné ; [liaison Flutter locale](../development/FLUTTER_LOCAL_CHAT.md) fusionnée ; [liaison API Flutter](../development/FLUTTER_API_CHAT.md) fusionnée ; [persistance SQLite](../development/SQLITE_HISTORY.md) fusionnée ; [historique Flutter](../development/FLUTTER_HISTORY.md) fusionné ; [catalogue et import GGUF](../development/MODEL_CATALOG.md) fusionnés ; [persistance du catalogue](../development/CATALOG_PERSISTENCE.md) fusionnée ; [vérification native GGUF](../development/GGUF_COMPATIBILITY.md) fusionnée ; [gestionnaire de modèles Flutter](../development/FLUTTER_MODEL_MANAGER.md) fusionné ; [coffre système des clés](../development/SYSTEM_CREDENTIAL_VAULT.md) fusionné ; [Mistral AI](../development/MISTRAL_PROVIDER.md) fusionné ; [Anthropic Claude](../development/ANTHROPIC_PROVIDER.md) fusionné ; [Google Gemini](../development/GEMINI_PROVIDER.md) fusionné, sans packaging natif. Les jalons applicatifs restent ouverts. Pour chaque changement, noter résultat vérifié, lien commit/PR si disponible, limites et prochain jalon ; pas de pourcentage fictif.
+
+Le prototype de développement testé est Linux : interface Flutter et exécutables Rust pour le chat local et Cloud. La CI valide l’interface, le GGUF de test et le coffre Linux ; elle ne remplace ni les tests sur téléphone ni les essais API réels. Pour chaque changement, noter la preuve (PR, commit ou test), la plateforme et les limites.

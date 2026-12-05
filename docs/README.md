@@ -1,6 +1,6 @@
 # Documentation CorvusLLM
 
-État : fondation Rust et interface Flutter fusionnées ; moteur de conversation fusionné ; premier adaptateur API fusionné ; moteur natif GGUF fusionné ; pont Rust/C++ fusionné ; liaison Flutter locale fusionnée ; liaison API Flutter fusionnée ; stockage SQLite fusionné ; historique Flutter fusionné ; catalogue partagé et import GGUF fusionnés ; persistance du catalogue fusionnée ; vérification native GGUF fusionnée ; gestionnaire de modèles Flutter fusionné ; coffre système des clés fusionné ; Mistral AI fusionné ; Anthropic Claude fusionné ; Google Gemini, DeepSeek et xAI fusionnés. Ce répertoire est la source de vérité documentaire ; les manifests et le code restent les preuves de l'état réel.
+La [feuille de route](roadmap/ROADMAP.md) distingue les jalons fusionnés des validations et travaux encore ouverts. Les manifests et le code restent les preuves de l’état réel.
 
 ## Index
 - [Vision et expérience utilisateur](product/VISION.md)
