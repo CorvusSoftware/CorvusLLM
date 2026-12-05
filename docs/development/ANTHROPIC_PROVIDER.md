@@ -1,6 +1,6 @@
 # Troisième fournisseur : Anthropic Claude
 
-Incrément en revue, prototype Linux. Chat propose Claude dans le choix explicite de fournisseur au moment de la confirmation du message. Le modèle exact et la clé sont fournis par l'utilisateur ; utiliser une clé développeur limitée à un espace de travail. Pas de sélection de workspace, de découverte de modèles, de fallback ou de clé prédéfinie. Le compte Secret Service anthropic est séparé des comptes openai et mistral.
+Incrément fusionné (PR #17), prototype Linux. Chat propose Claude dans le choix explicite de fournisseur au moment de la confirmation du message. Le modèle exact et la clé sont fournis par l'utilisateur ; utiliser une clé développeur limitée à un espace de travail. Pas de sélection de workspace, de découverte de modèles, de fallback ou de clé prédéfinie. Le compte Secret Service anthropic est séparé des comptes openai et mistral.
 
 ## Contrats
 
@@ -13,10 +13,12 @@ Sources officielles consultées le 2026-12-05 : [API overview](https://platform.
 
 ## Validation
 
-Sept tests nouveaux : cinq dans `core/providers/src/openai/tests/anthropic.rs` (HTTP loopback réel, authentification/version/corps, flux incomplet ou désordonné, outils/raisonnement/erreur, limite, préfixes croisés et Local) ; un dans `core/bridge/tests/credentials.rs` (consentement et fournisseur avant accès au coffre) ; un widget dans `apps/flutter/test/cloud_consent_test.dart`. Le test Secret Service isolé existant couvre désormais trois comptes et leur séparation. Aucune clé réelle, aucun appel public ni frais. Les tests existants et la CI restent obligatoires ; pas de nouvelle dépendance. Revue indépendante et CI finale à confirmer.
+Sept tests nouveaux : cinq dans `core/providers/src/openai/tests/anthropic.rs` (HTTP loopback réel, authentification/version/corps, flux incomplet ou désordonné, outils/raisonnement/erreur, limite, préfixes croisés et Local) ; un dans `core/bridge/tests/credentials.rs` (consentement et fournisseur avant accès au coffre) ; un widget dans `apps/flutter/test/cloud_consent_test.dart`. Le test Secret Service isolé existant couvre désormais trois comptes et leur séparation. Aucune clé réelle, aucun appel public ni frais. Les tests existants et la CI restent obligatoires ; pas de nouvelle dépendance. Les runs [push 47508357749](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47508357749) et [PR 47508373739](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47508373739) sur 75eacfb sont entièrement verts. Revue indépendante non confirmée.
 
 ## Limites
 
 Support texte uniquement, pas de raisonnement étendu, citations structurées, outils, images, cache, fichiers, comptage des tokens d'entrée, coûts, workspace explicite ou multi-tour. Le choix du modèle est manuel, sans découverte ni preuve de compatibilité publique. Une erreur de flux est conservatrice et peut refuser un nouveau type d'événement légitime. Les politiques de rétention du fournisseur s'appliquent. Coffre Linux et packaging mobile restent limités comme auparavant. Suite : Gemini, puis DeepSeek, xAI et OpenRouter ; catalogue distant, budgets et Auto avant les usages autonomes.
 
-Le premier run 47508287394 valide le verrou Cargo et la taille des sources, puis signale des écarts rustfmt. Les diffs exacts de rustfmt sont repris ; nouvelle CI à confirmer.
+Le premier run 47508287394 valide le verrou Cargo et la taille des sources, puis signale des écarts rustfmt. Les diffs exacts de rustfmt sont repris ; les deux runs finaux sont verts.
+
+Le [profil Google Gemini](GEMINI_PROVIDER.md) en revue utilise un parseur GenerateContent distinct.

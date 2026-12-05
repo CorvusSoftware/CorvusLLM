@@ -22,3 +22,5 @@ Le coffre système fusionné étend l'enveloppe sans supprimer le champ key hist
 Le [fournisseur Mistral AI](MISTRAL_PROVIDER.md) fusionné introduit le choix explicite de la destination et le compte de coffre correspondant, sans fallback.
 
 Le [fournisseur Anthropic Claude](ANTHROPIC_PROVIDER.md) en revue utilise le même dialogue avec destination spécifique et une clé de coffre séparée.
+
+Le [fournisseur Gemini](GEMINI_PROVIDER.md) en revue étend le choix explicite, le compte de coffre et le contrôle de l'identifiant de modèle avant transfert.

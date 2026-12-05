@@ -2,8 +2,7 @@
 
 use super::*;
 
-#[test]
-fn actual_isolated_secret_service_roundtrip() {
+pub(super) fn roundtrip() {
     if std::env::var("CORVUS_REQUIRE_VAULT_TEST").as_deref() != Ok("1") {
         return;
     }

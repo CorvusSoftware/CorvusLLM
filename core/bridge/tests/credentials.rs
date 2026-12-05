@@ -162,6 +162,12 @@ fn missing_bus_fails_closed_in_both_real_workers() {
 #[cfg(target_os = "linux")]
 mod system_vault;
 
+#[cfg(target_os = "linux")]
+#[test]
+fn actual_isolated_secret_service_roundtrip() {
+    system_vault::roundtrip();
+}
+
 #[test]
 fn explicit_provider_is_validated_before_key_resolution() {
     let mut request = stored_request();
