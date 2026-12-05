@@ -5,19 +5,20 @@ import 'dart:convert';
 import 'dart:io';
 
 /// Bounded, one-shot JSON process. Native stderr is untrusted and discarded.
-Future<Map<String, dynamic>> runModelWorker(
+Future<Map<String, dynamic>> runJsonWorker(
   String runner,
   List<String> arguments,
   List<int> input,
-  Map<String, String> environment,
-) async {
+  Map<String, String> environment, {
+  Duration timeout = const Duration(seconds: 120),
+}) async {
   if (input.length > 16 * 1024) {
-    throw const FormatException('Catalog request limit');
+    throw const FormatException('Worker request limit');
   }
   final process = await Process.start(runner, arguments,
       runInShell: false, includeParentEnvironment: false, environment: environment);
   var timedOut = false;
-  final timer = Timer(const Duration(seconds: 120), () {
+  final timer = Timer(timeout, () {
     timedOut = true;
     process.kill(ProcessSignal.sigkill);
   });
@@ -29,15 +30,16 @@ Future<Map<String, dynamic>> runModelWorker(
       process.exitCode,
     ]);
     if (timedOut || results[3] != 0) {
-      throw const FormatException('Model worker failure');
+      throw const FormatException('Worker failure');
     }
     final value = jsonDecode(utf8.decode(results[1]! as List<int>));
     if (value is! Map<String, dynamic> || value['v'] != 1 || value['ok'] != true) {
-      throw const FormatException('Model request failed');
+      throw const FormatException('Worker request failed');
     }
     return value;
   } finally {
     timer.cancel();
+    if (input.isNotEmpty) input.fillRange(0, input.length, 0);
   }
 }
 
@@ -55,7 +57,7 @@ Future<List<int>> _read(Process process) async {
   await for (final chunk in process.stdout) {
     if (bytes.length + chunk.length > 1024 * 1024) {
       process.kill(ProcessSignal.sigkill);
-      throw const FormatException('Catalog output limit');
+      throw const FormatException('Worker output limit');
     }
     bytes.addAll(chunk);
   }

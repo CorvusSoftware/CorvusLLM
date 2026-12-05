@@ -6,6 +6,7 @@ import '../features/chat/chat_page.dart';
 import '../features/chat/chat_session.dart';
 import '../features/chat/local_engine.dart';
 import '../features/chat/model_status_sheet.dart';
+import '../features/credentials/credential_repository.dart';
 import '../features/history/history_dialog.dart';
 import '../features/history/history_repository.dart';
 import '../features/models/model_manager_page.dart';
@@ -23,6 +24,7 @@ class CorvusShell extends StatefulWidget {
     this.cloudFactory,
     this.historyRepository,
     this.modelRepository,
+    this.credentials,
     required this.locale,
     required this.themeMode,
     required this.onLocaleChanged,
@@ -33,6 +35,7 @@ class CorvusShell extends StatefulWidget {
   final CloudEngineFactory? cloudFactory;
   final HistoryRepository? historyRepository;
   final ModelRepository? modelRepository;
+  final CredentialRepository? credentials;
   final Locale? locale;
   final ThemeMode themeMode;
   final ValueChanged<Locale?> onLocaleChanged;
@@ -137,7 +140,7 @@ class _CorvusShellState extends State<CorvusShell> {
   }
 
   Widget _body(AppLocalizations strings) => switch (_destination) {
-        Destination.chat => ChatPage(controller: _draft, session: _session, cloudFactory: widget.cloudFactory),
+        Destination.chat => ChatPage(controller: _draft, session: _session, cloudFactory: widget.cloudFactory, credentials: widget.credentials),
         Destination.companion => WorkspacePage(
             icon: Destination.companion.icon,
             title: strings.companion,
@@ -150,6 +153,7 @@ class _CorvusShellState extends State<CorvusShell> {
           ),
         Destination.settings => SettingsPage(
             locale: widget.locale,
+            credentials: widget.credentials,
             themeMode: widget.themeMode,
             onLocaleChanged: widget.onLocaleChanged,
             onThemeChanged: widget.onThemeChanged,

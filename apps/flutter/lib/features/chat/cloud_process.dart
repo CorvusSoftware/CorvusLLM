@@ -17,21 +17,32 @@ CloudEngineFactory? configuredCloudEngine() {
   return (model, key) => _CloudProcessEngine(runner, model, key);
 }
 
+/// Constructed only after a per-message confirmation. The worker resolves the key.
+ChatEngine savedCloudEngine(String runner, String model, String bus) =>
+    _CloudProcessEngine(runner, model, null, vaultBus: bus);
+
 class _CloudProcessEngine implements ChatEngine, IdentifiedEngine {
-  _CloudProcessEngine(this._runner, this._model, this._key);
+  _CloudProcessEngine(this._runner, this._model, this._key, {String? vaultBus})
+      : _vaultBus = vaultBus;
 
   final String _runner;
   final String _model;
   String? _key;
+  final String? _vaultBus;
+  bool _used = false;
 
   @override
   String get modelId => 'openai:$_model';
 
   @override
   Stream<EngineEvent> generate(String prompt) {
+    if (_used) return Stream.value(const EngineEvent(EngineEventType.error));
+    _used = true;
     final key = _key;
+    final bus = _vaultBus;
     _key = null;
-    if (key == null || !validCloudInput(_model, key) ||
+    if (!validCloudModel(_model) ||
+        (bus == null && (key == null || !validApiKey(key))) ||
         prompt.trim().isEmpty || utf8.encode(prompt).length > maxPromptBytes) {
       return Stream.value(const EngineEvent(EngineEventType.error));
     }
@@ -40,9 +51,10 @@ class _CloudProcessEngine implements ChatEngine, IdentifiedEngine {
       'mode': 'cloud',
       'consent': true,
       'model': _model,
-      'key': key,
+      if (bus != null) 'credential': 'vault' else 'key': key,
       'prompt': prompt,
     }));
-    return ProcessRun(_runner, const [], const {}, input).events;
+    return ProcessRun(_runner, const [],
+        bus == null ? const {} : {'DBUS_SESSION_BUS_ADDRESS': bus}, input).events;
   }
 }
