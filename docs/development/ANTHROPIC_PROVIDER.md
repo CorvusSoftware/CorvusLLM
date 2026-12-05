@@ -18,3 +18,5 @@ Sept tests nouveaux : cinq dans `core/providers/src/openai/tests/anthropic.rs` (
 ## Limites
 
 Support texte uniquement, pas de raisonnement étendu, citations structurées, outils, images, cache, fichiers, comptage des tokens d'entrée, coûts, workspace explicite ou multi-tour. Le choix du modèle est manuel, sans découverte ni preuve de compatibilité publique. Une erreur de flux est conservatrice et peut refuser un nouveau type d'événement légitime. Les politiques de rétention du fournisseur s'appliquent. Coffre Linux et packaging mobile restent limités comme auparavant. Suite : Gemini, puis DeepSeek, xAI et OpenRouter ; catalogue distant, budgets et Auto avant les usages autonomes.
+
+Le premier run 47508287394 valide le verrou Cargo et la taille des sources, puis signale des écarts rustfmt. Les diffs exacts de rustfmt sont repris ; nouvelle CI à confirmer.

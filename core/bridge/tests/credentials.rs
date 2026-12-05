@@ -174,7 +174,10 @@ fn actual_isolated_secret_service_roundtrip() {
     );
     let mut anthropic_save = save("anthropic-fixture");
     anthropic_save["provider"] = json!("anthropic");
-    assert_eq!(run_worker(worker, &anthropic_save, Some(&bus)), json!({"v":1,"ok":true}));
+    assert_eq!(
+        run_worker(worker, &anthropic_save, Some(&bus)),
+        json!({"v":1,"ok":true})
+    );
     let mut mistral_save = save("mistral-fixture");
     mistral_save["provider"] = json!("mistral");
     assert_eq!(
@@ -272,12 +275,19 @@ fn assert_anthropic_vault(worker: &str, bus: &str, vault: &SystemVault) {
     let parsed = read_cloud_request_with_vault(request.to_string().as_bytes(), |provider| {
         assert_eq!(provider, Provider::Anthropic);
         vault.load(provider)
-    }).unwrap();
+    })
+    .unwrap();
     assert_eq!(parsed.credential(), "anthropic-fixture");
     let mut remove = delete();
     remove["provider"] = json!("anthropic");
-    assert_eq!(run_worker(worker, &remove, Some(bus)), json!({"v":1,"ok":true}));
-    assert_eq!(vault.load(Provider::Anthropic).err(), Some(VaultError::Missing));
+    assert_eq!(
+        run_worker(worker, &remove, Some(bus)),
+        json!({"v":1,"ok":true})
+    );
+    assert_eq!(
+        vault.load(Provider::Anthropic).err(),
+        Some(VaultError::Missing)
+    );
 }
 
 #[test]
@@ -285,12 +295,18 @@ fn anthropic_consent_binds_vault_resolution_to_anthropic() {
     let mut request = stored_request();
     request["provider"] = json!("anthropic");
     request["consent"] = json!(false);
-    assert!(read_cloud_request_with_vault(request.to_string().as_bytes(), |_| panic!("unauthorized vault access")).is_err());
+    assert!(
+        read_cloud_request_with_vault(request.to_string().as_bytes(), |_| panic!(
+            "unauthorized vault access"
+        ))
+        .is_err()
+    );
     request["consent"] = json!(true);
     let parsed = read_cloud_request_with_vault(request.to_string().as_bytes(), |provider| {
         assert_eq!(provider, Provider::Anthropic);
         Ok("anthropic-fixture".into())
-    }).unwrap();
+    })
+    .unwrap();
     assert_eq!(parsed.provider(), Provider::Anthropic);
     assert_eq!(parsed.credential(), "anthropic-fixture");
 }

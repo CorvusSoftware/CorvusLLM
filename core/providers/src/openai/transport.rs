@@ -70,9 +70,12 @@ fn authenticate(
 ) -> Result<RequestBuilder, ProviderError> {
     match api {
         ChatApi::Anthropic => {
-            let mut value = HeaderValue::from_str(key).map_err(|_| ProviderError::InvalidCredential)?;
+            let mut value =
+                HeaderValue::from_str(key).map_err(|_| ProviderError::InvalidCredential)?;
             value.set_sensitive(true);
-            Ok(builder.header("x-api-key", value).header("anthropic-version", "2023-06-01"))
+            Ok(builder
+                .header("x-api-key", value)
+                .header("anthropic-version", "2023-06-01"))
         }
         _ => Ok(builder.bearer_auth(key)),
     }

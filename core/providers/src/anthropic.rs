@@ -30,10 +30,13 @@ pub(crate) fn consume(
     loop {
         let data = reader.next(generation, deadline)?;
         check(generation, deadline)?;
-        let value: Value = serde_json::from_str(&data).map_err(|_| ProviderError::InvalidResponse)?;
+        let value: Value =
+            serde_json::from_str(&data).map_err(|_| ProviderError::InvalidResponse)?;
         if value["type"] == "message_stop" {
             return match phase {
-                Phase::End(false) => emit(generation, StreamEvent::Finished).map_err(ProviderError::Sink),
+                Phase::End(false) => {
+                    emit(generation, StreamEvent::Finished).map_err(ProviderError::Sink)
+                }
                 Phase::End(true) => Err(ProviderError::OutputLimit),
                 _ => Err(ProviderError::InvalidResponse),
             };
@@ -53,7 +56,9 @@ fn advance(
         (_, Some("ping")) => Ok(phase),
         (Phase::Start, Some("message_start"))
             if value["message"]["role"] == "assistant"
-                && value["message"]["content"].as_array().is_some_and(Vec::is_empty)
+                && value["message"]["content"]
+                    .as_array()
+                    .is_some_and(Vec::is_empty)
                 && value["message"]["stop_reason"].is_null() =>
         {
             Ok(Phase::Between(0))
@@ -66,8 +71,7 @@ fn advance(
             Ok(Phase::Block(index))
         }
         (Phase::Block(index), Some("content_block_delta"))
-            if value["index"].as_u64() == Some(index)
-                && value["delta"]["type"] == "text_delta" =>
+            if value["index"].as_u64() == Some(index) && value["delta"]["type"] == "text_delta" =>
         {
             emit_text(&value["delta"]["text"], generation, emit)?;
             Ok(phase)
