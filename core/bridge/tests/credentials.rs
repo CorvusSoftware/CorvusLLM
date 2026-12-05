@@ -160,6 +160,7 @@ fn missing_bus_fails_closed_in_both_real_workers() {
 }
 
 #[cfg(target_os = "linux")]
+#[path = "credentials/system_vault.rs"]
 mod system_vault;
 
 #[cfg(target_os = "linux")]
@@ -221,4 +222,5 @@ fn anthropic_consent_binds_vault_resolution_to_anthropic() {
     assert_eq!(parsed.credential(), "anthropic-fixture");
 }
 
+#[path = "credentials/gemini.rs"]
 mod gemini;
