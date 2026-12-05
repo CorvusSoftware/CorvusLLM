@@ -14,6 +14,7 @@ pub(super) fn roundtrip() {
         Provider::Mistral,
         Provider::Anthropic,
         Provider::Gemini,
+        Provider::DeepSeek,
     ] {
         assert_eq!(vault.load(provider).err(), Some(VaultError::Missing));
     }
@@ -21,6 +22,7 @@ pub(super) fn roundtrip() {
         (Provider::Mistral, "mistral-fixture"),
         (Provider::Anthropic, "anthropic-fixture"),
         (Provider::Gemini, "gemini-fixture"),
+        (Provider::DeepSeek, "deepseek-fixture"),
     ];
     for (provider, key) in other_providers {
         let mut request = save(key);

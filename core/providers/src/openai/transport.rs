@@ -10,7 +10,7 @@ use serde_json::{json, Value};
 
 use super::request::ChatApi;
 use super::{protocol, PreparedRequest};
-use crate::{anthropic, gemini, sse::check, ProviderError};
+use crate::{anthropic, deepseek, gemini, sse::check, ProviderError};
 
 const MAX_COMPLETION_TOKENS: u32 = 1024;
 const IO_TIMEOUT: Duration = Duration::from_secs(30);
@@ -92,9 +92,11 @@ fn body(request: &PreparedRequest) -> Value {
     let mut body = json!({
         "model": request.model,
         "messages": [{"role": "user", "content": request.user}],
-        "stream": true,
-        "n": 1
+        "stream": true
     });
+    if matches!(request.api, ChatApi::OpenAi | ChatApi::Mistral) {
+        body["n"] = json!(1);
+    }
     match request.api {
         ChatApi::OpenAi => {
             body["store"] = json!(false);
@@ -104,6 +106,7 @@ fn body(request: &PreparedRequest) -> Value {
             body["max_tokens"] = json!(MAX_COMPLETION_TOKENS);
             body["tool_choice"] = json!("none");
         }
+        ChatApi::DeepSeek => deepseek::apply_text_options(&mut body, MAX_COMPLETION_TOKENS),
         ChatApi::Gemini => {
             return json!({
                 "contents": [{"role": "user", "parts": [{"text": request.user}]}],

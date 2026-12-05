@@ -75,6 +75,7 @@ class _ConsentDialogState extends State<_ConsentDialog> {
               CloudProvider.mistral => strings.mistralConsentDetail,
               CloudProvider.anthropic => strings.anthropicConsentDetail,
               CloudProvider.gemini => strings.geminiConsentDetail,
+              CloudProvider.deepseek => strings.deepseekConsentDetail,
             }),
             const SizedBox(height: 12),
             Text(widget.prompt),

@@ -3,6 +3,7 @@
 //! Remote inference adapters. No implicit network fallback.
 
 mod anthropic;
+mod deepseek;
 mod error;
 mod gemini;
 mod sse;

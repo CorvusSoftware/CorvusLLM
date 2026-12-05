@@ -84,5 +84,9 @@
   "providerGemini": "Google Gemini",
   "geminiConsentDetail": "Only the message below will be sent to generativelanguage.googleapis.com using the model you enter (bare model ID, without models/). API charges may apply. Previously displayed messages are not sent. Google's data policy applies.",
   "geminiVaultKey": "Gemini API key",
-  "geminiVaultDeleteDetail": "Remove the Gemini key from the system keyring? This does not revoke the key at Google or stop requests already sent."
+  "geminiVaultDeleteDetail": "Remove the Gemini key from the system keyring? This does not revoke the key at Google or stop requests already sent.",
+  "providerDeepSeek": "DeepSeek",
+  "deepseekConsentDetail": "Send this message to api.deepseek.com to generate a response.",
+  "deepseekVaultKey": "DeepSeek API key",
+  "deepseekVaultDeleteDetail": "Delete the saved DeepSeek API key?"
 }
