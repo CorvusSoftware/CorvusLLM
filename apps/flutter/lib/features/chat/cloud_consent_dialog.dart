@@ -77,6 +77,7 @@ class _ConsentDialogState extends State<_ConsentDialog> {
               CloudProvider.gemini => strings.geminiConsentDetail,
               CloudProvider.deepseek => strings.deepseekConsentDetail,
               CloudProvider.xai => strings.xaiConsentDetail,
+              CloudProvider.openrouter => strings.openrouterConsentDetail,
             }),
             const SizedBox(height: 12),
             Text(widget.prompt),

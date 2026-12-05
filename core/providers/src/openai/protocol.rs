@@ -7,12 +7,13 @@ use corvus_chat::{ChatError, Generation, StreamEvent};
 use serde_json::Value;
 
 use crate::sse::{check, SseReader};
-use crate::ProviderError;
+use crate::{openrouter, ProviderError};
 
 pub(super) fn consume(
     reader: impl BufRead,
     generation: &Generation,
     deadline: Instant,
+    mut allow_usage_tail: bool,
     emit: &mut impl FnMut(&Generation, StreamEvent<'_>) -> Result<(), ChatError>,
 ) -> Result<(), ProviderError> {
     let mut reader = SseReader::new(reader);
@@ -26,11 +27,18 @@ pub(super) fn consume(
             }
             return emit(generation, StreamEvent::Finished).map_err(ProviderError::Sink);
         }
-        if stopped {
-            return Err(ProviderError::InvalidResponse);
-        }
         let chunk: Value =
             serde_json::from_str(&data).map_err(|_| ProviderError::InvalidResponse)?;
+        if chunk.get("error").is_some_and(|error| !error.is_null()) {
+            return Err(ProviderError::InvalidResponse);
+        }
+        if stopped {
+            if allow_usage_tail && openrouter::is_usage_tail(&chunk) {
+                allow_usage_tail = false;
+                continue;
+            }
+            return Err(ProviderError::InvalidResponse);
+        }
         stopped = apply_chunk(&chunk, generation, emit)?;
     }
 }

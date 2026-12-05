@@ -92,5 +92,9 @@
   "providerXai": "xAI",
   "xaiConsentDetail": "Send this message to api.x.ai to generate a response.",
   "xaiVaultKey": "xAI API key",
-  "xaiVaultDeleteDetail": "Delete the saved xAI API key?"
+  "xaiVaultDeleteDetail": "Delete the saved xAI API key?",
+  "providerOpenrouter": "OpenRouter",
+  "openrouterConsentDetail": "Send this message to openrouter.ai and the upstream provider it selects. Enter a publisher/model identifier.",
+  "openrouterVaultKey": "OpenRouter API key",
+  "openrouterVaultDeleteDetail": "Delete the saved OpenRouter API key?"
 }

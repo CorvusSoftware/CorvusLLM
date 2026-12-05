@@ -10,7 +10,7 @@ use serde_json::{json, Value};
 
 use super::request::ChatApi;
 use super::{protocol, PreparedRequest};
-use crate::{anthropic, deepseek, gemini, sse::check, xai, ProviderError};
+use crate::{anthropic, deepseek, gemini, openrouter, sse::check, xai, ProviderError};
 
 const MAX_COMPLETION_TOKENS: u32 = 1024;
 const IO_TIMEOUT: Duration = Duration::from_secs(30);
@@ -60,7 +60,13 @@ pub(super) fn send(
     match request.api {
         ChatApi::Anthropic => anthropic::consume(reader, &request.generation, deadline, emit),
         ChatApi::Gemini => gemini::consume(reader, &request.generation, deadline, emit),
-        _ => protocol::consume(reader, &request.generation, deadline, emit),
+        _ => protocol::consume(
+            reader,
+            &request.generation,
+            deadline,
+            matches!(request.api, ChatApi::OpenRouter),
+            emit,
+        ),
     }
 }
 
@@ -108,6 +114,7 @@ fn body(request: &PreparedRequest) -> Value {
         }
         ChatApi::DeepSeek => deepseek::apply_text_options(&mut body, MAX_COMPLETION_TOKENS),
         ChatApi::Xai => xai::apply_text_options(&mut body, MAX_COMPLETION_TOKENS),
+        ChatApi::OpenRouter => openrouter::apply_text_options(&mut body, MAX_COMPLETION_TOKENS),
         ChatApi::Gemini => {
             return json!({
                 "contents": [{"role": "user", "parts": [{"text": request.user}]}],
