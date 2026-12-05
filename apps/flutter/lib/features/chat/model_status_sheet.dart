@@ -11,6 +11,7 @@ Future<bool?> showModelStatusSheet(
   bool cloudSelected = false,
   ValueChanged<bool>? onSelection,
   bool canManage = false,
+  String? localModelId,
 }) {
   final strings = AppLocalizations.of(context)!;
   return showModalBottomSheet<bool>(
@@ -48,6 +49,8 @@ Future<bool?> showModelStatusSheet(
               ),
             ],
             Text(cloudSelected ? strings.cloudConfigured : configured ? strings.localConfigured : strings.noModel),
+            if (!cloudSelected && localModelId != null)
+              SelectableText(localModelId),
             const SizedBox(height: 8),
             Text(cloudSelected ? strings.cloudConsentDetail : configured ? strings.localDetail : strings.modelDetail),
             const SizedBox(height: 16),

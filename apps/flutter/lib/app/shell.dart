@@ -66,9 +66,11 @@ class _CorvusShellState extends State<CorvusShell> {
   }
 
   Future<void> _models() async {
+    final Object? identity = _session.engine;
     final manage = await showModelStatusSheet(
       context,
       configured: _session.engine != null,
+      localModelId: identity is IdentifiedEngine ? identity.modelId : null,
       cloudAvailable: _session.cloudAvailable,
       cloudSelected: _session.cloudSelected,
       onSelection: _session.busy ? null : _session.selectCloud,

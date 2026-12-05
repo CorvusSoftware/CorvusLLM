@@ -101,7 +101,7 @@ jobs:
           # Integration tests with the native feature can rebuild other bins.
           # Restore the history worker without native dependencies before Flutter.
           readelf -d target/debug/corvus-history
-          cargo build --locked -p corvus-bridge --no-default-features --bin corvus-history
+          cargo build --locked -p corvus-bridge --no-default-features --bin corvus-history --bin corvus-catalog
           readelf -d target/debug/corvus-history
           python3 - "$GITHUB_WORKSPACE/target/debug/corvus-history" <<'PY'
           import json
@@ -183,4 +183,12 @@ jobs:
           chmod 700 "$history_dir"
           export CORVUS_HISTORY_DB="$history_dir/history.sqlite3"
           export CORVUS_REQUIRE_HISTORY_TEST=1
+          export CORVUS_CATALOG_RUNNER="$GITHUB_WORKSPACE/target/debug/corvus-catalog"
+          export CORVUS_PROBE_RUNNER="$GITHUB_WORKSPACE/target/debug/corvus-probe"
+          catalog_dir="$(mktemp -d "$RUNNER_TEMP/corvus-catalog.XXXXXX")"
+          chmod 700 "$catalog_dir"
+          mkdir -m 700 "$catalog_dir/managed"
+          export CORVUS_CATALOG_DB="$catalog_dir/catalog.sqlite3"
+          export CORVUS_MANAGED_MODELS="$catalog_dir/managed"
+          export CORVUS_REQUIRE_MODEL_TEST=1
           flutter test --no-pub
