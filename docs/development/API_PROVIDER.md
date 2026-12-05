@@ -24,3 +24,5 @@ Les runs [push 47358064464](https://github.com/CorvusSoftware/CorvusLLM/actions/
 
 ## Liaison UI
 La [liaison API Flutter](FLUTTER_API_CHAT.md) en revue utilise le fournisseur existant, un processus de confiance et une autorisation par message. Aucun appel API externe autorisé n'a encore été démontré.
+
+Le [profil Mistral AI](MISTRAL_PROVIDER.md) en revue partage le transport et les bornes SSE, avec requête et endpoint spécifiques. PreparedRequest::new reste OpenAI uniquement ; new_mistral exige un modèle mistral:. Les preuves loopback ne sont pas des preuves d'appel public.

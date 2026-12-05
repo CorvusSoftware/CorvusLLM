@@ -1,3 +1,3 @@
 # Constats
 
-PR #14 fusionnée ; CI 47461519165 et 47461538342 vertes. Le consentement par message doit rester distinct de la possession du secret. Secret Service Linux via keyring 3.6.3 sync-secret-service crypto-rust vendored, pas de fallback. Le contrat UI ne retourne aucune clé ; stockage et envoi distincts. Environnement bus Unix explicite seulement ; les binaires non natifs doivent être reconstruits après tests natifs. Pas de sandbox ni de garantie mémoire. Rust/Flutter absents localement.
+PR #15 fusionnée ; runs 47476015155 et 47476034011 verts. Mistral API officielle documente endpoint natif /v1/chat/completions, max_tokens, n, tool_choice et SSE [DONE]. Réutiliser transport borné mais conserver profil et clé distincts. Aucune garantie de rétention Mistral ; choix de modèles manuel. SDK locaux indisponibles.

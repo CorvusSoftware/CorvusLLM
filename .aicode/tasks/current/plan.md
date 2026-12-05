@@ -1,3 +1,3 @@
-# Coffre système des clés
+# Fournisseur Mistral AI
 
-DEEP : secrets, consentement et transport. Crate core/security, Secret Service Linux explicite, aucun fallback ; gestion save/delete via worker, résolution dans cloud après validation complète ; réglages et option de consentement EN/FR. P0 refus faux consentement, source mixte/invalides, coffre absent, rotation/suppression réelle dans session CI isolée, UI sans lecture. P1 CI Rust/native/Flutter. Lockfile Cargo puis revue indépendante. Pas d'API réelle ni clé réelle, cibles mobiles et multi-fournisseurs hors périmètre.
+DEEP : deuxième destination fixe, profil Chat Completions distinct, séparation de clés et confirmation par message. P0 : contrat HTTP loopback, préfixes croisés, validation avant accès coffre, séparation dans le coffre réel, widget changement de fournisseur ; P1 CI Rust/native/Flutter. Aucun appel public, dépendance nouvelle ou catalogue distant. Revue indépendante requise.
