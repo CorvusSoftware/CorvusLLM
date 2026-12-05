@@ -25,3 +25,5 @@ La [liaison historique Flutter](../development/FLUTTER_HISTORY.md) fusionnée en
 Voir [catalogue et import](../development/MODEL_CATALOG.md) : copie bornée, checksum attendu de source fiable, destination privée, publication sans écrasement. Un checksum ne prouve ni provenance cryptographique signée ni sécurité du parseur. Le registre ne déclare pas les capacités par défaut. Isolation, validation complète GGUF, quotas et audit restent requis.
 
 La [persistance du catalogue](../development/CATALOG_PERSISTENCE.md) en revue ne restaure aucune autorisation ni vérification antérieure. Revalidation SHA-256 des poids locaux, répertoire de confiance, base privée non chiffrée, aucun champ de credential. Le digest ne suffit pas à établir la compatibilité ou la sécurité d'un modèle.
+
+La [vérification native GGUF](../development/GGUF_COMPATIBILITY.md) ne manipule aucun message utilisateur et n'accorde aucune permission distante. Elle exige une inscription locale et un contrôle d'intégrité avant le chargement ; l'absence de sandbox et de limites mémoire OS reste une restriction importante.

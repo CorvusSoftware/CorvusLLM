@@ -1,3 +1,3 @@
-# Persistance du catalogue
+# Vérification native GGUF
 
-DEEP : stockage, intégrité et séparation préférence/autorisation. Réutiliser SQLite privé, base distincte, métadonnées uniquement, inscription sans overwrite, préférence, oubli sans suppression de poids, revalidation à la demande. P0 réouverture, consentement, capacité, permissions et tamper, vraie fixture ; P1 Rust/native/Flutter. Aucun UI ni vérification de compatibilité native ajoutée. Générer verrou Cargo et restaurer locked.
+DEEP : intégrité, chargement natif, sélection et disponibilité éphémère. Réutiliser CatalogStore, restauration vérifiée, PreparedLocal et routeur ; essai synthétique CPU 512 contexte, 8 tokens, deux threads. Processus JSON v1, aucun réseau. P0 réelle fixture, échec chargeable, refus distant/absent et intégrité ; P1 CI workspace/native/Flutter. Aucun sélecteur UI ni changement ABI. Lockfile Cargo puis revue.
