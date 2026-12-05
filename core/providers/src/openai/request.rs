@@ -5,7 +5,7 @@ use corvus_domain::model::{Capability, ExecutionLocation};
 use corvus_router::{ExecutionMode, RoutingRequest};
 
 use super::transport;
-use crate::ProviderError;
+use crate::{deepseek, ProviderError};
 
 #[derive(Clone, Copy)]
 pub(super) enum ChatApi {
@@ -23,7 +23,7 @@ impl ChatApi {
             Self::Mistral => "mistral:",
             Self::Anthropic => "anthropic:",
             Self::Gemini => "gemini:",
-            Self::DeepSeek => "deepseek:",
+            Self::DeepSeek => deepseek::MODEL_PREFIX,
         }
     }
 
@@ -31,7 +31,7 @@ impl ChatApi {
         match self {
             Self::OpenAi => "https://api.openai.com/v1/chat/completions".into(),
             Self::Mistral => "https://api.mistral.ai/v1/chat/completions".into(),
-            Self::DeepSeek => "https://api.deepseek.com/chat/completions".into(),
+            Self::DeepSeek => deepseek::ENDPOINT.into(),
             Self::Anthropic => "https://api.anthropic.com/v1/messages".into(),
             Self::Gemini => format!("https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse"),
         }

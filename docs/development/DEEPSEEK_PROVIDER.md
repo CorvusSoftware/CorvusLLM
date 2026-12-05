@@ -3,6 +3,7 @@
 Incrément en revue, prototype Linux. Sélection explicite dans Chat (FR/EN) et clé ponctuelle ou compte `deepseek` du coffre. Seul le message autorisé est transmis, sans historique. Changer de fournisseur efface modèle, clé saisie et choix du coffre. Aucun envoi en mode Local ni repli silencieux.
 
 ## Contrat
+- Le profil DeepSeek est dans `core/providers/src/deepseek.rs` ; il partage le transport et le parseur Chat Completions avec les fournisseurs compatibles.
 - `POST https://api.deepseek.com/chat/completions`, clé Bearer et identifiant de modèle explicite.
 - Flux texte Chat Completions, `max_tokens` borné à 1 024, `thinking.type=disabled`.
 
