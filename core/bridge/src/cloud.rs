@@ -77,7 +77,9 @@ pub fn read_cloud_request_with_vault(
     }
     let credential = match (object.remove("key"), object.remove("credential")) {
         (Some(Value::String(key)), None) => key,
-        (None, Some(Value::String(source))) if source == "vault" => load().map_err(|_| invalid())?,
+        (None, Some(Value::String(source))) if source == "vault" => {
+            load().map_err(|_| invalid())?
+        }
         _ => return Err(invalid()),
     };
     if !valid_api_key(&credential) {

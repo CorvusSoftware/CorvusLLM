@@ -53,7 +53,9 @@ fn generate(request: &CloudRequest, output: &mut impl Write) -> Event<'static> {
 fn main() -> ExitCode {
     let mut output = BufWriter::new(io::stdout());
     let terminal = if std::env::args_os().len() == 1 {
-        match read_cloud_request_with_vault(io::stdin().lock(), || SystemVault.load(Provider::OpenAi)) {
+        match read_cloud_request_with_vault(io::stdin().lock(), || {
+            SystemVault.load(Provider::OpenAi)
+        }) {
             Ok(request) => generate(&request, &mut output),
             Err(_) => Event::Error,
         }

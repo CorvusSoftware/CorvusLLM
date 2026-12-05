@@ -1,3 +1,3 @@
-# État : IN_PROGRESS
+# État : READY_FOR_REVIEW
 
-Coffre Linux, worker gestion, résolution consentie et UI proposés ; huit nouveaux tests, test réel en session isolée et CI complète configurés. Cargo.lock à générer par Cargo, rustfmt puis vérifications locked à rétablir. Pas de clé réelle, revue indépendante requise, README et LICENSE préservés.
+Coffre Linux, worker gestion, résolution consentie et UI proposés ; huit nouveaux tests. Cargo.lock produit par Cargo (run 47475935083), écarts rustfmt appliqués, vérifications locked restaurées. CI et revue indépendante à confirmer ; aucun appel API réel ni clé réelle, cibles mobiles et multi-fournisseurs restent à faire. README et LICENSE préservés.

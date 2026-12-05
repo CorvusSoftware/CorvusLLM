@@ -11,9 +11,7 @@ const MAX_REQUEST: usize = 32 * 1024;
 
 pub fn execute(input: impl Read, vault: &impl CredentialVault) -> Result<(), VaultError> {
     let mut bytes = Vec::new();
-    let result = input
-        .take((MAX_REQUEST + 1) as u64)
-        .read_to_end(&mut bytes);
+    let result = input.take((MAX_REQUEST + 1) as u64).read_to_end(&mut bytes);
     if result.is_err() || bytes.len() > MAX_REQUEST {
         bytes.fill(0);
         return Err(VaultError::InvalidCredential);

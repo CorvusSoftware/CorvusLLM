@@ -87,7 +87,9 @@ mod tests {
     #[test]
     fn rejects_nonlocal_or_multiple_bus_addresses() {
         assert!(local_bus_address("unix:path=/run/user/1000/bus"));
-        assert!(local_bus_address("unix:abstract=/tmp/dbus-fixture,guid=123"));
+        assert!(local_bus_address(
+            "unix:abstract=/tmp/dbus-fixture,guid=123"
+        ));
         for address in [
             "",
             "tcp:host=localhost",

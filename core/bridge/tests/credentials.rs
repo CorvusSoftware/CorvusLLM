@@ -6,9 +6,9 @@ use std::process::{Command, Stdio};
 
 use corvus_bridge::cloud::read_cloud_request_with_vault;
 use corvus_bridge::credentials::{execute, response};
-use corvus_security::{CredentialVault, Provider, VaultError};
 #[cfg(target_os = "linux")]
 use corvus_security::SystemVault;
+use corvus_security::{CredentialVault, Provider, VaultError};
 use serde_json::{json, Value};
 
 #[derive(Default)]
@@ -69,7 +69,10 @@ fn management_only_mutates_after_confirmation_and_never_returns_secret() {
         );
         assert_eq!(vault.key.borrow().as_deref(), Some(key));
     }
-    assert_eq!(response(execute(delete().to_string().as_bytes(), &vault)), json!({"v":1,"ok":true}));
+    assert_eq!(
+        response(execute(delete().to_string().as_bytes(), &vault)),
+        json!({"v":1,"ok":true})
+    );
     assert!(vault.key.borrow().is_none());
 }
 
@@ -87,16 +90,32 @@ fn saved_key_resolution_is_after_all_consent_and_input_checks() {
     ] {
         let mut request = stored_request();
         request[field] = invalid;
-        assert!(read_cloud_request_with_vault(request.to_string().as_bytes(), || vault.load(Provider::OpenAi)).is_err());
+        assert!(
+            read_cloud_request_with_vault(request.to_string().as_bytes(), || vault
+                .load(Provider::OpenAi))
+            .is_err()
+        );
     }
     let mut request = stored_request();
     request["key"] = json!("inline");
-    assert!(read_cloud_request_with_vault(request.to_string().as_bytes(), || vault.load(Provider::OpenAi)).is_err());
+    assert!(
+        read_cloud_request_with_vault(request.to_string().as_bytes(), || vault
+            .load(Provider::OpenAi))
+        .is_err()
+    );
     assert_eq!(vault.calls.get(), 0);
-    let request = read_cloud_request_with_vault(stored_request().to_string().as_bytes(), || vault.load(Provider::OpenAi)).unwrap();
+    let request = read_cloud_request_with_vault(stored_request().to_string().as_bytes(), || {
+        vault.load(Provider::OpenAi)
+    })
+    .unwrap();
     assert_eq!(vault.calls.get(), 1);
     assert_eq!(request.credential(), "fixture-key");
-    assert!(read_cloud_request_with_vault(stored_request().to_string().as_bytes(), || Err(VaultError::Unavailable)).is_err());
+    assert!(
+        read_cloud_request_with_vault(stored_request().to_string().as_bytes(), || Err(
+            VaultError::Unavailable
+        ))
+        .is_err()
+    );
 }
 
 fn run_worker(binary: &str, request: &Value, bus: Option<&str>) -> Value {
@@ -111,7 +130,12 @@ fn run_worker(binary: &str, request: &Value, bus: Option<&str>) -> Value {
         .stderr(Stdio::piped())
         .spawn()
         .unwrap();
-    child.stdin.take().unwrap().write_all(request.to_string().as_bytes()).unwrap();
+    child
+        .stdin
+        .take()
+        .unwrap()
+        .write_all(request.to_string().as_bytes())
+        .unwrap();
     let result = child.wait_with_output().unwrap();
     assert!(result.status.success());
     assert!(result.stderr.is_empty());
@@ -121,7 +145,11 @@ fn run_worker(binary: &str, request: &Value, bus: Option<&str>) -> Value {
 #[test]
 fn missing_bus_fails_closed_in_both_real_workers() {
     assert_eq!(
-        run_worker(env!("CARGO_BIN_EXE_corvus-credentials"), &save("fixture-key"), None),
+        run_worker(
+            env!("CARGO_BIN_EXE_corvus-credentials"),
+            &save("fixture-key"),
+            None
+        ),
         json!({"v":1,"ok":false,"error":"unavailable"})
     );
     assert_eq!(
@@ -139,17 +167,40 @@ fn actual_isolated_secret_service_roundtrip() {
     let bus = std::env::var("DBUS_SESSION_BUS_ADDRESS").unwrap();
     let worker = env!("CARGO_BIN_EXE_corvus-credentials");
     let vault = SystemVault;
-    assert_eq!(vault.load(Provider::OpenAi).err(), Some(VaultError::Missing));
+    assert_eq!(
+        vault.load(Provider::OpenAi).err(),
+        Some(VaultError::Missing)
+    );
     for key in ["fixture-first", "fixture-rotated"] {
-        assert_eq!(run_worker(worker, &save(key), Some(&bus)), json!({"v":1,"ok":true}));
-        let request = read_cloud_request_with_vault(stored_request().to_string().as_bytes(), || vault.load(Provider::OpenAi)).unwrap();
+        assert_eq!(
+            run_worker(worker, &save(key), Some(&bus)),
+            json!({"v":1,"ok":true})
+        );
+        let request =
+            read_cloud_request_with_vault(stored_request().to_string().as_bytes(), || {
+                vault.load(Provider::OpenAi)
+            })
+            .unwrap();
         assert_eq!(request.credential(), key);
     }
-    assert_eq!(run_worker(worker, &delete(), Some(&bus)), json!({"v":1,"ok":true}));
-    assert_eq!(vault.load(Provider::OpenAi).err(), Some(VaultError::Missing));
-    assert_eq!(run_worker(worker, &delete(), Some(&bus)), json!({"v":1,"ok":true}));
     assert_eq!(
-        run_worker(env!("CARGO_BIN_EXE_corvus-cloud"), &stored_request(), Some(&bus)),
+        run_worker(worker, &delete(), Some(&bus)),
+        json!({"v":1,"ok":true})
+    );
+    assert_eq!(
+        vault.load(Provider::OpenAi).err(),
+        Some(VaultError::Missing)
+    );
+    assert_eq!(
+        run_worker(worker, &delete(), Some(&bus)),
+        json!({"v":1,"ok":true})
+    );
+    assert_eq!(
+        run_worker(
+            env!("CARGO_BIN_EXE_corvus-cloud"),
+            &stored_request(),
+            Some(&bus)
+        ),
         json!({"v":1,"type":"error"})
     );
 }
