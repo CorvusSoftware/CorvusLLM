@@ -140,4 +140,42 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump();
   }, timeout: const Timeout(Duration(seconds: 30)));
+  testWidgets('Claude sends only the explicitly confirmed message', (tester) async {
+    final engine = RecordingEngine();
+    var calls = 0;
+    await tester.pumpWidget(CorvusApp(cloudFactory: (provider, model, key) {
+      expect(provider, CloudProvider.anthropic);
+      expect(model, 'claude-fixture');
+      expect(key, 'anthropic-key');
+      calls++;
+      return engine;
+    }));
+    await tester.pumpAndSettle();
+    await chooseCloud(tester);
+    await tester.enterText(find.byType(TextField), 'Claude fixture text');
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Send message'));
+    await tester.pumpAndSettle();
+    final picker = find.byKey(const Key('cloud-provider'));
+    await tester.ensureVisible(picker);
+    await tester.tap(picker);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Anthropic Claude').last);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('api.anthropic.com'), findsOneWidget);
+    final model = find.byKey(const Key('cloud-model'));
+    final key = find.byKey(const Key('cloud-key'));
+    await tester.ensureVisible(model);
+    await tester.enterText(model, 'claude-fixture');
+    await tester.ensureVisible(key);
+    await tester.enterText(key, 'anthropic-key');
+    await tester.pumpAndSettle();
+    expect(calls, 0);
+    await tester.tap(find.text('Authorize and send'));
+    await tester.pumpAndSettle();
+    expect(calls, 1);
+    expect(engine.prompts, ['Claude fixture text']);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  }, timeout: const Timeout(Duration(seconds: 30)));
 }

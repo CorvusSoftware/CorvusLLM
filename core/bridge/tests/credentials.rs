@@ -172,6 +172,9 @@ fn actual_isolated_secret_service_roundtrip() {
         vault.load(Provider::OpenAi).err(),
         Some(VaultError::Missing)
     );
+    let mut anthropic_save = save("anthropic-fixture");
+    anthropic_save["provider"] = json!("anthropic");
+    assert_eq!(run_worker(worker, &anthropic_save, Some(&bus)), json!({"v":1,"ok":true}));
     let mut mistral_save = save("mistral-fixture");
     mistral_save["provider"] = json!("mistral");
     assert_eq!(
@@ -210,6 +213,7 @@ fn actual_isolated_secret_service_roundtrip() {
         ),
         json!({"v":1,"type":"error"})
     );
+    assert_anthropic_vault(worker, &bus, &vault);
     let mut request = stored_request();
     request["provider"] = json!("mistral");
     let parsed = read_cloud_request_with_vault(request.to_string().as_bytes(), |provider| {
@@ -259,4 +263,34 @@ fn explicit_provider_is_validated_before_key_resolution() {
     assert_eq!(parsed.provider(), Provider::Mistral);
     assert_eq!(parsed.credential(), "mistral-fixture");
     assert_eq!(calls.get(), 1);
+}
+
+#[cfg(target_os = "linux")]
+fn assert_anthropic_vault(worker: &str, bus: &str, vault: &SystemVault) {
+    let mut request = stored_request();
+    request["provider"] = json!("anthropic");
+    let parsed = read_cloud_request_with_vault(request.to_string().as_bytes(), |provider| {
+        assert_eq!(provider, Provider::Anthropic);
+        vault.load(provider)
+    }).unwrap();
+    assert_eq!(parsed.credential(), "anthropic-fixture");
+    let mut remove = delete();
+    remove["provider"] = json!("anthropic");
+    assert_eq!(run_worker(worker, &remove, Some(bus)), json!({"v":1,"ok":true}));
+    assert_eq!(vault.load(Provider::Anthropic).err(), Some(VaultError::Missing));
+}
+
+#[test]
+fn anthropic_consent_binds_vault_resolution_to_anthropic() {
+    let mut request = stored_request();
+    request["provider"] = json!("anthropic");
+    request["consent"] = json!(false);
+    assert!(read_cloud_request_with_vault(request.to_string().as_bytes(), |_| panic!("unauthorized vault access")).is_err());
+    request["consent"] = json!(true);
+    let parsed = read_cloud_request_with_vault(request.to_string().as_bytes(), |provider| {
+        assert_eq!(provider, Provider::Anthropic);
+        Ok("anthropic-fixture".into())
+    }).unwrap();
+    assert_eq!(parsed.provider(), Provider::Anthropic);
+    assert_eq!(parsed.credential(), "anthropic-fixture");
 }
