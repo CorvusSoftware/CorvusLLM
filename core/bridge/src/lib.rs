@@ -8,6 +8,8 @@ use corvus_chat::MAX_INPUT_BYTES;
 use serde_json::json;
 
 pub mod cloud;
+#[cfg(unix)]
+pub mod catalog_protocol;
 pub mod history;
 #[cfg(feature = "native")]
 pub mod model_probe;
