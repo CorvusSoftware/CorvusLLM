@@ -4,13 +4,13 @@ use std::io::BufReader;
 use std::time::{Duration, Instant};
 
 use corvus_chat::{ChatError, Generation, StreamEvent};
-use reqwest::blocking::Client;
-use reqwest::header::{ACCEPT, CONTENT_TYPE};
+use reqwest::blocking::{Client, RequestBuilder};
+use reqwest::header::{HeaderValue, ACCEPT, CONTENT_TYPE};
 use serde_json::{json, Value};
 
 use super::request::ChatApi;
 use super::{protocol, PreparedRequest};
-use crate::{sse::check, ProviderError};
+use crate::{anthropic, sse::check, ProviderError};
 
 const MAX_COMPLETION_TOKENS: u32 = 1024;
 const IO_TIMEOUT: Duration = Duration::from_secs(30);
@@ -38,9 +38,7 @@ pub(super) fn send(
         .build()
         .map_err(|_| ProviderError::Transport)?;
     check(&request.generation, deadline)?;
-    let response = client
-        .post(endpoint)
-        .bearer_auth(api_key)
+    let response = authenticate(client.post(endpoint), request.api, api_key)?
         .header(ACCEPT, "text/event-stream")
         .json(&body(request))
         .send()
@@ -58,12 +56,26 @@ pub(super) fn send(
     if !is_sse {
         return Err(ProviderError::InvalidResponse);
     }
-    protocol::consume(
-        BufReader::new(response),
-        &request.generation,
-        deadline,
-        emit,
-    )
+    let reader = BufReader::new(response);
+    match request.api {
+        ChatApi::Anthropic => anthropic::consume(reader, &request.generation, deadline, emit),
+        _ => protocol::consume(reader, &request.generation, deadline, emit),
+    }
+}
+
+fn authenticate(
+    builder: RequestBuilder,
+    api: ChatApi,
+    key: &str,
+) -> Result<RequestBuilder, ProviderError> {
+    match api {
+        ChatApi::Anthropic => {
+            let mut value = HeaderValue::from_str(key).map_err(|_| ProviderError::InvalidCredential)?;
+            value.set_sensitive(true);
+            Ok(builder.header("x-api-key", value).header("anthropic-version", "2023-06-01"))
+        }
+        _ => Ok(builder.bearer_auth(key)),
+    }
 }
 
 fn body(request: &PreparedRequest) -> Value {
@@ -81,6 +93,14 @@ fn body(request: &PreparedRequest) -> Value {
         ChatApi::Mistral => {
             body["max_tokens"] = json!(MAX_COMPLETION_TOKENS);
             body["tool_choice"] = json!("none");
+        }
+        ChatApi::Anthropic => {
+            return json!({
+                "model": request.model,
+                "messages": [{"role": "user", "content": request.user}],
+                "stream": true,
+                "max_tokens": MAX_COMPLETION_TOKENS
+            });
         }
     }
     body

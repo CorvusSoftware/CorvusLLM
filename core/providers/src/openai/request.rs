@@ -11,6 +11,7 @@ use crate::ProviderError;
 pub(super) enum ChatApi {
     OpenAi,
     Mistral,
+    Anthropic,
 }
 
 impl ChatApi {
@@ -18,6 +19,7 @@ impl ChatApi {
         match self {
             Self::OpenAi => "openai:",
             Self::Mistral => "mistral:",
+            Self::Anthropic => "anthropic:",
         }
     }
 
@@ -25,6 +27,7 @@ impl ChatApi {
         match self {
             Self::OpenAi => "https://api.openai.com/v1/chat/completions",
             Self::Mistral => "https://api.mistral.ai/v1/chat/completions",
+            Self::Anthropic => "https://api.anthropic.com/v1/messages",
         }
     }
 }
@@ -53,6 +56,14 @@ impl PreparedRequest {
         permission: &RoutingRequest<'_>,
     ) -> Result<Self, ProviderError> {
         Self::prepare(ChatApi::Mistral, conversation, generation, permission)
+    }
+
+    pub fn new_anthropic(
+        conversation: &Conversation,
+        generation: &Generation,
+        permission: &RoutingRequest<'_>,
+    ) -> Result<Self, ProviderError> {
+        Self::prepare(ChatApi::Anthropic, conversation, generation, permission)
     }
 
     fn prepare(
