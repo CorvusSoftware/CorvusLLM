@@ -16,7 +16,10 @@ abstract interface class ChatEngine {
 
 abstract interface class LocalEngine implements ChatEngine {}
 
-typedef CloudEngineFactory = ChatEngine Function(String model, String key);
+enum CloudProvider { openai, mistral }
+
+typedef CloudEngineFactory = ChatEngine Function(
+    CloudProvider provider, String model, String key);
 
 /// Optional model identity for archive provenance. No credentials.
 abstract interface class IdentifiedEngine {

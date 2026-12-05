@@ -4,7 +4,7 @@ import '../chat/local_engine.dart';
 
 /// Write-only management from the UI; a saved key never returns to Dart.
 abstract interface class CredentialRepository {
-  Future<void> saveOpenAi(String key);
-  Future<void> deleteOpenAi();
-  ChatEngine authorizeOpenAi(String model);
+  Future<void> save(CloudProvider provider, String key);
+  Future<void> delete(CloudProvider provider);
+  ChatEngine authorize(CloudProvider provider, String model);
 }

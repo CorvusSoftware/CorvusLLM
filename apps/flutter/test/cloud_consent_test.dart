@@ -22,7 +22,7 @@ class RecordingEngine implements ChatEngine {
 Future<void> chooseCloud(WidgetTester tester) async {
   await tester.tap(find.text('CorvusLLM'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Cloud · OpenAI API'));
+  await tester.tap(find.text('Cloud · API'));
   await tester.pumpAndSettle();
 }
 
@@ -42,7 +42,7 @@ void main() {
   testWidgets('cloud dismissal preserves the draft and never starts a worker',
       (tester) async {
     var calls = 0;
-    await tester.pumpWidget(CorvusApp(cloudFactory: (_, __) {
+    await tester.pumpWidget(CorvusApp(cloudFactory: (_, __, ___) {
       calls++;
       return RecordingEngine();
     }));
@@ -64,7 +64,8 @@ void main() {
       (tester) async {
     final engine = RecordingEngine();
     var calls = 0;
-    await tester.pumpWidget(CorvusApp(cloudFactory: (model, key) {
+    await tester.pumpWidget(CorvusApp(cloudFactory: (provider, model, key) {
+      expect(provider, CloudProvider.openai);
       expect(model, 'fixture-model');
       expect(key, 'fixture-key');
       calls++;

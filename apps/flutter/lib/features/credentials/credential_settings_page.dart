@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../chat/local_protocol.dart';
+import '../chat/local_engine.dart';
+import '../chat/provider_picker.dart';
 import 'credential_repository.dart';
 
 class CredentialSettingsPage extends StatefulWidget {
@@ -17,6 +19,7 @@ class CredentialSettingsPage extends StatefulWidget {
 class _CredentialSettingsState extends State<CredentialSettingsPage> {
   final _key = TextEditingController();
   bool _busy = false;
+  CloudProvider _provider = CloudProvider.openai;
   bool? _success;
 
   @override
@@ -41,17 +44,20 @@ class _CredentialSettingsState extends State<CredentialSettingsPage> {
   Future<void> _save() async {
     final key = _key.text;
     if (!validApiKey(key)) return;
+    final provider = _provider;
     _key.clear();
-    await _operate(() => widget.repository.saveOpenAi(key));
+    await _operate(() => widget.repository.save(provider, key));
   }
 
   Future<void> _delete() async {
     final strings = AppLocalizations.of(context)!;
+    final provider = _provider;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(strings.vaultDelete),
-        content: Text(strings.vaultDeleteDetail),
+        content: Text(provider == CloudProvider.openai
+            ? strings.vaultDeleteDetail : strings.mistralVaultDeleteDetail),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false),
               child: Text(strings.close)),
@@ -62,7 +68,7 @@ class _CredentialSettingsState extends State<CredentialSettingsPage> {
     );
     if (!mounted || confirmed != true) return;
     _key.clear();
-    await _operate(widget.repository.deleteOpenAi);
+    await _operate(() => widget.repository.delete(provider));
   }
 
   @override
@@ -77,16 +83,25 @@ class _CredentialSettingsState extends State<CredentialSettingsPage> {
             padding: const EdgeInsets.all(24),
             children: [
               Text(strings.vaultDetail),
+              ProviderPicker(
+                provider: _provider,
+                onChanged: _busy ? null : (provider) => setState(() {
+                  _provider = provider;
+                  _key.clear();
+                  _success = null;
+                }),
+              ),
               const SizedBox(height: 16),
               TextField(
-                key: const Key('vault-openai-key'),
+                key: Key('vault-${_provider.name}-key'),
                 controller: _key,
                 obscureText: true,
                 autocorrect: false,
                 enableSuggestions: false,
                 maxLength: 4096,
                 enabled: !_busy,
-                decoration: InputDecoration(labelText: strings.vaultKey),
+                decoration: InputDecoration(labelText: _provider == CloudProvider.openai
+                    ? strings.vaultKey : strings.mistralVaultKey),
                 onChanged: (_) => setState(() {}),
               ),
               FilledButton(

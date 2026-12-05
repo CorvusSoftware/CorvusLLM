@@ -52,7 +52,7 @@ Future<bool?> showModelStatusSheet(
             if (!cloudSelected && localModelId != null)
               SelectableText(localModelId),
             const SizedBox(height: 8),
-            Text(cloudSelected ? strings.cloudConsentDetail : configured ? strings.localDetail : strings.modelDetail),
+            Text(cloudSelected ? strings.cloudProviderDetail : configured ? strings.localDetail : strings.modelDetail),
             const SizedBox(height: 16),
             if (canManage)
               ListTile(

@@ -27,18 +27,21 @@ class FixtureCredentials implements CredentialRepository {
   final engine = FixtureEngine();
 
   @override
-  Future<void> saveOpenAi(String value) async {
+  Future<void> save(CloudProvider provider, String value) async {
+    expect(provider, CloudProvider.openai);
     key = value;
   }
 
   @override
-  Future<void> deleteOpenAi() async {
+  Future<void> delete(CloudProvider provider) async {
+    expect(provider, CloudProvider.openai);
     deletions++;
     key = null;
   }
 
   @override
-  ChatEngine authorizeOpenAi(String model) {
+  ChatEngine authorize(CloudProvider provider, String model) {
+    expect(provider, CloudProvider.openai);
     expect(model, 'fixture-model');
     authorizations++;
     return engine;
@@ -48,7 +51,7 @@ class FixtureCredentials implements CredentialRepository {
 Future<void> chooseCloud(WidgetTester tester) async {
   await tester.tap(find.text('CorvusLLM'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text('Cloud · OpenAI API'));
+  await tester.tap(find.text('Cloud · API'));
   await tester.pumpAndSettle();
 }
 
@@ -94,7 +97,7 @@ void main() {
     final credentials = FixtureCredentials();
     await tester.pumpWidget(CorvusApp(
       credentials: credentials,
-      cloudFactory: (_, __) => throw StateError('Inline path unexpected'),
+      cloudFactory: (_, __, ___) => throw StateError('Inline path unexpected'),
     ));
     await tester.pumpAndSettle();
     await chooseCloud(tester);
