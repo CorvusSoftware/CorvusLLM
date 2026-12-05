@@ -3,12 +3,13 @@
 use std::io::{self, BufWriter, Write};
 use std::process::ExitCode;
 
-use corvus_bridge::cloud::{read_cloud_request, CloudRequest};
+use corvus_bridge::cloud::{read_cloud_request_with_vault, CloudRequest};
 use corvus_bridge::{write_event, Event};
 use corvus_chat::{ChatError, Conversation, Failure, StreamEvent, TurnStatus};
 use corvus_domain::model::{Capability, ExecutionLocation, Model};
 use corvus_providers::openai::PreparedRequest;
 use corvus_router::{ExecutionMode, RoutingRequest};
+use corvus_security::{CredentialVault, Provider, SystemVault};
 
 fn generate(request: &CloudRequest, output: &mut impl Write) -> Event<'static> {
     let model_id = format!("openai:{}", request.model());
@@ -52,7 +53,7 @@ fn generate(request: &CloudRequest, output: &mut impl Write) -> Event<'static> {
 fn main() -> ExitCode {
     let mut output = BufWriter::new(io::stdout());
     let terminal = if std::env::args_os().len() == 1 {
-        match read_cloud_request(io::stdin().lock()) {
+        match read_cloud_request_with_vault(io::stdin().lock(), || SystemVault.load(Provider::OpenAi)) {
             Ok(request) => generate(&request, &mut output),
             Err(_) => Event::Error,
         }

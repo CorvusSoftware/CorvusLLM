@@ -14,6 +14,7 @@ native = ["corvus-llama/native"]
 corvus-chat = { path = "../chat" }
 corvus-domain = { path = "../domain" }
 corvus-router = { path = "../router" }
+corvus-security = { path = "../security" }
 corvus-providers = { path = "../providers" }
 corvus-memory = { path = "../memory" }
 corvus-catalog = { path = "../catalog" }
@@ -41,6 +42,10 @@ required-features = ["native"]
 [[bin]]
 name = "corvus-catalog"
 path = "src/bin/catalog.rs"
+
+[[bin]]
+name = "corvus-credentials"
+path = "src/bin/credentials.rs"
 
 [lints]
 workspace = true
