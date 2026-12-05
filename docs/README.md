@@ -1,6 +1,6 @@
 # Documentation CorvusLLM
 
-État : fondation Rust et interface Flutter fusionnées ; moteur de conversation fusionné ; premier adaptateur API fusionné ; moteur natif GGUF fusionné ; pont Rust/C++ fusionné ; liaison Flutter locale fusionnée ; liaison API Flutter fusionnée ; stockage SQLite fusionné ; historique Flutter fusionné ; catalogue partagé et import GGUF fusionnés ; persistance du catalogue fusionnée ; vérification native GGUF fusionnée ; gestionnaire de modèles Flutter fusionné ; coffre système des clés fusionné ; Mistral AI en revue. Ce répertoire est la source de vérité documentaire ; les manifests et le code restent les preuves de l'état réel.
+État : fondation Rust et interface Flutter fusionnées ; moteur de conversation fusionné ; premier adaptateur API fusionné ; moteur natif GGUF fusionné ; pont Rust/C++ fusionné ; liaison Flutter locale fusionnée ; liaison API Flutter fusionnée ; stockage SQLite fusionné ; historique Flutter fusionné ; catalogue partagé et import GGUF fusionnés ; persistance du catalogue fusionnée ; vérification native GGUF fusionnée ; gestionnaire de modèles Flutter fusionné ; coffre système des clés fusionné ; Mistral AI fusionné ; Anthropic Claude en revue. Ce répertoire est la source de vérité documentaire ; les manifests et le code restent les preuves de l'état réel.
 
 ## Index
 - [Vision et expérience utilisateur](product/VISION.md)
@@ -29,6 +29,7 @@
 - [Gestionnaire de modèles Flutter](development/FLUTTER_MODEL_MANAGER.md)
 - [Coffre système des clés](development/SYSTEM_CREDENTIAL_VAULT.md)
 - [Fournisseur Mistral AI](development/MISTRAL_PROVIDER.md)
+- [Fournisseur Anthropic Claude](development/ANTHROPIC_PROVIDER.md)
 - [Décision coffre système](architecture/decisions/0003-system-credential-vault.md)
 - [Décision pont local](architecture/decisions/0002-local-process-bridge.md)
 - [Qualité, refactorisation et tests](development/QUALITY.md)

@@ -1,3 +1,3 @@
-# Fournisseur Mistral AI
+# Fournisseur Anthropic Claude
 
-DEEP : deuxième destination fixe, profil Chat Completions distinct, séparation de clés et confirmation par message. P0 : contrat HTTP loopback, préfixes croisés, validation avant accès coffre, séparation dans le coffre réel, widget changement de fournisseur ; P1 CI Rust/native/Flutter. Aucun appel public, dépendance nouvelle ou catalogue distant. Revue indépendante requise.
+DEEP : endpoint fixe Messages API, profil auth et corps spécifique, machine d'état SSE texte, coffre séparé, consentement EN/FR. P0 HTTP loopback, flux incomplet et invalide, limite, refus Local/croisé, consentement avant coffre, test coffre isolé et widget. P1 CI Rust/native/Flutter. Aucun appel public ni dépendance nouvelle. Revue indépendante requise.
