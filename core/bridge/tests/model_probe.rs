@@ -5,7 +5,7 @@
 use std::fs::{self, DirBuilder};
 use std::os::unix::fs::{DirBuilderExt, PermissionsExt};
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use corvus_bridge::model_probe::{verify_registered_local, ProbeError, PROBE_CONTEXT_TOKENS};
@@ -64,8 +64,9 @@ impl Fixture {
         record
     }
 
-    fn probe_process(&self, id: &str) -> Value {
-        let result = Command::new(env!("CARGO_BIN_EXE_corvus-probe"))
+    fn probe_command(&self, id: &str) -> Command {
+        let mut command = Command::new(env!("CARGO_BIN_EXE_corvus-probe"));
+        command
             .env_clear()
             .env(
                 "LD_LIBRARY_PATH",
@@ -73,9 +74,12 @@ impl Fixture {
             )
             .arg(self.database())
             .arg(self.managed())
-            .arg(id)
-            .output()
-            .unwrap();
+            .arg(id);
+        command
+    }
+
+    fn probe_process(&self, id: &str) -> Value {
+        let result = self.probe_command(id).output().unwrap();
         assert!(result.status.success());
         assert!(result.stderr.is_empty());
         serde_json::from_slice(&result.stdout).unwrap()
@@ -164,10 +168,22 @@ fn valid_checksum_without_loadable_weights_is_not_compatibility() {
         &source,
         "3a6b887d5a342f16fbfd81b58aa7f01eb23550e665aaf72f7eb368948738b7df",
     );
+    // The pinned GGUF parser writes malformed-file diagnostics directly
+    // to stderr, bypassing llama_log_set. Production launchers must discard
+    // that untrusted stream, not display or persist it.
+    let result = fixture
+        .probe_command(&record.id())
+        .stderr(Stdio::null())
+        .output()
+        .unwrap();
+    assert!(result.status.success());
     assert_eq!(
-        fixture.probe_process(&record.id()),
+        serde_json::from_slice::<Value>(&result.stdout).unwrap(),
         json!({"v":1,"ok":false,"error":"native"})
     );
+    let store = CatalogStore::open(&fixture.database()).unwrap();
+    assert_eq!(store.list().unwrap(), [record]);
+    assert_eq!(store.preferred().unwrap(), None);
 }
 
 #[test]
