@@ -15,7 +15,11 @@ use corvus_router::{ExecutionMode, RoutingRequest};
 const MODEL_ID: &str = "gguf:configured";
 const CONTEXT_TOKENS: u32 = 512;
 
-fn generate_configured(path: &Path, prompt: &str, output: &mut (impl Write + Send)) -> Event<'static> {
+fn generate_configured(
+    path: &Path,
+    prompt: &str,
+    output: &mut (impl Write + Send),
+) -> Event<'static> {
     let Ok(local) = LocalModel::new(MODEL_ID, path) else {
         return Event::Error;
     };
@@ -48,7 +52,8 @@ fn generate(
         threads: 2,
     };
     let mut conversation = Conversation::new();
-    let Ok(generation) = conversation.start(prompt, std::slice::from_ref(model), &permission) else {
+    let Ok(generation) = conversation.start(prompt, std::slice::from_ref(model), &permission)
+    else {
         return Event::Error;
     };
     let Ok(prepared) = PreparedLocal::new(&conversation, &generation, &permission, local, options)
@@ -90,16 +95,30 @@ fn main() -> ExitCode {
     let mut arguments = std::env::args_os().skip(1);
     let mut output = BufWriter::new(io::stdout());
     let terminal = match read_prompt(io::stdin().lock()) {
-        Ok(prompt) => match (arguments.next(), arguments.next(), arguments.next(), arguments.next(), arguments.next()) {
-            (Some(path), None, None, None, None) =>
-                generate_configured(Path::new(&path), &prompt, &mut output),
+        Ok(prompt) => match (
+            arguments.next(),
+            arguments.next(),
+            arguments.next(),
+            arguments.next(),
+            arguments.next(),
+        ) {
+            (Some(path), None, None, None, None) => {
+                generate_configured(Path::new(&path), &prompt, &mut output)
+            }
             (Some(flag), Some(database), Some(directory), Some(id), None)
-                if flag == "--registered" => match id.to_str() {
+                if flag == "--registered" =>
+            {
+                match id.to_str() {
                     Some(id) if id.len() <= 135 => generate_registered(
-                        Path::new(&database), Path::new(&directory), id, &prompt, &mut output,
+                        Path::new(&database),
+                        Path::new(&directory),
+                        id,
+                        &prompt,
+                        &mut output,
                     ),
                     _ => Event::Error,
-                },
+                }
+            }
             _ => Event::Error,
         },
         Err(_) => Event::Error,

@@ -31,3 +31,5 @@ Deux tests Rust de contrat, un test Dart de bout en bout avec trois processus r�
 ## Limites
 
 Pas encore de picker natif, téléchargement, renommage, oubli depuis l'UI, catalogue distant, clé persistante, mode Auto ni packaging Android/iOS. Double chargement natif par génération (probe puis inférence) et relecture intégrale du GGUF : coût réel à mesurer ; limite stricte de mémoire OS et sandbox manquantes. La base et le répertoire doivent être fiables et stables ; checksum ne garantit ni origine ni licence ni sécurité. Préférence sans statut de disponibilité persistant. Companion et Work réutiliseront le même service Rust lorsqu'ils auront un runtime ; seuls les envois Chat sont branchés à ce stade.
+
+Le premier run 47461420564 valide le lockfile et la taille des sources, puis signale des écarts rustfmt. Les corrections ci-dessous reprennent les diffs exacts de rustfmt ; nouvelle CI à confirmer.
