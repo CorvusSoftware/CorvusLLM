@@ -4,16 +4,18 @@ import 'package:flutter/material.dart';
 
 import '../features/chat/local_engine.dart';
 import '../features/history/history_repository.dart';
+import '../features/models/model_repository.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'shell.dart';
 import 'theme.dart';
 
 class CorvusApp extends StatefulWidget {
-  const CorvusApp({super.key, this.engine, this.cloudFactory, this.historyRepository});
+  const CorvusApp({super.key, this.engine, this.cloudFactory, this.historyRepository, this.modelRepository});
 
   final LocalEngine? engine;
   final CloudEngineFactory? cloudFactory;
   final HistoryRepository? historyRepository;
+  final ModelRepository? modelRepository;
 
   @override
   State<CorvusApp> createState() => _CorvusAppState();
@@ -45,6 +47,7 @@ class _CorvusAppState extends State<CorvusApp> {
         engine: widget.engine,
         cloudFactory: widget.cloudFactory,
         historyRepository: widget.historyRepository,
+        modelRepository: widget.modelRepository,
         locale: _locale,
         themeMode: _themeMode,
         onLocaleChanged: (locale) => setState(() => _locale = locale),

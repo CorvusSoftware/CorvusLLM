@@ -38,5 +38,9 @@ name = "corvus-probe"
 path = "src/bin/probe.rs"
 required-features = ["native"]
 
+[[bin]]
+name = "corvus-catalog"
+path = "src/bin/catalog.rs"
+
 [lints]
 workspace = true

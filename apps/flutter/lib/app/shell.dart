@@ -8,6 +8,8 @@ import '../features/chat/local_engine.dart';
 import '../features/chat/model_status_sheet.dart';
 import '../features/history/history_dialog.dart';
 import '../features/history/history_repository.dart';
+import '../features/models/model_manager_page.dart';
+import '../features/models/model_repository.dart';
 import '../features/settings/settings_page.dart';
 import '../features/workspaces/workspace_page.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -20,6 +22,7 @@ class CorvusShell extends StatefulWidget {
     required this.engine,
     this.cloudFactory,
     this.historyRepository,
+    this.modelRepository,
     required this.locale,
     required this.themeMode,
     required this.onLocaleChanged,
@@ -29,6 +32,7 @@ class CorvusShell extends StatefulWidget {
   final LocalEngine? engine;
   final CloudEngineFactory? cloudFactory;
   final HistoryRepository? historyRepository;
+  final ModelRepository? modelRepository;
   final Locale? locale;
   final ThemeMode themeMode;
   final ValueChanged<Locale?> onLocaleChanged;
@@ -61,6 +65,26 @@ class _CorvusShellState extends State<CorvusShell> {
     setState(() => _destination = Destination.chat);
   }
 
+  Future<void> _models() async {
+    final Object? identity = _session.engine;
+    final manage = await showModelStatusSheet(
+      context,
+      configured: _session.engine != null,
+      localModelId: identity is IdentifiedEngine ? identity.modelId : null,
+      cloudAvailable: _session.cloudAvailable,
+      cloudSelected: _session.cloudSelected,
+      onSelection: _session.busy ? null : _session.selectCloud,
+      canManage: !_session.busy && widget.modelRepository != null,
+    );
+    final repository = widget.modelRepository;
+    if (!mounted || manage != true || repository == null || _session.busy) return;
+    final engine = await Navigator.of(context).push<LocalEngine>(
+      MaterialPageRoute(builder: (_) => ModelManagerPage(repository: repository)),
+    );
+    if (!mounted || engine == null || _session.busy) return;
+    _session.selectLocalEngine(engine);
+  }
+
   void _newChat() {
     _session.reset();
     _draft.clear();
@@ -89,13 +113,7 @@ class _CorvusShellState extends State<CorvusShell> {
       appBar: AppBar(
         title: isChat
             ? TextButton(
-                onPressed: () => showModelStatusSheet(
-                  context,
-                  configured: widget.engine != null,
-                  cloudAvailable: _session.cloudAvailable,
-                  cloudSelected: _session.cloudSelected,
-                  onSelection: _session.busy ? null : _session.selectCloud,
-                ),
+                onPressed: _models,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

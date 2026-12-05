@@ -4,15 +4,17 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 
-Future<void> showModelStatusSheet(
+Future<bool?> showModelStatusSheet(
   BuildContext context, {
   required bool configured,
   bool cloudAvailable = false,
   bool cloudSelected = false,
   ValueChanged<bool>? onSelection,
+  bool canManage = false,
+  String? localModelId,
 }) {
   final strings = AppLocalizations.of(context)!;
-  return showModalBottomSheet<void>(
+  return showModalBottomSheet<bool>(
     context: context,
     showDragHandle: true,
     builder: (context) => SafeArea(
@@ -47,9 +49,17 @@ Future<void> showModelStatusSheet(
               ),
             ],
             Text(cloudSelected ? strings.cloudConfigured : configured ? strings.localConfigured : strings.noModel),
+            if (!cloudSelected && localModelId != null)
+              SelectableText(localModelId),
             const SizedBox(height: 8),
             Text(cloudSelected ? strings.cloudConsentDetail : configured ? strings.localDetail : strings.modelDetail),
             const SizedBox(height: 16),
+            if (canManage)
+              ListTile(
+                leading: const Icon(Icons.storage),
+                title: Text(strings.modelManager),
+                onTap: () => Navigator.of(context).pop(true),
+              ),
             Align(
               alignment: AlignmentDirectional.centerEnd,
               child: TextButton(

@@ -37,9 +37,17 @@ class ChatTurn {
 
 /// Presentation state only; Rust owns routing and generation.
 class ChatSession extends ChangeNotifier {
-  ChatSession(this.engine, {this.cloudAvailable = false});
+  ChatSession(LocalEngine? engine, {this.cloudAvailable = false}) : _engine = engine;
 
-  final LocalEngine? engine;
+  LocalEngine? _engine;
+  LocalEngine? get engine => _engine;
+
+  void selectLocalEngine(LocalEngine engine) {
+    if (busy) return;
+    _engine = engine;
+    _cloudSelected = false;
+    notifyListeners();
+  }
   final bool cloudAvailable;
   bool _cloudSelected = false;
 

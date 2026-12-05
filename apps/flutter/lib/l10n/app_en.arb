@@ -48,5 +48,18 @@
   "historyDelete": "Delete saved copy",
   "historyDeleteWarning": "Delete this local archive? Any open conversation stays in memory. Physical erasure is not guaranteed.",
   "historyBusy": "Stop the generation before opening history.",
-  "historyInterrupted": "Generation interrupted"
+  "historyInterrupted": "Generation interrupted",
+  "modelManager": "Manage models",
+  "modelManagerDetail": "Local GGUF registrations. Verification is required before selection and each generation. No cloud fallback.",
+  "modelImport": "Import GGUF",
+  "modelImportDetail": "Use a trusted local file and its independently obtained SHA-256 checksum. Import copies the weights. Untrusted models are not isolated in this prototype.",
+  "modelPath": "Absolute GGUF path",
+  "modelChecksum": "Expected SHA-256",
+  "modelLicense": "License reference",
+  "modelRefresh": "Refresh list",
+  "modelOperationError": "Model operation failed. Refresh to check the registry.",
+  "modelEmpty": "No registered local models",
+  "modelPreferred": "Saved preference · verification required",
+  "modelUnverified": "Verification required",
+  "modelVerifySelect": "Verify and select"
 }

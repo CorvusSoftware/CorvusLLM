@@ -7,6 +7,8 @@ use std::io::{self, Read, Write};
 use corvus_chat::MAX_INPUT_BYTES;
 use serde_json::json;
 
+#[cfg(unix)]
+pub mod catalog_protocol;
 pub mod cloud;
 pub mod history;
 #[cfg(feature = "native")]

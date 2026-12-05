@@ -27,3 +27,5 @@ Voir [catalogue et import](../development/MODEL_CATALOG.md) : copie bornée, che
 La [persistance du catalogue](../development/CATALOG_PERSISTENCE.md) en revue ne restaure aucune autorisation ni vérification antérieure. Revalidation SHA-256 des poids locaux, répertoire de confiance, base privée non chiffrée, aucun champ de credential. Le digest ne suffit pas à établir la compatibilité ou la sécurité d'un modèle.
 
 La [vérification native GGUF](../development/GGUF_COMPATIBILITY.md) ne manipule aucun message utilisateur et n'accorde aucune permission distante. Elle exige une inscription locale et un contrôle d'intégrité avant le chargement ; l'absence de sandbox et de limites mémoire OS reste une restriction importante.
+
+Le [gestionnaire Flutter](../development/FLUTTER_MODEL_MANAGER.md) en revue vérifie les inscriptions locales avant sélection et avant chaque génération. Pas de fallback cloud, pas d'autorisation persistée, chemins de configuration de confiance et stderr non fiable ignoré. Le chargement de poids non fiables reste interdit hors isolation adéquate ; sandbox et limites mémoire OS ouvertes.
