@@ -82,6 +82,7 @@ pub fn read_cloud_request_with_vault(
         || !model
             .bytes()
             .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':'))
+        || (provider == Provider::Gemini && !corvus_providers::valid_gemini_model(&model))
         || prompt.trim().is_empty()
         || prompt.len() > MAX_INPUT_BYTES
     {

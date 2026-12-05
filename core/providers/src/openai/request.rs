@@ -12,6 +12,7 @@ pub(super) enum ChatApi {
     OpenAi,
     Mistral,
     Anthropic,
+    Gemini,
 }
 
 impl ChatApi {
@@ -20,14 +21,16 @@ impl ChatApi {
             Self::OpenAi => "openai:",
             Self::Mistral => "mistral:",
             Self::Anthropic => "anthropic:",
+            Self::Gemini => "gemini:",
         }
     }
 
-    fn endpoint(self) -> &'static str {
+    fn endpoint(self, model: &str) -> String {
         match self {
-            Self::OpenAi => "https://api.openai.com/v1/chat/completions",
-            Self::Mistral => "https://api.mistral.ai/v1/chat/completions",
-            Self::Anthropic => "https://api.anthropic.com/v1/messages",
+            Self::OpenAi => "https://api.openai.com/v1/chat/completions".into(),
+            Self::Mistral => "https://api.mistral.ai/v1/chat/completions".into(),
+            Self::Anthropic => "https://api.anthropic.com/v1/messages".into(),
+            Self::Gemini => format!("https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse"),
         }
     }
 }
@@ -66,6 +69,14 @@ impl PreparedRequest {
         Self::prepare(ChatApi::Anthropic, conversation, generation, permission)
     }
 
+    pub fn new_gemini(
+        conversation: &Conversation,
+        generation: &Generation,
+        permission: &RoutingRequest<'_>,
+    ) -> Result<Self, ProviderError> {
+        Self::prepare(ChatApi::Gemini, conversation, generation, permission)
+    }
+
     fn prepare(
         api: ChatApi,
         conversation: &Conversation,
@@ -87,7 +98,10 @@ impl PreparedRequest {
         let model = turn
             .model_id()
             .strip_prefix(api.prefix())
-            .filter(|id| valid_model_id(id))
+            .filter(|id| match api {
+                ChatApi::Gemini => crate::valid_gemini_model(id),
+                _ => valid_model_id(id),
+            })
             .ok_or(ProviderError::UnsupportedModel)?;
         Ok(Self {
             api,
@@ -104,8 +118,8 @@ impl PreparedRequest {
         api_key: &str,
         emit: impl FnMut(&Generation, StreamEvent<'_>) -> Result<(), ChatError>,
     ) -> Result<(), ProviderError> {
-        let endpoint = self.api.endpoint();
-        self.execute_to(endpoint, true, api_key, emit)
+        let endpoint = self.api.endpoint(&self.model);
+        self.execute_to(&endpoint, true, api_key, emit)
     }
 
     pub(super) fn execute_to(

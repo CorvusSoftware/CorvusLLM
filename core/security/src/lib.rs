@@ -10,6 +10,7 @@ pub enum Provider {
     OpenAi,
     Mistral,
     Anthropic,
+    Gemini,
 }
 
 impl Provider {
@@ -18,6 +19,7 @@ impl Provider {
             "openai" => Some(Self::OpenAi),
             "mistral" => Some(Self::Mistral),
             "anthropic" => Some(Self::Anthropic),
+            "gemini" => Some(Self::Gemini),
             _ => None,
         }
     }
@@ -27,6 +29,7 @@ impl Provider {
             Self::OpenAi => "openai",
             Self::Mistral => "mistral",
             Self::Anthropic => "anthropic",
+            Self::Gemini => "gemini",
         }
     }
 }
@@ -86,6 +89,8 @@ mod tests {
         assert_eq!(Provider::Mistral.id(), "mistral");
         assert_eq!(Provider::parse("anthropic"), Some(Provider::Anthropic));
         assert_eq!(Provider::Anthropic.id(), "anthropic");
+        assert_eq!(Provider::parse("gemini"), Some(Provider::Gemini));
+        assert_eq!(Provider::Gemini.id(), "gemini");
         assert_eq!(Provider::parse("other"), None);
         assert!(valid_api_key("fixture-key"));
         for key in ["", "with space", "bad\nkey", "世界"] {
