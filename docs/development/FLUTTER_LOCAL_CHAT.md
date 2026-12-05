@@ -36,3 +36,5 @@ Les runs [push 47369285084](https://github.com/CorvusSoftware/CorvusLLM/actions/
 
 ## Preuves et évolution
 Les runs [push 47374003277](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47374003277) et [PR 47374017200](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47374017200) sont verts sur 24e24b4. Les deux tests de widgets ont été corrigés sans retirer leurs assertions ; génération GGUF et annulation réelles réussies. Le [pont API Flutter](FLUTTER_API_CHAT.md) réutilise le transport et reste en revue. Les limitations mobiles et de sécurité restent ouvertes.
+
+Le [gestionnaire de modèles](FLUTTER_MODEL_MANAGER.md) en revue ajoute une sélection enregistrée avec revalidation et identifiant exact ; le chemin historique reste un mode de développement.

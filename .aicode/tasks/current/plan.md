@@ -1,3 +1,3 @@
-# Vérification native GGUF
+# Gestionnaire de modèles Flutter
 
-DEEP : intégrité, chargement natif, sélection et disponibilité éphémère. Réutiliser CatalogStore, restauration vérifiée, PreparedLocal et routeur ; essai synthétique CPU 512 contexte, 8 tokens, deux threads. Processus JSON v1, aucun réseau. P0 réelle fixture, échec chargeable, refus distant/absent et intégrité ; P1 CI workspace/native/Flutter. Aucun sélecteur UI ni changement ABI. Lockfile Cargo puis revue.
+DEEP : import, registre privé, probe natif, sélection et génération locale exacte. Conserver mode développeur, aucun fallback ni permission persistée. Protocole autonome JSON, interface minimaliste EN/FR. P0 contrat Rust, échec sélection, import réel/réouverture/probe/génération/refus poids absent ; P1 CI existante avec reconstruction standalone après natif. Aucun nouveau crate externe. Revue indépendante requise, pas de SDK locaux.
