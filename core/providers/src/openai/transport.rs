@@ -10,7 +10,7 @@ use serde_json::{json, Value};
 
 use super::request::ChatApi;
 use super::{protocol, PreparedRequest};
-use crate::{anthropic, deepseek, gemini, sse::check, ProviderError};
+use crate::{anthropic, deepseek, gemini, sse::check, xai, ProviderError};
 
 const MAX_COMPLETION_TOKENS: u32 = 1024;
 const IO_TIMEOUT: Duration = Duration::from_secs(30);
@@ -107,6 +107,7 @@ fn body(request: &PreparedRequest) -> Value {
             body["tool_choice"] = json!("none");
         }
         ChatApi::DeepSeek => deepseek::apply_text_options(&mut body, MAX_COMPLETION_TOKENS),
+        ChatApi::Xai => xai::apply_text_options(&mut body, MAX_COMPLETION_TOKENS),
         ChatApi::Gemini => {
             return json!({
                 "contents": [{"role": "user", "parts": [{"text": request.user}]}],

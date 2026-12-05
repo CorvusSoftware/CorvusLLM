@@ -1,6 +1,6 @@
 # Cinquième fournisseur : DeepSeek
 
-Incrément en revue, prototype Linux. Sélection explicite dans Chat (FR/EN) et clé ponctuelle ou compte `deepseek` du coffre. Seul le message autorisé est transmis, sans historique. Changer de fournisseur efface modèle, clé saisie et choix du coffre. Aucun envoi en mode Local ni repli silencieux.
+Incrément fusionné (PR #20), prototype Linux. Sélection explicite dans Chat (FR/EN) et clé ponctuelle ou compte `deepseek` du coffre. Seul le message autorisé est transmis, sans historique. Changer de fournisseur efface modèle, clé saisie et choix du coffre. Aucun envoi en mode Local ni repli silencieux.
 
 ## Contrat
 - Le profil DeepSeek est dans `core/providers/src/deepseek.rs` ; il partage le transport et le parseur Chat Completions avec les fournisseurs compatibles.

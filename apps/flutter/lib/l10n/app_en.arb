@@ -88,5 +88,9 @@
   "providerDeepSeek": "DeepSeek",
   "deepseekConsentDetail": "Send this message to api.deepseek.com to generate a response.",
   "deepseekVaultKey": "DeepSeek API key",
-  "deepseekVaultDeleteDetail": "Delete the saved DeepSeek API key?"
+  "deepseekVaultDeleteDetail": "Delete the saved DeepSeek API key?",
+  "providerXai": "xAI",
+  "xaiConsentDetail": "Send this message to api.x.ai to generate a response.",
+  "xaiVaultKey": "xAI API key",
+  "xaiVaultDeleteDetail": "Delete the saved xAI API key?"
 }

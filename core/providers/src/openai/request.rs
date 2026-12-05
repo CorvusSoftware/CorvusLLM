@@ -5,7 +5,7 @@ use corvus_domain::model::{Capability, ExecutionLocation};
 use corvus_router::{ExecutionMode, RoutingRequest};
 
 use super::transport;
-use crate::{deepseek, ProviderError};
+use crate::{deepseek, xai, ProviderError};
 
 #[derive(Clone, Copy)]
 pub(super) enum ChatApi {
@@ -14,6 +14,7 @@ pub(super) enum ChatApi {
     Anthropic,
     Gemini,
     DeepSeek,
+    Xai,
 }
 
 impl ChatApi {
@@ -24,6 +25,7 @@ impl ChatApi {
             Self::Anthropic => "anthropic:",
             Self::Gemini => "gemini:",
             Self::DeepSeek => deepseek::MODEL_PREFIX,
+            Self::Xai => xai::MODEL_PREFIX,
         }
     }
 
@@ -32,6 +34,7 @@ impl ChatApi {
             Self::OpenAi => "https://api.openai.com/v1/chat/completions".into(),
             Self::Mistral => "https://api.mistral.ai/v1/chat/completions".into(),
             Self::DeepSeek => deepseek::ENDPOINT.into(),
+            Self::Xai => xai::ENDPOINT.into(),
             Self::Anthropic => "https://api.anthropic.com/v1/messages".into(),
             Self::Gemini => format!("https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse"),
         }
@@ -86,6 +89,14 @@ impl PreparedRequest {
         permission: &RoutingRequest<'_>,
     ) -> Result<Self, ProviderError> {
         Self::prepare(ChatApi::DeepSeek, conversation, generation, permission)
+    }
+
+    pub fn new_xai(
+        conversation: &Conversation,
+        generation: &Generation,
+        permission: &RoutingRequest<'_>,
+    ) -> Result<Self, ProviderError> {
+        Self::prepare(ChatApi::Xai, conversation, generation, permission)
     }
 
     fn prepare(
