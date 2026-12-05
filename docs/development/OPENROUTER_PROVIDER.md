@@ -1,6 +1,6 @@
 # Septième fournisseur : OpenRouter
 
-Incrément en revue, prototype Linux. Chat propose OpenRouter en français et en anglais, avec une clé ponctuelle ou un compte `openrouter` distinct dans le coffre système. Le consentement indique que le message part vers openrouter.ai et vers le fournisseur qu’OpenRouter sélectionne. Seul le message autorisé est transmis, sans historique. Changer de fournisseur efface le modèle, la clé saisie et le choix du coffre. Aucun envoi en mode Local.
+Incrément fusionné ([PR #22](https://github.com/CorvusSoftware/CorvusLLM/pull/22)), prototype Linux. Chat propose OpenRouter en français et en anglais, avec une clé ponctuelle ou un compte `openrouter` distinct dans le coffre système. Le consentement indique que le message part vers openrouter.ai et vers le fournisseur qu’OpenRouter sélectionne. Seul le message autorisé est transmis, sans historique. Changer de fournisseur efface le modèle, la clé saisie et le choix du coffre. Aucun envoi en mode Local.
 
 ## Contrat
 
@@ -10,6 +10,8 @@ Incrément en revue, prototype Linux. Chat propose OpenRouter en français et en
 - Une trame finale d’usage sans texte peut suivre la fin du texte, avant `[DONE]`. Les métriques ne sont pas exploitées. Une erreur SSE, y compris sur HTTP 200, échoue sans exposer le diagnostic brut du serveur.
 
 ## Validation et limites
+
+La [CI de la PR #22](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47519334454) a validé le coffre isolé Linux, l’analyse Flutter et les tests de widgets.
 
 Les tests utilisent des clés fictives : requête HTTP sur boucle locale, refus avant consentement et accès au coffre, contrôle du flux et des erreurs, test du coffre Linux et dialogue Flutter. Aucun appel authentifié à l’API publique, aucun frais, pas de découverte des modèles, pas de pièces jointes, pas d’outils ni de packaging mobile validé ici.
 
