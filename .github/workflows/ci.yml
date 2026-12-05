@@ -69,7 +69,9 @@ jobs:
           trap 'rm -rf "$vault_dir"' EXIT
           export CORVUS_VAULT_TEST_HOME="$vault_dir"
           # Build before replacing HOME, so the pinned Rust toolchain remains available.
-          cargo test --locked -p corvus-bridge --test credentials --no-run
+          test_executable="$(cargo test --locked -p corvus-bridge --test credentials --no-run --message-format=json | python3 -c 'import json,sys; print(next(m["executable"] for m in map(json.loads,sys.stdin) if m.get("reason")=="compiler-artifact" and m.get("target",{}).get("name")=="credentials" and m.get("executable")))' )"
+          test -x "$test_executable"
+          export CORVUS_VAULT_TEST_EXE="$test_executable"
           timeout 90s dbus-run-session -- bash -c '
             set -euo pipefail
             export HOME="$CORVUS_VAULT_TEST_HOME"
@@ -80,9 +82,7 @@ jobs:
             printf %s fixture-unlock | gnome-keyring-daemon --unlock --components=secrets > /dev/null
             export CORVUS_REQUIRE_VAULT_TEST=1
             # Run only the already compiled test executable in this isolated session.
-            mapfile -t tests < <(find target/debug/deps -maxdepth 1 -type f -executable -name "credentials-*" ! -name "*.d")
-            test "${#tests[@]}" = 1
-            "${tests[0]}" --exact actual_isolated_secret_service_roundtrip --test-threads=1
+            "$CORVUS_VAULT_TEST_EXE" --exact actual_isolated_secret_service_roundtrip --test-threads=1
           '
       - name: Build and test pinned native GGUF engine
         run: |

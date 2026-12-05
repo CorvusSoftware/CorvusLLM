@@ -38,4 +38,6 @@ Les tests unitaires restent près du package selon la convention de son langage 
 
 Dépendances : UI → bridge → services métier → domaine/ports ; adaptateurs implémentent les ports. Les services permanents réutilisent core sans dépendre de l'UI. Éviter les imports transversaux directs et cycles ; tests peuvent dépendre des modules testés, jamais l'inverse. Les nouveaux dossiers sont ajoutés à ce document avec leur responsabilité. Noms exacts vérifiés par outils avant lecture ou modification.
 
-Le [gestionnaire de modèles](../development/FLUTTER_MODEL_MANAGER.md) en revue ajoute `apps/flutter/lib/features/models/` et le protocole de catalogue dans `core/bridge/src/catalog_protocol.rs` ; les services réutilisent core/catalog et core/memory.
+Le [gestionnaire de modèles](../development/FLUTTER_MODEL_MANAGER.md) fusionné ajoute `apps/flutter/lib/features/models/` et le protocole de catalogue dans `core/bridge/src/catalog_protocol.rs` ; les services réutilisent core/catalog et core/memory.
+
+Le [coffre système](../development/SYSTEM_CREDENTIAL_VAULT.md) en revue remplace le marqueur de core/security par un crate Rust ; apps/flutter/lib/features/credentials/ contient la gestion de présentation et features/process/ le transport JSON commun.

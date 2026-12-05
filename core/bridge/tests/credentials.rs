@@ -6,7 +6,9 @@ use std::process::{Command, Stdio};
 
 use corvus_bridge::cloud::read_cloud_request_with_vault;
 use corvus_bridge::credentials::{execute, response};
-use corvus_security::{CredentialVault, Provider, SystemVault, VaultError};
+use corvus_security::{CredentialVault, Provider, VaultError};
+#[cfg(target_os = "linux")]
+use corvus_security::SystemVault;
 use serde_json::{json, Value};
 
 #[derive(Default)]

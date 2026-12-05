@@ -1,3 +1,3 @@
 # Constats
 
-PR #13 fusionnée, runs 47460316837/47460321841 verts. Le processus autonome doit être reconstruit sans native après les tests natifs. Le probe retourne une preuve éphémère, pas une autorisation ; la nouvelle génération depuis inscription refait la vérification et utilise le digest exact. Choix UI explicitement validé, aucun modèle préféré activé automatiquement. Import et inscription distincts, orphelins possibles ; pas de sandbox, mémoire OS ni annulation coopérative.
+PR #14 fusionnée ; CI 47461519165 et 47461538342 vertes. Le consentement par message doit rester distinct de la possession du secret. Secret Service Linux via keyring 3.6.3 sync-secret-service crypto-rust vendored, pas de fallback. Le contrat UI ne retourne aucune clé ; stockage et envoi distincts. Environnement bus Unix explicite seulement ; les binaires non natifs doivent être reconstruits après tests natifs. Pas de sandbox ni de garantie mémoire. Rust/Flutter absents localement.

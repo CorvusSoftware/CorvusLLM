@@ -30,3 +30,5 @@ router / orchestration --> ports (inference, tools, storage)
 Les noms de types, fichiers source et protocoles précis seront établis dans le code et documentés au fur et à mesure ; ne pas les présenter comme existants.
 
 Le catalogue partagé se situe en amont du routeur, sans dépendance de production vers le routeur ou les adapters. La vérification de capacité appartient aux adapters et le runtime doit contrôler l'autorisation à l'exécution. Chat, Companion et Work réutiliseront ce même registre.
+
+Le [coffre système](../development/SYSTEM_CREDENTIAL_VAULT.md) en revue introduit CredentialVault dans core/security ; le processus cloud résout le secret après validation de l'enveloppe. Les UI n'ont pas de lecture de clé ni de permission persistée. Voir [ADR 0003](decisions/0003-system-credential-vault.md).

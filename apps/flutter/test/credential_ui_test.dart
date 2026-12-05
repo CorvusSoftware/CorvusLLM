@@ -27,7 +27,9 @@ class FixtureCredentials implements CredentialRepository {
   final engine = FixtureEngine();
 
   @override
-  Future<void> saveOpenAi(String value) async => key = value;
+  Future<void> saveOpenAi(String value) async {
+    key = value;
+  }
 
   @override
   Future<void> deleteOpenAi() async {
