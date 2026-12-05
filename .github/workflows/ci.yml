@@ -95,6 +95,39 @@ jobs:
           export CORVUS_TEST_GGUF="$RUNNER_TEMP/corvus-native/stories260K.gguf"
           export LD_LIBRARY_PATH="$CORVUS_LLAMA_LIB_DIR"
           cargo test --locked -p corvus-bridge --features native --test model_probe -- --test-threads=1
+      - name: Build and verify standalone history worker
+        run: |
+          set -euo pipefail
+          # Integration tests with the native feature can rebuild other bins.
+          # Restore the history worker without native dependencies before Flutter.
+          readelf -d target/debug/corvus-history
+          cargo build --locked -p corvus-bridge --no-default-features --bin corvus-history
+          readelf -d target/debug/corvus-history
+          python3 - "$GITHUB_WORKSPACE/target/debug/corvus-history" <<'PY'
+          import json
+          import pathlib
+          import subprocess
+          import sys
+          import tempfile
+          with tempfile.TemporaryDirectory() as directory:
+              database = pathlib.Path(directory) / 'history.sqlite3'
+              worker = subprocess.run(
+                  [sys.argv[1], str(database)],
+                  input=b'{"v":1,"op":"list"}',
+                  stdout=subprocess.PIPE,
+                  stderr=subprocess.PIPE,
+                  env={},
+                  timeout=15,
+                  check=False,
+              )
+              if worker.returncode != 0:
+                  raise SystemExit(f'Standalone history worker exited {worker.returncode}')
+              if worker.stderr or json.loads(worker.stdout) != {
+                  'v': 1, 'ok': True, 'result': {'ids': []}
+              }:
+                  raise SystemExit('Standalone history worker protocol mismatch')
+          print('Standalone history worker verified without inherited environment')
+          PY
       - name: Install pinned Flutter SDK
         env:
           FLUTTER_VERSION: '3.29.3'
