@@ -13,6 +13,7 @@ pub enum Provider {
     Gemini,
     DeepSeek,
     Xai,
+    OpenRouter,
 }
 
 impl Provider {
@@ -24,6 +25,7 @@ impl Provider {
             "gemini" => Some(Self::Gemini),
             "deepseek" => Some(Self::DeepSeek),
             "xai" => Some(Self::Xai),
+            "openrouter" => Some(Self::OpenRouter),
             _ => None,
         }
     }
@@ -36,6 +38,7 @@ impl Provider {
             Self::Gemini => "gemini",
             Self::DeepSeek => "deepseek",
             Self::Xai => "xai",
+            Self::OpenRouter => "openrouter",
         }
     }
 }
@@ -101,6 +104,8 @@ mod tests {
         assert_eq!(Provider::DeepSeek.id(), "deepseek");
         assert_eq!(Provider::parse("xai"), Some(Provider::Xai));
         assert_eq!(Provider::Xai.id(), "xai");
+        assert_eq!(Provider::parse("openrouter"), Some(Provider::OpenRouter));
+        assert_eq!(Provider::OpenRouter.id(), "openrouter");
         assert_eq!(Provider::parse("other"), None);
         assert!(valid_api_key("fixture-key"));
         for key in ["", "with space", "bad\nkey", "世界"] {

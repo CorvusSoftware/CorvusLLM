@@ -92,5 +92,9 @@
   "providerXai": "xAI",
   "xaiConsentDetail": "Envoyer ce message à api.x.ai pour générer une réponse.",
   "xaiVaultKey": "Clé API xAI",
-  "xaiVaultDeleteDetail": "Supprimer la clé API xAI enregistrée ?"
+  "xaiVaultDeleteDetail": "Supprimer la clé API xAI enregistrée ?",
+  "providerOpenrouter": "OpenRouter",
+  "openrouterConsentDetail": "Envoyer ce message à openrouter.ai et au fournisseur qu’il sélectionne. Saisis un identifiant éditeur/modèle.",
+  "openrouterVaultKey": "Clé API OpenRouter",
+  "openrouterVaultDeleteDetail": "Supprimer la clé API OpenRouter enregistrée ?"
 }

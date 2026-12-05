@@ -292,3 +292,6 @@ mod deepseek;
 mod gemini;
 mod mistral;
 mod xai;
+
+#[cfg(test)]
+mod openrouter;

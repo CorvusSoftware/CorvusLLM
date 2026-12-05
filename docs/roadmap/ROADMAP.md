@@ -18,8 +18,8 @@ Pas de dates promises. Les cases ne sont cochées qu'après preuve ; un dossier 
 - [ ] Build/test sur Android et iOS ; documenter matériel et modèles compatibles.
 
 ## Phase 2 — Fournisseurs et routeur
-- [ ] Adaptateurs fournisseurs et endpoints personnalisés selon tests (premier adaptateur OpenAI fusionné ; Mistral AI fusionné PR #16 ; Anthropic Claude fusionné PR #17 ; Google Gemini fusionné PR #18 ; [DeepSeek](../development/DEEPSEEK_PROVIDER.md) fusionné PR #20 ; [xAI](../development/XAI_PROVIDER.md) en revue ; OpenRouter prévu).
-- [ ] Modes Local/Cloud/Auto, profils, budget, consentement et motif du routage (première politique pure Rust fusionnée ; sélection Local/Cloud et autorisation par message fusionnées PR #8 ; coffre Linux OpenAI fusionné PR #15 ; extension Mistral fusionnée PR #16 ; Anthropic fusionné PR #17 ; Gemini fusionné PR #18 ; DeepSeek fusionné PR #20 ; xAI en revue ; Auto, autres coffres et budgets restants).
+- [ ] Adaptateurs fournisseurs et endpoints personnalisés selon tests (premier adaptateur OpenAI fusionné ; Mistral AI fusionné PR #16 ; Anthropic Claude fusionné PR #17 ; Google Gemini fusionné PR #18 ; [DeepSeek](../development/DEEPSEEK_PROVIDER.md) fusionné PR #20 ; [xAI](../development/XAI_PROVIDER.md) fusionné PR #21 ; [OpenRouter](../development/OPENROUTER_PROVIDER.md) en revue).
+- [ ] Modes Local/Cloud/Auto, profils, budget, consentement et motif du routage (première politique pure Rust fusionnée ; sélection Local/Cloud et autorisation par message fusionnées PR #8 ; coffre Linux OpenAI fusionné PR #15 ; extension Mistral fusionnée PR #16 ; Anthropic fusionné PR #17 ; Gemini fusionné PR #18 ; DeepSeek fusionné PR #20 ; xAI fusionné PR #21 ; OpenRouter en revue ; Auto, autres coffres et budgets restants).
 - [ ] Gestion catalogue/download/checksum/licence, erreurs, benchmarks (catalogue Rust et import local fusionnés PR #11 ; persistance et préférence fusionnées PR #12 ; essai GGUF fusionné PR #13, gestionnaire Flutter fusionné PR #14 ; téléchargement et catalogue distant restent ouverts).
 - [ ] Projets, fichiers, export/suppression et réglages de confidentialité.
 
