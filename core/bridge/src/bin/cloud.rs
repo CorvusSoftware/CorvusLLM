@@ -39,6 +39,7 @@ fn generate(request: &CloudRequest, output: &mut impl Write) -> Event<'static> {
         Provider::DeepSeek => {
             PreparedRequest::new_deepseek(&conversation, &generation, &permission)
         }
+        Provider::Xai => PreparedRequest::new_xai(&conversation, &generation, &permission),
         Provider::Anthropic => {
             PreparedRequest::new_anthropic(&conversation, &generation, &permission)
         }

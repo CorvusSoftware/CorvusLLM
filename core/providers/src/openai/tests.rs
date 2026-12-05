@@ -291,3 +291,4 @@ mod anthropic;
 mod deepseek;
 mod gemini;
 mod mistral;
+mod xai;

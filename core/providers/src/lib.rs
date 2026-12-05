@@ -7,6 +7,7 @@ mod deepseek;
 mod error;
 mod gemini;
 mod sse;
+mod xai;
 
 pub mod openai;
 
