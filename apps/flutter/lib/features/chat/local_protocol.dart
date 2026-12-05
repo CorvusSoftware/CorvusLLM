@@ -43,7 +43,10 @@ Stream<List<int>> boundWire(Stream<List<int>> source) async* {
   }
 }
 
-bool validCloudModel(String model) {
+bool validCloudModel(String model, {CloudProvider? provider}) {
+  if (provider == CloudProvider.gemini) {
+    return RegExp(r'^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$').hasMatch(model);
+  }
   return model.isNotEmpty &&
       model.length <= 128 &&
       model.codeUnits.every((unit) =>

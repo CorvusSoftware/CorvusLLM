@@ -10,7 +10,7 @@ use serde_json::{json, Value};
 
 use super::request::ChatApi;
 use super::{protocol, PreparedRequest};
-use crate::{anthropic, sse::check, ProviderError};
+use crate::{anthropic, gemini, sse::check, ProviderError};
 
 const MAX_COMPLETION_TOKENS: u32 = 1024;
 const IO_TIMEOUT: Duration = Duration::from_secs(30);
@@ -59,6 +59,7 @@ pub(super) fn send(
     let reader = BufReader::new(response);
     match request.api {
         ChatApi::Anthropic => anthropic::consume(reader, &request.generation, deadline, emit),
+        ChatApi::Gemini => gemini::consume(reader, &request.generation, deadline, emit),
         _ => protocol::consume(reader, &request.generation, deadline, emit),
     }
 }
@@ -76,6 +77,12 @@ fn authenticate(
             Ok(builder
                 .header("x-api-key", value)
                 .header("anthropic-version", "2023-06-01"))
+        }
+        ChatApi::Gemini => {
+            let mut value =
+                HeaderValue::from_str(key).map_err(|_| ProviderError::InvalidCredential)?;
+            value.set_sensitive(true);
+            Ok(builder.header("x-goog-api-key", value))
         }
         _ => Ok(builder.bearer_auth(key)),
     }
@@ -96,6 +103,12 @@ fn body(request: &PreparedRequest) -> Value {
         ChatApi::Mistral => {
             body["max_tokens"] = json!(MAX_COMPLETION_TOKENS);
             body["tool_choice"] = json!("none");
+        }
+        ChatApi::Gemini => {
+            return json!({
+                "contents": [{"role": "user", "parts": [{"text": request.user}]}],
+                "generationConfig": {"candidateCount": 1, "maxOutputTokens": MAX_COMPLETION_TOKENS}
+            });
         }
         ChatApi::Anthropic => {
             return json!({

@@ -4,8 +4,10 @@
 
 mod anthropic;
 mod error;
+mod gemini;
 mod sse;
 
 pub mod openai;
 
 pub use error::ProviderError;
+pub use gemini::valid_gemini_model;

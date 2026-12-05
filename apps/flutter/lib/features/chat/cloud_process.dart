@@ -42,7 +42,7 @@ class _CloudProcessEngine implements ChatEngine, IdentifiedEngine {
     final key = _key;
     final bus = _vaultBus;
     _key = null;
-    if (!validCloudModel(_model) ||
+    if (!validCloudModel(_model, provider: _provider) ||
         (bus == null && (key == null || !validApiKey(key))) ||
         prompt.trim().isEmpty || utf8.encode(prompt).length > maxPromptBytes) {
       return Stream.value(const EngineEvent(EngineEventType.error));

@@ -17,4 +17,6 @@ Le [catalogue partagé et import GGUF](../development/MODEL_CATALOG.md) fusionn�
 
 Le [coffre Linux](../development/SYSTEM_CREDENTIAL_VAULT.md) est fusionné PR #15. Le [fournisseur Mistral AI](../development/MISTRAL_PROVIDER.md) en revue partage le streaming borné avec OpenAI, mais sépare les identités, la requête et les clés. Aucun catalogue Mistral persistant ni capacités vérifiées par découverte à ce stade.
 
-[Mistral AI](../development/MISTRAL_PROVIDER.md) est fusionné PR #16. [Anthropic Claude](../development/ANTHROPIC_PROVIDER.md) en revue ajoute la Messages API native, avec clé et destination séparées et parseur de texte strict. Les modèles distants restent saisis manuellement.
+[Mistral AI](../development/MISTRAL_PROVIDER.md) est fusionné PR #16. [Anthropic Claude](../development/ANTHROPIC_PROVIDER.md) fusionné ajoute la Messages API native, avec clé et destination séparées et parseur de texte strict. Les modèles distants restent saisis manuellement.
+
+[Google Gemini](../development/GEMINI_PROVIDER.md) en revue ajoute la GenerateContent API native, avec validation du nom dans le chemin et compte de coffre séparé. Aucun modèle distant préconfiguré.

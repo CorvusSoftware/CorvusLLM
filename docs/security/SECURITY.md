@@ -36,3 +36,5 @@ Le [coffre système des clés](../development/SYSTEM_CREDENTIAL_VAULT.md) en rev
 Le [coffre système](../development/SYSTEM_CREDENTIAL_VAULT.md) est fusionné. Le [deuxième fournisseur](../development/MISTRAL_PROVIDER.md) en revue exige une destination fixe liée au fournisseur choisi et une clé de coffre séparée. Changer de fournisseur efface les champs précédents ; aucun fallback ni autorisation réutilisée. Les politiques de rétention distantes restent propres aux fournisseurs.
 
 Le [profil Anthropic](../development/ANTHROPIC_PROVIDER.md) en revue conserve l'autorisation ponctuelle, la destination fixe et le compte de coffre distinct. Les événements d'outils/raisonnement sont refusés ; aucune clé ni erreur privée n'est affichée. Pas de fallback distant en Local.
+
+Le [profil Gemini](../development/GEMINI_PROVIDER.md) en revue utilise un hôte fixe et un identifiant de modèle borné validé avant accès au coffre. Clé uniquement en en-tête sensible. Aucun outil ou raisonnement interprété, aucune réutilisation de consentement.

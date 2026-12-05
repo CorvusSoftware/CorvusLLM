@@ -36,3 +36,5 @@ Le [coffre système](../development/SYSTEM_CREDENTIAL_VAULT.md) en revue introdu
 Le [coffre système](../development/SYSTEM_CREDENTIAL_VAULT.md) fusionné est étendu par le [profil Mistral AI](../development/MISTRAL_PROVIDER.md) en revue ; le transport Chat Completions partagé conserve un choix fermé de destination et de format, avec clés séparées.
 
 Le [profil Anthropic](../development/ANTHROPIC_PROVIDER.md) en revue réutilise le transport HTTP et le lecteur SSE borné mais possède une machine d'état Messages API séparée du parseur Chat Completions.
+
+Le [profil Gemini](../development/GEMINI_PROVIDER.md) en revue partage le transport et les bornes, mais utilise un parseur GenerateContent dédié, sans URL libre.
