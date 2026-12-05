@@ -15,7 +15,9 @@ use crate::ProviderError;
 pub fn valid_gemini_model(id: &str) -> bool {
     id.len() <= 128
         && id.as_bytes().first().is_some_and(u8::is_ascii_alphanumeric)
-        && id.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.'))
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -35,7 +37,8 @@ pub(crate) fn consume(
     loop {
         let data = reader.next(generation, deadline)?;
         check(generation, deadline)?;
-        let value: Value = serde_json::from_str(&data).map_err(|_| ProviderError::InvalidResponse)?;
+        let value: Value =
+            serde_json::from_str(&data).map_err(|_| ProviderError::InvalidResponse)?;
         let (texts, finish) = parse(&value)?;
         for text in texts {
             if !text.is_empty() {
@@ -44,7 +47,9 @@ pub(crate) fn consume(
         }
         match finish {
             Finish::Continue => {}
-            Finish::Stop => return emit(generation, StreamEvent::Finished).map_err(ProviderError::Sink),
+            Finish::Stop => {
+                return emit(generation, StreamEvent::Finished).map_err(ProviderError::Sink)
+            }
             Finish::Limit => return Err(ProviderError::OutputLimit),
         }
     }
@@ -69,9 +74,13 @@ fn parse(value: &Value) -> Result<(Vec<&str>, Finish), ProviderError> {
     if candidates.is_empty() && value["usageMetadata"].is_object() {
         return Ok((Vec::new(), Finish::Continue));
     }
-    let [candidate] = candidates else { return Err(invalid) };
+    let [candidate] = candidates else {
+        return Err(invalid);
+    };
     if !candidate.is_object()
-        || candidate.get("index").is_some_and(|index| index.as_u64() != Some(0))
+        || candidate
+            .get("index")
+            .is_some_and(|index| index.as_u64() != Some(0))
     {
         return Err(invalid);
     }
@@ -99,14 +108,21 @@ fn parse_content(content: &Value, finish: Finish) -> Result<Vec<&str>, ProviderE
         None if finish != Finish::Continue => &[],
         _ => return Err(invalid),
     };
-    parts.iter().map(|part| {
-        let object = part.as_object().ok_or(invalid)?;
-        if object.keys().any(|key| !matches!(key.as_str(), "text" | "thought" | "thoughtSignature"))
-            || object.get("thought").is_some_and(|value| value != false)
-            || object.get("thoughtSignature").is_some_and(|value| !value.is_string())
-        {
-            return Err(invalid);
-        }
-        part["text"].as_str().ok_or(invalid)
-    }).collect()
+    parts
+        .iter()
+        .map(|part| {
+            let object = part.as_object().ok_or(invalid)?;
+            if object
+                .keys()
+                .any(|key| !matches!(key.as_str(), "text" | "thought" | "thoughtSignature"))
+                || object.get("thought").is_some_and(|value| value != false)
+                || object
+                    .get("thoughtSignature")
+                    .is_some_and(|value| !value.is_string())
+            {
+                return Err(invalid);
+            }
+            part["text"].as_str().ok_or(invalid)
+        })
+        .collect()
 }

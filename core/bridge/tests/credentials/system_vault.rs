@@ -9,7 +9,12 @@ pub(super) fn roundtrip() {
     let bus = std::env::var("DBUS_SESSION_BUS_ADDRESS").unwrap();
     let worker = env!("CARGO_BIN_EXE_corvus-credentials");
     let vault = SystemVault;
-    for provider in [Provider::OpenAi, Provider::Mistral, Provider::Anthropic, Provider::Gemini] {
+    for provider in [
+        Provider::OpenAi,
+        Provider::Mistral,
+        Provider::Anthropic,
+        Provider::Gemini,
+    ] {
         assert_eq!(vault.load(provider).err(), Some(VaultError::Missing));
     }
     let other_providers = [
@@ -20,7 +25,10 @@ pub(super) fn roundtrip() {
     for (provider, key) in other_providers {
         let mut request = save(key);
         request["provider"] = json!(provider.id());
-        assert_eq!(run_worker(worker, &request, Some(&bus)), json!({"v":1,"ok":true}));
+        assert_eq!(
+            run_worker(worker, &request, Some(&bus)),
+            json!({"v":1,"ok":true})
+        );
     }
     assert_openai_rotation(worker, &bus, &vault);
     for (provider, key) in other_providers {
@@ -29,11 +37,15 @@ pub(super) fn roundtrip() {
         let parsed = read_cloud_request_with_vault(request.to_string().as_bytes(), |resolved| {
             assert_eq!(resolved, provider);
             vault.load(resolved)
-        }).unwrap();
+        })
+        .unwrap();
         assert_eq!(parsed.credential(), key);
         let mut remove = delete();
         remove["provider"] = json!(provider.id());
-        assert_eq!(run_worker(worker, &remove, Some(&bus)), json!({"v":1,"ok":true}));
+        assert_eq!(
+            run_worker(worker, &remove, Some(&bus)),
+            json!({"v":1,"ok":true})
+        );
         assert_eq!(vault.load(provider).err(), Some(VaultError::Missing));
     }
 }

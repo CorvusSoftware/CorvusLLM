@@ -79,7 +79,8 @@ fn authenticate(
                 .header("anthropic-version", "2023-06-01"))
         }
         ChatApi::Gemini => {
-            let mut value = HeaderValue::from_str(key).map_err(|_| ProviderError::InvalidCredential)?;
+            let mut value =
+                HeaderValue::from_str(key).map_err(|_| ProviderError::InvalidCredential)?;
             value.set_sensitive(true);
             Ok(builder.header("x-goog-api-key", value))
         }
