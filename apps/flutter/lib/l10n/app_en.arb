@@ -76,5 +76,9 @@
   "providerMistral": "Mistral AI",
   "mistralConsentDetail": "Only the message below will be sent to api.mistral.ai using the model you enter. API charges may apply. Previously displayed messages are not sent. The provider's data policy applies.",
   "mistralVaultKey": "Mistral API key",
-  "mistralVaultDeleteDetail": "Remove the Mistral key from the system keyring? This does not revoke the key at Mistral or stop requests already sent."
+  "mistralVaultDeleteDetail": "Remove the Mistral key from the system keyring? This does not revoke the key at Mistral or stop requests already sent.",
+  "providerAnthropic": "Anthropic Claude",
+  "anthropicConsentDetail": "Only the message below will be sent to api.anthropic.com using the model you enter. API charges may apply. Previously displayed messages are not sent. The provider's data policy applies. Use a developer API key scoped to one workspace.",
+  "anthropicVaultKey": "Anthropic API key",
+  "anthropicVaultDeleteDetail": "Remove the Anthropic key from the system keyring? This does not revoke the key at Anthropic or stop requests already sent."
 }

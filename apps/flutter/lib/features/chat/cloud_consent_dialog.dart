@@ -70,8 +70,11 @@ class _ConsentDialogState extends State<_ConsentDialog> {
                 _useVault = false;
               }),
             ),
-            Text(_provider == CloudProvider.openai
-                ? strings.cloudConsentDetail : strings.mistralConsentDetail),
+            Text(switch (_provider) {
+              CloudProvider.openai => strings.cloudConsentDetail,
+              CloudProvider.mistral => strings.mistralConsentDetail,
+              CloudProvider.anthropic => strings.anthropicConsentDetail,
+            }),
             const SizedBox(height: 12),
             Text(widget.prompt),
             const SizedBox(height: 16),
