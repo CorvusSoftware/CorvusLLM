@@ -11,6 +11,9 @@ pub enum Provider {
     Mistral,
     Anthropic,
     Gemini,
+    DeepSeek,
+    Xai,
+    OpenRouter,
 }
 
 impl Provider {
@@ -20,6 +23,9 @@ impl Provider {
             "mistral" => Some(Self::Mistral),
             "anthropic" => Some(Self::Anthropic),
             "gemini" => Some(Self::Gemini),
+            "deepseek" => Some(Self::DeepSeek),
+            "xai" => Some(Self::Xai),
+            "openrouter" => Some(Self::OpenRouter),
             _ => None,
         }
     }
@@ -30,6 +36,9 @@ impl Provider {
             Self::Mistral => "mistral",
             Self::Anthropic => "anthropic",
             Self::Gemini => "gemini",
+            Self::DeepSeek => "deepseek",
+            Self::Xai => "xai",
+            Self::OpenRouter => "openrouter",
         }
     }
 }

@@ -13,6 +13,9 @@ pub(super) enum ChatApi {
     Mistral,
     Anthropic,
     Gemini,
+    DeepSeek,
+    Xai,
+    OpenRouter,
 }
 
 impl ChatApi {
@@ -22,12 +25,18 @@ impl ChatApi {
             Self::Mistral => "mistral:",
             Self::Anthropic => "anthropic:",
             Self::Gemini => "gemini:",
+            Self::DeepSeek => "deepseek:",
+            Self::Xai => "xai:",
+            Self::OpenRouter => "openrouter:",
         }
     }
 
     pub(super) fn endpoint(self, model: &str) -> String {
         match self {
             Self::OpenAi => "https://api.openai.com/v1/chat/completions".into(),
+            Self::DeepSeek => "https://api.deepseek.com/chat/completions".into(),
+            Self::Xai => "https://api.x.ai/v1/chat/completions".into(),
+            Self::OpenRouter => "https://openrouter.ai/api/v1/chat/completions".into(),
             Self::Mistral => "https://api.mistral.ai/v1/chat/completions".into(),
             Self::Anthropic => "https://api.anthropic.com/v1/messages".into(),
             Self::Gemini => format!("https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse"),
@@ -77,6 +86,30 @@ impl PreparedRequest {
         Self::prepare(ChatApi::Gemini, conversation, generation, permission)
     }
 
+    pub fn new_deepseek(
+        conversation: &Conversation,
+        generation: &Generation,
+        permission: &RoutingRequest<'_>,
+    ) -> Result<Self, ProviderError> {
+        Self::prepare(ChatApi::DeepSeek, conversation, generation, permission)
+    }
+
+    pub fn new_xai(
+        conversation: &Conversation,
+        generation: &Generation,
+        permission: &RoutingRequest<'_>,
+    ) -> Result<Self, ProviderError> {
+        Self::prepare(ChatApi::Xai, conversation, generation, permission)
+    }
+
+    pub fn new_openrouter(
+        conversation: &Conversation,
+        generation: &Generation,
+        permission: &RoutingRequest<'_>,
+    ) -> Result<Self, ProviderError> {
+        Self::prepare(ChatApi::OpenRouter, conversation, generation, permission)
+    }
+
     fn prepare(
         api: ChatApi,
         conversation: &Conversation,
@@ -100,6 +133,7 @@ impl PreparedRequest {
             .strip_prefix(api.prefix())
             .filter(|id| match api {
                 ChatApi::Gemini => crate::valid_gemini_model(id),
+                ChatApi::OpenRouter => valid_openrouter_model(id),
                 _ => valid_model_id(id),
             })
             .ok_or(ProviderError::UnsupportedModel)?;
@@ -155,4 +189,21 @@ fn valid_model_id(id: &str) -> bool {
         && id
             .bytes()
             .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':'))
+}
+
+pub fn valid_openrouter_model(id: &str) -> bool {
+    if id.len() > 128 {
+        return false;
+    }
+    id.split_once('/').is_some_and(|(owner, model)| {
+        !owner.eq_ignore_ascii_case("openrouter")
+            && [owner, model].into_iter().all(|part| {
+                part.as_bytes()
+                    .first()
+                    .is_some_and(u8::is_ascii_alphanumeric)
+                    && part.bytes().all(|byte| {
+                        byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.')
+                    })
+            })
+    })
 }

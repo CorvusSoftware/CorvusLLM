@@ -11,3 +11,4 @@ pub mod openai;
 
 pub use error::ProviderError;
 pub use gemini::valid_gemini_model;
+pub use openai::valid_openrouter_model;

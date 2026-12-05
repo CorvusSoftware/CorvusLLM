@@ -60,7 +60,13 @@ pub(super) fn send(
     match request.api {
         ChatApi::Anthropic => anthropic::consume(reader, &request.generation, deadline, emit),
         ChatApi::Gemini => gemini::consume(reader, &request.generation, deadline, emit),
-        _ => protocol::consume(reader, &request.generation, deadline, emit),
+        _ => protocol::consume(
+            reader,
+            &request.generation,
+            deadline,
+            matches!(request.api, ChatApi::OpenRouter),
+            emit,
+        ),
     }
 }
 
@@ -92,9 +98,11 @@ fn body(request: &PreparedRequest) -> Value {
     let mut body = json!({
         "model": request.model,
         "messages": [{"role": "user", "content": request.user}],
-        "stream": true,
-        "n": 1
+        "stream": true
     });
+    if matches!(request.api, ChatApi::OpenAi | ChatApi::Mistral) {
+        body["n"] = json!(1);
+    }
     match request.api {
         ChatApi::OpenAi => {
             body["store"] = json!(false);
@@ -103,6 +111,21 @@ fn body(request: &PreparedRequest) -> Value {
         ChatApi::Mistral => {
             body["max_tokens"] = json!(MAX_COMPLETION_TOKENS);
             body["tool_choice"] = json!("none");
+        }
+        ChatApi::DeepSeek => {
+            body["max_tokens"] = json!(MAX_COMPLETION_TOKENS);
+            body["thinking"] = json!({"type": "disabled"});
+        }
+        ChatApi::Xai => {
+            body["max_completion_tokens"] = json!(MAX_COMPLETION_TOKENS);
+        }
+        ChatApi::OpenRouter => {
+            body["max_completion_tokens"] = json!(MAX_COMPLETION_TOKENS);
+            body["provider"] = json!({
+                "allow_fallbacks": false,
+                "data_collection": "deny",
+                "require_parameters": true
+            });
         }
         ChatApi::Gemini => {
             return json!({

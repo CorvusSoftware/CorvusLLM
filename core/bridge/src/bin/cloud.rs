@@ -36,6 +36,13 @@ fn generate(request: &CloudRequest, output: &mut impl Write) -> Event<'static> {
         Provider::OpenAi => PreparedRequest::new(&conversation, &generation, &permission),
         Provider::Mistral => PreparedRequest::new_mistral(&conversation, &generation, &permission),
         Provider::Gemini => PreparedRequest::new_gemini(&conversation, &generation, &permission),
+        Provider::DeepSeek => {
+            PreparedRequest::new_deepseek(&conversation, &generation, &permission)
+        }
+        Provider::Xai => PreparedRequest::new_xai(&conversation, &generation, &permission),
+        Provider::OpenRouter => {
+            PreparedRequest::new_openrouter(&conversation, &generation, &permission)
+        }
         Provider::Anthropic => {
             PreparedRequest::new_anthropic(&conversation, &generation, &permission)
         }

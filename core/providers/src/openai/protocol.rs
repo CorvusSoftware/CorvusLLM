@@ -13,6 +13,7 @@ pub(super) fn consume(
     reader: impl BufRead,
     generation: &Generation,
     deadline: Instant,
+    allow_usage_tail: bool,
     emit: &mut impl FnMut(&Generation, StreamEvent<'_>) -> Result<(), ChatError>,
 ) -> Result<(), ProviderError> {
     let mut reader = SseReader::new(reader);
@@ -26,12 +27,40 @@ pub(super) fn consume(
             }
             return emit(generation, StreamEvent::Finished).map_err(ProviderError::Sink);
         }
-        if stopped {
-            return Err(ProviderError::InvalidResponse);
-        }
         let chunk: Value =
             serde_json::from_str(&data).map_err(|_| ProviderError::InvalidResponse)?;
+        if chunk.get("error").is_some_and(|error| !error.is_null()) {
+            return Err(ProviderError::InvalidResponse);
+        }
+        if stopped {
+            if allow_usage_tail && is_usage_tail(&chunk) {
+                continue;
+            }
+            return Err(ProviderError::InvalidResponse);
+        }
         stopped = apply_chunk(&chunk, generation, emit)?;
+    }
+}
+
+fn is_usage_tail(chunk: &Value) -> bool {
+    if !chunk["usage"].is_object() {
+        return false;
+    }
+    let Some(choices) = chunk["choices"].as_array() else {
+        return false;
+    };
+    match choices.as_slice() {
+        [] => true,
+        [choice] => {
+            choice["index"].as_u64() == Some(0)
+                && choice["finish_reason"] == "stop"
+                && choice["delta"].as_object().is_some_and(|delta| {
+                    delta
+                        .iter()
+                        .all(|(key, value)| key == "content" && value.is_null())
+                })
+        }
+        _ => false,
     }
 }
 

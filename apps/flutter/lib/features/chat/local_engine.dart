@@ -16,7 +16,7 @@ abstract interface class ChatEngine {
 
 abstract interface class LocalEngine implements ChatEngine {}
 
-enum CloudProvider { openai, mistral, anthropic, gemini }
+enum CloudProvider { openai, mistral, anthropic, gemini, deepseek, xai, openrouter }
 
 typedef CloudEngineFactory = ChatEngine Function(
     CloudProvider provider, String model, String key);

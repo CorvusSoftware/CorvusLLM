@@ -77,15 +77,18 @@ pub fn read_cloud_request_with_vault(
     }
     let model = take_string(object.remove("model"))?;
     let prompt = take_string(object.remove("prompt"))?;
-    if model.is_empty()
-        || model.len() > 128
-        || !model
-            .bytes()
-            .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':'))
-        || (provider == Provider::Gemini && !corvus_providers::valid_gemini_model(&model))
-        || prompt.trim().is_empty()
-        || prompt.len() > MAX_INPUT_BYTES
-    {
+    let valid_model = match provider {
+        Provider::Gemini => corvus_providers::valid_gemini_model(&model),
+        Provider::OpenRouter => corvus_providers::valid_openrouter_model(&model),
+        _ => {
+            !model.is_empty()
+                && model.len() <= 128
+                && model.bytes().all(|byte| {
+                    byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_' | b'.' | b':')
+                })
+        }
+    };
+    if !valid_model || prompt.trim().is_empty() || prompt.len() > MAX_INPUT_BYTES {
         return Err(invalid());
     }
     let credential = match (object.remove("key"), object.remove("credential")) {
@@ -164,6 +167,50 @@ mod tests {
         ] {
             let mut value = fixture();
             value[field] = invalid_value;
+            assert!(parse(&value).is_err());
+        }
+    }
+
+    #[test]
+    fn new_providers_resolve_only_their_own_key_after_consent() {
+        for (provider, model) in [
+            (Provider::DeepSeek, "fixture"),
+            (Provider::Xai, "fixture"),
+            (Provider::OpenRouter, "publisher/model"),
+        ] {
+            let mut value = fixture();
+            value.as_object_mut().unwrap().remove("key");
+            value["credential"] = json!("vault");
+            value["provider"] = json!(provider.id());
+            value["model"] = json!(model);
+            let request = read_cloud_request_with_vault(value.to_string().as_bytes(), |selected| {
+                assert_eq!(selected, provider);
+                Ok("fixture-key".into())
+            })
+            .unwrap();
+            assert_eq!(request.provider(), provider);
+            assert_eq!(request.model(), model);
+            value["consent"] = json!(false);
+            assert!(
+                read_cloud_request_with_vault(value.to_string().as_bytes(), |_| {
+                    panic!("denied request must not access the vault")
+                })
+                .is_err()
+            );
+        }
+    }
+
+    #[test]
+    fn rejects_openrouter_automatic_routing_and_invalid_model_paths() {
+        for model in [
+            "openrouter/auto",
+            "provider/model:online",
+            "provider/a/b",
+            "model",
+        ] {
+            let mut value = fixture();
+            value["provider"] = json!("openrouter");
+            value["model"] = json!(model);
             assert!(parse(&value).is_err());
         }
     }

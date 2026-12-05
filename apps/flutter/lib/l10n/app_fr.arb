@@ -84,5 +84,17 @@
   "providerGemini": "Google Gemini",
   "geminiConsentDetail": "Seul le message ci-dessous sera envoyé à generativelanguage.googleapis.com avec le modèle saisi (identifiant seul, sans models/). Des frais API peuvent s’appliquer. Les messages précédents ne sont pas envoyés. La politique de données de Google s’applique.",
   "geminiVaultKey": "Clé API Gemini",
-  "geminiVaultDeleteDetail": "Supprimer la clé Gemini du coffre système ? Cela ne révoque pas la clé chez Google et n’arrête pas les requêtes déjà envoyées."
+  "geminiVaultDeleteDetail": "Supprimer la clé Gemini du coffre système ? Cela ne révoque pas la clé chez Google et n’arrête pas les requêtes déjà envoyées.",
+  "providerDeepSeek": "DeepSeek",
+  "deepseekConsentDetail": "Envoyer ce message à DeepSeek pour générer une réponse.",
+  "deepseekVaultKey": "Clé API DeepSeek",
+  "deepseekVaultDeleteDetail": "Supprimer la clé API DeepSeek enregistrée ?",
+  "providerXai": "xAI",
+  "xaiConsentDetail": "Envoyer ce message à xAI pour générer une réponse.",
+  "xaiVaultKey": "Clé API xAI",
+  "xaiVaultDeleteDetail": "Supprimer la clé API xAI enregistrée ?",
+  "providerOpenRouter": "OpenRouter",
+  "openrouterConsentDetail": "Envoyer ce message à OpenRouter et au fournisseur qu’il sélectionne pour générer une réponse.",
+  "openrouterVaultKey": "Clé API OpenRouter",
+  "openrouterVaultDeleteDetail": "Supprimer la clé API OpenRouter enregistrée ?"
 }

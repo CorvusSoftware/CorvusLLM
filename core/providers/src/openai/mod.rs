@@ -9,4 +9,5 @@ mod transport;
 #[cfg(test)]
 mod tests;
 
+pub use request::valid_openrouter_model;
 pub use request::PreparedRequest;

@@ -23,6 +23,9 @@ class ProviderPicker extends StatelessWidget {
         DropdownMenuItem(value: CloudProvider.mistral, child: Text(strings.providerMistral)),
         DropdownMenuItem(value: CloudProvider.anthropic, child: Text(strings.providerAnthropic)),
         DropdownMenuItem(value: CloudProvider.gemini, child: Text(strings.providerGemini)),
+        DropdownMenuItem(value: CloudProvider.deepseek, child: Text(strings.providerDeepSeek)),
+        DropdownMenuItem(value: CloudProvider.xai, child: Text(strings.providerXai)),
+        DropdownMenuItem(value: CloudProvider.openrouter, child: Text(strings.providerOpenRouter)),
       ],
       onChanged: onChanged == null ? null : (value) {
         if (value != null) onChanged!(value);

@@ -44,6 +44,15 @@ Stream<List<int>> boundWire(Stream<List<int>> source) async* {
 }
 
 bool validCloudModel(String model, {CloudProvider? provider}) {
+  if (provider == CloudProvider.openrouter) {
+    final parts = model.split('/');
+    return model.length <= 128 &&
+        parts.length == 2 &&
+        parts.first.toLowerCase() != 'openrouter' &&
+        parts.every((part) =>
+            RegExp(r'^[a-zA-Z0-9][a-zA-Z0-9._-]*$').matchAsPrefix(part)?.end ==
+            part.length);
+  }
   if (provider == CloudProvider.gemini) {
     return RegExp(r'^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$').hasMatch(model);
   }
