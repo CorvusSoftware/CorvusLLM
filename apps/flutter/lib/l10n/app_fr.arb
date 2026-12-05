@@ -48,5 +48,18 @@
   "historyDelete": "Supprimer la copie",
   "historyDeleteWarning": "Supprimer cette archive locale ? Une conversation ouverte reste en mémoire. L’effacement physique n’est pas garanti.",
   "historyBusy": "Arrêtez la génération avant d’ouvrir l’historique.",
-  "historyInterrupted": "Génération interrompue"
+  "historyInterrupted": "Génération interrompue",
+  "modelManager": "Gérer les modèles",
+  "modelManagerDetail": "Inscriptions GGUF locales. Vérification requise avant la sélection et chaque génération. Aucun recours automatique au cloud.",
+  "modelImport": "Importer un GGUF",
+  "modelImportDetail": "Utilisez un fichier local de confiance et son SHA-256 obtenu indépendamment. L’import copie les poids. Les modèles non fiables ne sont pas isolés dans ce prototype.",
+  "modelPath": "Chemin absolu du GGUF",
+  "modelChecksum": "SHA-256 attendu",
+  "modelLicense": "Référence de licence",
+  "modelRefresh": "Actualiser la liste",
+  "modelOperationError": "Échec de l’opération. Actualisez le registre pour vérifier son état.",
+  "modelEmpty": "Aucun modèle local enregistré",
+  "modelPreferred": "Préférence enregistrée · vérification requise",
+  "modelUnverified": "Vérification requise",
+  "modelVerifySelect": "Vérifier et sélectionner"
 }
