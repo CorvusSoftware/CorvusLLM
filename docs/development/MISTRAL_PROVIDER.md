@@ -1,6 +1,6 @@
 # Deuxième fournisseur : Mistral AI
 
-Incrément en revue, prototype Linux. Chat propose le mode Cloud puis le fournisseur OpenAI ou Mistral AI dans le dialogue de confirmation par message. Le modèle exact est saisi par l'utilisateur. Changer de fournisseur efface modèle, clé saisie et option coffre. L'écran des clés API utilise le même choix, avec un compte Secret Service distinct par fournisseur. Enregistrer une clé ne sélectionne aucun modèle ni n'autorise aucun transfert. Le mode Local reste initial et interdit tout fallback distant. Les futurs runtimes Companion/Work réutiliseront les mêmes contrats ; ils ne sont pas encore reliés.
+Incrément fusionné (PR #16), prototype Linux. Chat propose le mode Cloud puis le fournisseur OpenAI ou Mistral AI dans le dialogue de confirmation par message. Le modèle exact est saisi par l'utilisateur. Changer de fournisseur efface modèle, clé saisie et option coffre. L'écran des clés API utilise le même choix, avec un compte Secret Service distinct par fournisseur. Enregistrer une clé ne sélectionne aucun modèle ni n'autorise aucun transfert. Le mode Local reste initial et interdit tout fallback distant. Les futurs runtimes Companion/Work réutiliseront les mêmes contrats ; ils ne sont pas encore reliés.
 
 ## Contrat et sources
 
@@ -13,8 +13,10 @@ API publique documentée : [Mistral Chat Completions](https://docs.mistral.ai/ap
 
 ## Validation
 
-Tests existants conservés, deux nouveaux tests HTTP loopback et refus de routage croisé dans `core/providers/src/openai/tests/mistral.rs`, un test de validation fournisseur avant accès au coffre dans `core/bridge/tests/credentials.rs`, un test Flutter de changement de fournisseur et confirmation dans `apps/flutter/test/cloud_consent_test.dart`. Le test Secret Service isolé existant vérifie les deux emplacements et l'indépendance de leur suppression. La CI complète existante reste nécessaire, aucune nouvelle dépendance. Aucun appel public, clé réelle, vérification de facturation, catalogue fournisseur, contexte multi-tour, streaming d'outils ou de raisonnement. Revue indépendante et CI finale à confirmer. Les politiques de données de chaque fournisseur s'appliquent ; la saisie manuelle et le coffre Linux ne constituent pas une isolation des applications du même utilisateur.
+Tests existants conservés, deux nouveaux tests HTTP loopback et refus de routage croisé dans `core/providers/src/openai/tests/mistral.rs`, un test de validation fournisseur avant accès au coffre dans `core/bridge/tests/credentials.rs`, un test Flutter de changement de fournisseur et confirmation dans `apps/flutter/test/cloud_consent_test.dart`. Le test Secret Service isolé existant vérifie les deux emplacements et l'indépendance de leur suppression. La CI complète existante reste nécessaire, aucune nouvelle dépendance. Aucun appel public, clé réelle, vérification de facturation, catalogue fournisseur, contexte multi-tour, streaming d'outils ou de raisonnement. Les runs [push 47481905049](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47481905049) et [PR 47481921640](https://github.com/CorvusSoftware/CorvusLLM/actions/runs/47481921640) sur d7b876d sont entièrement verts. Revue indépendante non confirmée. Les politiques de données de chaque fournisseur s'appliquent ; la saisie manuelle et le coffre Linux ne constituent pas une isolation des applications du même utilisateur.
 
 Suite : extension progressive des fournisseurs, catalogue distant et découverte de capacités vérifiées, budgets et Auto, coffres mobiles. Les autres étapes de la feuille de route restent inchangées.
 
-Le premier run 47481832992 valide Cargo.lock et la taille des sources, puis signale uniquement des écarts rustfmt. Les diffs exacts de rustfmt sont repris ; nouvelle CI à confirmer.
+Le premier run 47481832992 valide Cargo.lock et la taille des sources, puis signale uniquement des écarts rustfmt. Les diffs exacts de rustfmt sont repris ; les deux runs finaux sont verts.
+
+Le [profil Anthropic Claude](ANTHROPIC_PROVIDER.md) en revue réutilise le transport borné avec un parseur Messages API distinct.

@@ -19,4 +19,6 @@ Quatre tests Rust du parseur, un test du processus réel sans consentement, troi
 
 Le coffre système fusionné étend l'enveloppe sans supprimer le champ key historique : credential=vault est mutuellement exclusif et résolu par Rust uniquement après tous les contrôles de consentement. Voir [coffre système](SYSTEM_CREDENTIAL_VAULT.md).
 
-Le [fournisseur Mistral AI](MISTRAL_PROVIDER.md) en revue introduit le choix explicite de la destination et le compte de coffre correspondant, sans fallback.
+Le [fournisseur Mistral AI](MISTRAL_PROVIDER.md) fusionné introduit le choix explicite de la destination et le compte de coffre correspondant, sans fallback.
+
+Le [fournisseur Anthropic Claude](ANTHROPIC_PROVIDER.md) en revue utilise le même dialogue avec destination spécifique et une clé de coffre séparée.

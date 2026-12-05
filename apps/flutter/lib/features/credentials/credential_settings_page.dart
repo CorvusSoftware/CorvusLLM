@@ -56,8 +56,11 @@ class _CredentialSettingsState extends State<CredentialSettingsPage> {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(strings.vaultDelete),
-        content: Text(provider == CloudProvider.openai
-            ? strings.vaultDeleteDetail : strings.mistralVaultDeleteDetail),
+        content: Text(switch (provider) {
+          CloudProvider.openai => strings.vaultDeleteDetail,
+          CloudProvider.mistral => strings.mistralVaultDeleteDetail,
+          CloudProvider.anthropic => strings.anthropicVaultDeleteDetail,
+        }),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false),
               child: Text(strings.close)),
@@ -100,8 +103,11 @@ class _CredentialSettingsState extends State<CredentialSettingsPage> {
                 enableSuggestions: false,
                 maxLength: 4096,
                 enabled: !_busy,
-                decoration: InputDecoration(labelText: _provider == CloudProvider.openai
-                    ? strings.vaultKey : strings.mistralVaultKey),
+                decoration: InputDecoration(labelText: switch (_provider) {
+                  CloudProvider.openai => strings.vaultKey,
+                  CloudProvider.mistral => strings.mistralVaultKey,
+                  CloudProvider.anthropic => strings.anthropicVaultKey,
+                }),
                 onChanged: (_) => setState(() {}),
               ),
               FilledButton(

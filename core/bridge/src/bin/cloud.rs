@@ -35,6 +35,9 @@ fn generate(request: &CloudRequest, output: &mut impl Write) -> Event<'static> {
     let prepared = match request.provider() {
         Provider::OpenAi => PreparedRequest::new(&conversation, &generation, &permission),
         Provider::Mistral => PreparedRequest::new_mistral(&conversation, &generation, &permission),
+        Provider::Anthropic => {
+            PreparedRequest::new_anthropic(&conversation, &generation, &permission)
+        }
     };
     let Ok(prepared) = prepared else {
         return Event::Error;

@@ -76,5 +76,9 @@
   "providerMistral": "Mistral AI",
   "mistralConsentDetail": "Seul le message ci-dessous sera envoyé à api.mistral.ai avec le modèle saisi. Des frais API peuvent s’appliquer. Les messages précédents ne sont pas envoyés. La politique de données du fournisseur s’applique.",
   "mistralVaultKey": "Clé API Mistral",
-  "mistralVaultDeleteDetail": "Supprimer la clé Mistral du coffre système ? Cela ne révoque pas la clé chez Mistral et n’arrête pas les requêtes déjà envoyées."
+  "mistralVaultDeleteDetail": "Supprimer la clé Mistral du coffre système ? Cela ne révoque pas la clé chez Mistral et n’arrête pas les requêtes déjà envoyées.",
+  "providerAnthropic": "Anthropic Claude",
+  "anthropicConsentDetail": "Seul le message ci-dessous sera envoyé à api.anthropic.com avec le modèle saisi. Des frais API peuvent s’appliquer. Les messages précédents ne sont pas envoyés. La politique de données du fournisseur s’applique. Utilisez une clé API développeur limitée à un espace de travail.",
+  "anthropicVaultKey": "Clé API Anthropic",
+  "anthropicVaultDeleteDetail": "Supprimer la clé Anthropic du coffre système ? Cela ne révoque pas la clé chez Anthropic et n’arrête pas les requêtes déjà envoyées."
 }

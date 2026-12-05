@@ -34,3 +34,5 @@ Le catalogue partagé se situe en amont du routeur, sans dépendance de producti
 Le [coffre système](../development/SYSTEM_CREDENTIAL_VAULT.md) en revue introduit CredentialVault dans core/security ; le processus cloud résout le secret après validation de l'enveloppe. Les UI n'ont pas de lecture de clé ni de permission persistée. Voir [ADR 0003](decisions/0003-system-credential-vault.md).
 
 Le [coffre système](../development/SYSTEM_CREDENTIAL_VAULT.md) fusionné est étendu par le [profil Mistral AI](../development/MISTRAL_PROVIDER.md) en revue ; le transport Chat Completions partagé conserve un choix fermé de destination et de format, avec clés séparées.
+
+Le [profil Anthropic](../development/ANTHROPIC_PROVIDER.md) en revue réutilise le transport HTTP et le lecteur SSE borné mais possède une machine d'état Messages API séparée du parseur Chat Completions.

@@ -27,4 +27,6 @@ CI : workspace fmt/Clippy/test/build, tests natifs et Flutter conservés. Deux t
 
 Secret Service protège selon la politique du système ; il ne constitue pas une isolation des applications du même utilisateur ou d'un hôte compromis. Pas de preuve de résistance aux logiciels malveillants, d'effacement physique, de zéroïsation complète, de protection anti-dump ou de sandbox. Pas de comptes multiples, contrôle de révocation fournisseur, expiration, budget, attestation, coffre mobile ou multi-fournisseurs actifs. Audit de dépendances, licence tierce, test desktop réel, Keychain/Keystore et revue indépendante requis avant distribution. Ne pas utiliser une vraie clé dans les tests. Les identifiants de service et fournisseurs sont à traiter comme métadonnées non secrètes.
 
-Le [deuxième fournisseur Mistral](MISTRAL_PROVIDER.md) en revue étend ce contrat avec un compte distinct et une résolution par fournisseur ; les restrictions de cet incrément OpenAI restent applicables à la nouvelle frontière.
+Le [deuxième fournisseur Mistral](MISTRAL_PROVIDER.md) fusionné étend ce contrat avec un compte distinct et une résolution par fournisseur ; les restrictions de cet incrément OpenAI restent applicables à la nouvelle frontière.
+
+Le [profil Anthropic](ANTHROPIC_PROVIDER.md) en revue ajoute un troisième compte distinct, sans extension des permissions ni lecture de clé côté UI.

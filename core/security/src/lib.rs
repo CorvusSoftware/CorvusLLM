@@ -9,6 +9,7 @@ mod secret_service;
 pub enum Provider {
     OpenAi,
     Mistral,
+    Anthropic,
 }
 
 impl Provider {
@@ -16,6 +17,7 @@ impl Provider {
         match name {
             "openai" => Some(Self::OpenAi),
             "mistral" => Some(Self::Mistral),
+            "anthropic" => Some(Self::Anthropic),
             _ => None,
         }
     }
@@ -24,6 +26,7 @@ impl Provider {
         match self {
             Self::OpenAi => "openai",
             Self::Mistral => "mistral",
+            Self::Anthropic => "anthropic",
         }
     }
 }
@@ -81,6 +84,8 @@ mod tests {
         assert_eq!(Provider::parse("openai"), Some(Provider::OpenAi));
         assert_eq!(Provider::parse("mistral"), Some(Provider::Mistral));
         assert_eq!(Provider::Mistral.id(), "mistral");
+        assert_eq!(Provider::parse("anthropic"), Some(Provider::Anthropic));
+        assert_eq!(Provider::Anthropic.id(), "anthropic");
         assert_eq!(Provider::parse("other"), None);
         assert!(valid_api_key("fixture-key"));
         for key in ["", "with space", "bad\nkey", "世界"] {
