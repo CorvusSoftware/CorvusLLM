@@ -25,7 +25,7 @@ impl ChatApi {
         }
     }
 
-    fn endpoint(self, model: &str) -> String {
+    pub(super) fn endpoint(self, model: &str) -> String {
         match self {
             Self::OpenAi => "https://api.openai.com/v1/chat/completions".into(),
             Self::Mistral => "https://api.mistral.ai/v1/chat/completions".into(),

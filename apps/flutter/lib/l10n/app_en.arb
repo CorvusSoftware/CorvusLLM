@@ -80,5 +80,9 @@
   "providerAnthropic": "Anthropic Claude",
   "anthropicConsentDetail": "Only the message below will be sent to api.anthropic.com using the model you enter. API charges may apply. Previously displayed messages are not sent. The provider's data policy applies. Use a developer API key scoped to one workspace.",
   "anthropicVaultKey": "Anthropic API key",
-  "anthropicVaultDeleteDetail": "Remove the Anthropic key from the system keyring? This does not revoke the key at Anthropic or stop requests already sent."
+  "anthropicVaultDeleteDetail": "Remove the Anthropic key from the system keyring? This does not revoke the key at Anthropic or stop requests already sent.",
+  "providerGemini": "Google Gemini",
+  "geminiConsentDetail": "Only the message below will be sent to generativelanguage.googleapis.com using the model you enter (bare model ID, without models/). API charges may apply. Previously displayed messages are not sent. Google's data policy applies.",
+  "geminiVaultKey": "Gemini API key",
+  "geminiVaultDeleteDetail": "Remove the Gemini key from the system keyring? This does not revoke the key at Google or stop requests already sent."
 }

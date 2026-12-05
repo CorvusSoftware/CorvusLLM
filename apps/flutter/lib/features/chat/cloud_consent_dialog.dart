@@ -74,6 +74,7 @@ class _ConsentDialogState extends State<_ConsentDialog> {
               CloudProvider.openai => strings.cloudConsentDetail,
               CloudProvider.mistral => strings.mistralConsentDetail,
               CloudProvider.anthropic => strings.anthropicConsentDetail,
+              CloudProvider.gemini => strings.geminiConsentDetail,
             }),
             const SizedBox(height: 12),
             Text(widget.prompt),
@@ -119,7 +120,7 @@ class _ConsentDialogState extends State<_ConsentDialog> {
           child: Text(strings.close),
         ),
         FilledButton(
-          onPressed: validCloudModel(_model.text) &&
+          onPressed: validCloudModel(_model.text, provider: _provider) &&
               (_useVault || validApiKey(_key.text)) ? _confirm : null,
           child: Text(strings.cloudConfirm),
         ),

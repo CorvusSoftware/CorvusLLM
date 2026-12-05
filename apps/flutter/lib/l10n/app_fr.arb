@@ -80,5 +80,9 @@
   "providerAnthropic": "Anthropic Claude",
   "anthropicConsentDetail": "Seul le message ci-dessous sera envoyé à api.anthropic.com avec le modèle saisi. Des frais API peuvent s’appliquer. Les messages précédents ne sont pas envoyés. La politique de données du fournisseur s’applique. Utilisez une clé API développeur limitée à un espace de travail.",
   "anthropicVaultKey": "Clé API Anthropic",
-  "anthropicVaultDeleteDetail": "Supprimer la clé Anthropic du coffre système ? Cela ne révoque pas la clé chez Anthropic et n’arrête pas les requêtes déjà envoyées."
+  "anthropicVaultDeleteDetail": "Supprimer la clé Anthropic du coffre système ? Cela ne révoque pas la clé chez Anthropic et n’arrête pas les requêtes déjà envoyées.",
+  "providerGemini": "Google Gemini",
+  "geminiConsentDetail": "Seul le message ci-dessous sera envoyé à generativelanguage.googleapis.com avec le modèle saisi (identifiant seul, sans models/). Des frais API peuvent s’appliquer. Les messages précédents ne sont pas envoyés. La politique de données de Google s’applique.",
+  "geminiVaultKey": "Clé API Gemini",
+  "geminiVaultDeleteDetail": "Supprimer la clé Gemini du coffre système ? Cela ne révoque pas la clé chez Google et n’arrête pas les requêtes déjà envoyées."
 }
