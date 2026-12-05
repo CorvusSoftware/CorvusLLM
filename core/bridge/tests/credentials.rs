@@ -104,10 +104,11 @@ fn saved_key_resolution_is_after_all_consent_and_input_checks() {
         .is_err()
     );
     assert_eq!(vault.calls.get(), 0);
-    let request = read_cloud_request_with_vault(stored_request().to_string().as_bytes(), |provider| {
-        vault.load(provider)
-    })
-    .unwrap();
+    let request =
+        read_cloud_request_with_vault(stored_request().to_string().as_bytes(), |provider| {
+            vault.load(provider)
+        })
+        .unwrap();
     assert_eq!(vault.calls.get(), 1);
     assert_eq!(request.credential(), "fixture-key");
     assert!(
@@ -213,7 +214,8 @@ fn actual_isolated_secret_service_roundtrip() {
     request["provider"] = json!("mistral");
     let parsed = read_cloud_request_with_vault(request.to_string().as_bytes(), |provider| {
         vault.load(provider)
-    }).unwrap();
+    })
+    .unwrap();
     assert_eq!(parsed.credential(), "mistral-fixture");
     let mut mistral_delete = delete();
     mistral_delete["provider"] = json!("mistral");
@@ -221,7 +223,10 @@ fn actual_isolated_secret_service_roundtrip() {
         run_worker(worker, &mistral_delete, Some(&bus)),
         json!({"v":1,"ok":true})
     );
-    assert_eq!(vault.load(Provider::Mistral).err(), Some(VaultError::Missing));
+    assert_eq!(
+        vault.load(Provider::Mistral).err(),
+        Some(VaultError::Missing)
+    );
 }
 
 #[test]
@@ -229,12 +234,19 @@ fn explicit_provider_is_validated_before_key_resolution() {
     let mut request = stored_request();
     request["provider"] = json!("mistral");
     let calls = Cell::new(0);
-    for invalid in [json!("unknown"), json!(null), json!("https://example.invalid")] {
+    for invalid in [
+        json!("unknown"),
+        json!(null),
+        json!("https://example.invalid"),
+    ] {
         request["provider"] = invalid;
-        assert!(read_cloud_request_with_vault(request.to_string().as_bytes(), |_| {
-            calls.set(calls.get() + 1);
-            Ok("fixture".into())
-        }).is_err());
+        assert!(
+            read_cloud_request_with_vault(request.to_string().as_bytes(), |_| {
+                calls.set(calls.get() + 1);
+                Ok("fixture".into())
+            })
+            .is_err()
+        );
     }
     assert_eq!(calls.get(), 0);
     request["provider"] = json!("mistral");
@@ -242,7 +254,8 @@ fn explicit_provider_is_validated_before_key_resolution() {
         assert_eq!(provider, Provider::Mistral);
         calls.set(calls.get() + 1);
         Ok("mistral-fixture".into())
-    }).unwrap();
+    })
+    .unwrap();
     assert_eq!(parsed.provider(), Provider::Mistral);
     assert_eq!(parsed.credential(), "mistral-fixture");
     assert_eq!(calls.get(), 1);

@@ -1,3 +1,3 @@
 # État : READY_FOR_REVIEW
 
-Deuxième fournisseur, choix et coffre séparé, quatre tests ajoutés et test réel coffre étendu. Aucun changement de dépendances ni lockfile prévu. CI complète, revue indépendante et appels API publics non confirmés. README et LICENSE préservés.
+Deuxième fournisseur et clés séparées, quatre tests nouveaux et vrai coffre étendu. Cargo.lock inchangé et taille sources validés dans 47481832992 ; diffs rustfmt repris. CI complète et revue indépendante à confirmer ; aucun appel API public. README et LICENSE préservés.

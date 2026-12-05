@@ -41,10 +41,14 @@ fn active_for(id: &str) -> (Conversation, Generation) {
         available: true,
     };
     let generation = conversation
-        .start("fixture prompt", &[model], &RoutingRequest {
-            allowed_remote_models: &[id],
-            ..permission()
-        })
+        .start(
+            "fixture prompt",
+            &[model],
+            &RoutingRequest {
+                allowed_remote_models: &[id],
+                ..permission()
+            },
+        )
         .unwrap();
     (conversation, generation)
 }

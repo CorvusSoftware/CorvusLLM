@@ -11,11 +11,15 @@ fn mistral_stream_uses_its_own_request_contract() {
     };
     let prepared = PreparedRequest::new_mistral(&conversation, &generation, &permission).unwrap();
     let (endpoint, server) = fixture("200 OK", &format!("{DELTA}{STOP}"));
-    prepared.execute_to(&endpoint, false, "mistral-fixture", |id, event| {
-        conversation.apply(id, event)
-    }).unwrap();
+    prepared
+        .execute_to(&endpoint, false, "mistral-fixture", |id, event| {
+            conversation.apply(id, event)
+        })
+        .unwrap();
     let (headers, body) = server.join().unwrap();
-    assert!(headers.to_ascii_lowercase().contains("authorization: bearer mistral-fixture"));
+    assert!(headers
+        .to_ascii_lowercase()
+        .contains("authorization: bearer mistral-fixture"));
     assert_eq!(body["model"], "fixture-model");
     assert_eq!(body["max_tokens"], 1024);
     assert_eq!(body["tool_choice"], "none");
@@ -40,8 +44,14 @@ fn providers_cannot_prepare_each_others_models_or_bypass_local_mode() {
         Some(ProviderError::UnsupportedModel)
     );
     for denied in [
-        RoutingRequest { mode: ExecutionMode::Local, ..allowed },
-        RoutingRequest { allowed_remote_models: &[], ..allowed },
+        RoutingRequest {
+            mode: ExecutionMode::Local,
+            ..allowed
+        },
+        RoutingRequest {
+            allowed_remote_models: &[],
+            ..allowed
+        },
     ] {
         assert_eq!(
             PreparedRequest::new_mistral(&conversation, &generation, &denied).err(),

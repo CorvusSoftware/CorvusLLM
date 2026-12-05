@@ -8,8 +8,8 @@ use reqwest::blocking::Client;
 use reqwest::header::{ACCEPT, CONTENT_TYPE};
 use serde_json::{json, Value};
 
-use super::{protocol, PreparedRequest};
 use super::request::ChatApi;
+use super::{protocol, PreparedRequest};
 use crate::{sse::check, ProviderError};
 
 const MAX_COMPLETION_TOKENS: u32 = 1024;
