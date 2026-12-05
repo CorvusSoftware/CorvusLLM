@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../credentials/credential_repository.dart';
 import 'local_engine.dart';
+import 'provider_picker.dart';
 import 'local_protocol.dart';
 
 Future<ChatEngine?> confirmCloudSend(
@@ -33,6 +34,7 @@ class _ConsentDialogState extends State<_ConsentDialog> {
   final _model = TextEditingController();
   final _key = TextEditingController();
   bool _useVault = false;
+  CloudProvider _provider = CloudProvider.openai;
 
   @override
   void dispose() {
@@ -43,8 +45,8 @@ class _ConsentDialogState extends State<_ConsentDialog> {
 
   void _confirm() {
     final engine = _useVault
-        ? widget.credentials!.authorizeOpenAi(_model.text)
-        : widget.factory(_model.text, _key.text);
+        ? widget.credentials!.authorize(_provider, _model.text)
+        : widget.factory(_provider, _model.text, _key.text);
     _key.clear();
     Navigator.of(context).pop(engine);
   }
@@ -59,7 +61,17 @@ class _ConsentDialogState extends State<_ConsentDialog> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(strings.cloudConsentDetail),
+            ProviderPicker(
+              provider: _provider,
+              onChanged: (provider) => setState(() {
+                _provider = provider;
+                _model.clear();
+                _key.clear();
+                _useVault = false;
+              }),
+            ),
+            Text(_provider == CloudProvider.openai
+                ? strings.cloudConsentDetail : strings.mistralConsentDetail),
             const SizedBox(height: 12),
             Text(widget.prompt),
             const SizedBox(height: 16),

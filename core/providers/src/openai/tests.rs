@@ -28,16 +28,27 @@ fn permission() -> RoutingRequest<'static> {
 }
 
 fn active() -> (Conversation, Generation) {
+    active_for(MODEL_ID)
+}
+
+fn active_for(id: &str) -> (Conversation, Generation) {
     let mut conversation = Conversation::new();
     let model = Model {
-        id: MODEL_ID.into(),
+        id: id.into(),
         location: ExecutionLocation::Remote,
         capabilities: vec![Capability::Text],
         max_context_tokens: 4096,
         available: true,
     };
     let generation = conversation
-        .start("fixture prompt", &[model], &permission())
+        .start(
+            "fixture prompt",
+            &[model],
+            &RoutingRequest {
+                allowed_remote_models: &[id],
+                ..permission()
+            },
+        )
         .unwrap();
     (conversation, generation)
 }
@@ -275,3 +286,5 @@ fn malformed_json_is_not_accepted_as_completion() {
         TurnStatus::Failed(Failure::InvalidResponse)
     );
 }
+
+mod mistral;

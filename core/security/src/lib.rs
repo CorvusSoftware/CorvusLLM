@@ -8,12 +8,14 @@ mod secret_service;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Provider {
     OpenAi,
+    Mistral,
 }
 
 impl Provider {
     pub fn parse(name: &str) -> Option<Self> {
         match name {
             "openai" => Some(Self::OpenAi),
+            "mistral" => Some(Self::Mistral),
             _ => None,
         }
     }
@@ -21,6 +23,7 @@ impl Provider {
     pub const fn id(self) -> &'static str {
         match self {
             Self::OpenAi => "openai",
+            Self::Mistral => "mistral",
         }
     }
 }
@@ -76,6 +79,8 @@ mod tests {
     #[test]
     fn provider_and_key_validation_are_bounded() {
         assert_eq!(Provider::parse("openai"), Some(Provider::OpenAi));
+        assert_eq!(Provider::parse("mistral"), Some(Provider::Mistral));
+        assert_eq!(Provider::Mistral.id(), "mistral");
         assert_eq!(Provider::parse("other"), None);
         assert!(valid_api_key("fixture-key"));
         for key in ["", "with space", "bad\nkey", "世界"] {

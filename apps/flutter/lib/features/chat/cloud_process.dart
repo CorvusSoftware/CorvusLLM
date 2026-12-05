@@ -14,25 +14,26 @@ CloudEngineFactory? configuredCloudEngine() {
   if (runner == null || !runner.startsWith('/') || !File(runner).existsSync()) {
     return null;
   }
-  return (model, key) => _CloudProcessEngine(runner, model, key);
+  return (provider, model, key) => _CloudProcessEngine(runner, provider, model, key);
 }
 
 /// Constructed only after a per-message confirmation. The worker resolves the key.
-ChatEngine savedCloudEngine(String runner, String model, String bus) =>
-    _CloudProcessEngine(runner, model, null, vaultBus: bus);
+ChatEngine savedCloudEngine(String runner, CloudProvider provider, String model, String bus) =>
+    _CloudProcessEngine(runner, provider, model, null, vaultBus: bus);
 
 class _CloudProcessEngine implements ChatEngine, IdentifiedEngine {
-  _CloudProcessEngine(this._runner, this._model, this._key, {String? vaultBus})
+  _CloudProcessEngine(this._runner, this._provider, this._model, this._key, {String? vaultBus})
       : _vaultBus = vaultBus;
 
   final String _runner;
+  final CloudProvider _provider;
   final String _model;
   String? _key;
   final String? _vaultBus;
   bool _used = false;
 
   @override
-  String get modelId => 'openai:$_model';
+  String get modelId => '${_provider.name}:$_model';
 
   @override
   Stream<EngineEvent> generate(String prompt) {
@@ -49,6 +50,7 @@ class _CloudProcessEngine implements ChatEngine, IdentifiedEngine {
     final input = utf8.encode(jsonEncode({
       'v': 1,
       'mode': 'cloud',
+      'provider': _provider.name,
       'consent': true,
       'model': _model,
       if (bus != null) 'credential': 'vault' else 'key': key,

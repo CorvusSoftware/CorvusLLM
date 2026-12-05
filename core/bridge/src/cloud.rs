@@ -5,19 +5,24 @@
 use std::io::{self, Read};
 
 use corvus_chat::MAX_INPUT_BYTES;
-use corvus_security::{valid_api_key, VaultError};
+use corvus_security::{valid_api_key, Provider, VaultError};
 use serde_json::Value;
 
 const MAX_REQUEST_BYTES: usize = MAX_INPUT_BYTES * 6 + 8192;
 
 /// No Debug implementation: this envelope contains a secret and private text.
 pub struct CloudRequest {
+    provider: Provider,
     model: String,
     credential: String,
     prompt: String,
 }
 
 impl CloudRequest {
+    pub fn provider(&self) -> Provider {
+        self.provider
+    }
+
     pub fn model(&self) -> &str {
         &self.model
     }
@@ -36,13 +41,13 @@ fn invalid() -> io::Error {
 }
 
 pub fn read_cloud_request(input: impl Read) -> io::Result<CloudRequest> {
-    read_cloud_request_with_vault(input, || Err(VaultError::Unavailable))
+    read_cloud_request_with_vault(input, |_| Err(VaultError::Unavailable))
 }
 
 /// Resolve a saved key only after validating the complete consent envelope.
 pub fn read_cloud_request_with_vault(
     input: impl Read,
-    load: impl FnOnce() -> Result<String, VaultError>,
+    load: impl FnOnce(Provider) -> Result<String, VaultError>,
 ) -> io::Result<CloudRequest> {
     let mut bytes = Vec::new();
     let result = input
@@ -56,6 +61,13 @@ pub fn read_cloud_request_with_vault(
     bytes.fill(0);
     let mut value: Value = decoded.map_err(|_| invalid())?;
     let object = value.as_object_mut().ok_or_else(invalid)?;
+    // Legacy v1 without a provider is OpenAI only. Explicit provider is
+    // required for all other destinations and must be allowlisted.
+    let provider = match object.remove("provider") {
+        None => Provider::OpenAi,
+        Some(Value::String(name)) => Provider::parse(&name).ok_or_else(invalid)?,
+        _ => return Err(invalid()),
+    };
     if object.len() != 6
         || object.remove("v") != Some(Value::from(1))
         || object.remove("mode") != Some(Value::from("cloud"))
@@ -78,7 +90,7 @@ pub fn read_cloud_request_with_vault(
     let credential = match (object.remove("key"), object.remove("credential")) {
         (Some(Value::String(key)), None) => key,
         (None, Some(Value::String(source))) if source == "vault" => {
-            load().map_err(|_| invalid())?
+            load(provider).map_err(|_| invalid())?
         }
         _ => return Err(invalid()),
     };
@@ -86,6 +98,7 @@ pub fn read_cloud_request_with_vault(
         return Err(invalid());
     }
     Ok(CloudRequest {
+        provider,
         model,
         credential,
         prompt,

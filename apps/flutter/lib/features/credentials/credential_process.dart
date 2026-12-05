@@ -35,9 +35,9 @@ class _CredentialProcess implements CredentialRepository {
   final String _cloud;
   final String _bus;
 
-  Future<void> _request(String op, [String? key]) async {
+  Future<void> _request(CloudProvider provider, String op, [String? key]) async {
     final input = utf8.encode(jsonEncode({
-      'v': 1, 'provider': 'openai', 'confirmed': true, 'op': op,
+      'v': 1, 'provider': provider.name, 'confirmed': true, 'op': op,
       if (key != null) 'key': key,
     }));
     final result = await runJsonWorker(_runner, const [], input,
@@ -47,15 +47,15 @@ class _CredentialProcess implements CredentialRepository {
   }
 
   @override
-  Future<void> saveOpenAi(String key) async {
+  Future<void> save(CloudProvider provider, String key) async {
     if (!validApiKey(key)) throw const FormatException('Invalid credential');
-    await _request('save', key);
+    await _request(provider, 'save', key);
   }
 
   @override
-  Future<void> deleteOpenAi() => _request('delete');
+  Future<void> delete(CloudProvider provider) => _request(provider, 'delete');
 
   @override
-  ChatEngine authorizeOpenAi(String model) =>
-      savedCloudEngine(_cloud, model, _bus);
+  ChatEngine authorize(CloudProvider provider, String model) =>
+      savedCloudEngine(_cloud, provider, model, _bus);
 }
